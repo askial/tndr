@@ -2,3 +2,4 @@ node_modules/
 out/
 videos/*/frames/
 videos/*/music.wav
+__pycache__/
