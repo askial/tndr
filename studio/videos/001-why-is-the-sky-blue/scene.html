@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+</head>
+<body>
+<div id="stage">
+<svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop id="skyTop" offset="0" stop-color="#4DA3FF"/>
+      <stop id="skyBot" offset="1" stop-color="#BFE0FF"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2F7BFF"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FF4F4F"/>
+    </marker>
+  </defs>
+
+  <rect id="bg" x="0" y="0" width="1080" height="1920" fill="#FFF6E9"/>
+  <rect id="sky" x="0" y="0" width="1080" height="1920" fill="url(#skyGrad)" opacity="0"/>
+
+  <!-- persistent heading slot -->
+  <text id="heading" class="h1" x="540" y="330" text-anchor="middle"></text>
+
+  <!-- S0: title -->
+  <g id="s0">
+    <g id="s0-sunPos" transform="translate(540 820)"><g id="s0-sun">
+      <g id="s0-rays"></g>
+      <circle r="150" class="ink" fill="#FFC93C"/>
+      <circle cx="-48" cy="-20" r="14" fill="#1B1B2F"/><circle cx="48" cy="-20" r="14" fill="#1B1B2F"/>
+      <path d="M-50 40 Q0 85 50 40" class="ink" fill="none"/>
+    </g></g>
+    <text id="s0-q" class="huge" x="800" y="700" fill="#2F7BFF">?</text>
+    <text id="s0-title1" class="title" x="540" y="1180" text-anchor="middle">Why is the sky</text>
+    <text id="s0-title2" class="title big" x="540" y="1340" text-anchor="middle" fill="#2F7BFF">BLUE?</text>
+  </g>
+
+  <!-- S1: prism -->
+  <g id="s1">
+    <g transform="translate(170 860)"><circle r="95" class="ink" fill="#FFC93C"/></g>
+    <line id="s1-beam" x1="265" y1="860" x2="500" y2="860" stroke="#FFFFFF" stroke-width="34" pathLength="1"/>
+    <line x1="265" y1="860" x2="500" y2="860" class="ink" stroke-width="4" fill="none" id="s1-beamEdge" pathLength="1"/>
+    <g id="s1-fan"></g>
+    <polygon id="s1-prism" points="540,700 680,960 400,960" class="ink" fill="#E8F3FF"/>
+  </g>
+
+  <!-- S2: waves -->
+  <g id="s2">
+    <text class="label" x="110" y="700" fill="#FF4F4F">RED · long</text>
+    <path id="s2-red" class="wave" stroke="#FF4F4F"/>
+    <text class="label" x="110" y="1060" fill="#2F7BFF">BLUE · short</text>
+    <path id="s2-blue" class="wave" stroke="#2F7BFF"/>
+  </g>
+
+  <!-- S3 / S4: molecules + scattering -->
+  <g id="s3">
+    <g id="s3-mols"></g>
+    <line id="s3-beam" x1="-20" y1="900" x2="1100" y2="900" stroke="#FFFFFF" stroke-width="30" opacity="0.95"/>
+    <g id="s4-scatter"></g>
+    <line id="s4-red" x1="540" y1="900" x2="1040" y2="900" stroke="#FF4F4F" stroke-width="14" stroke-linecap="round" marker-end="url(#arrowRed)" pathLength="1"/>
+    <g transform="translate(540 900)"><g id="s3-hero">
+      <circle r="70" class="ink" fill="#B9F3D0"/>
+      <circle cx="-22" cy="-10" r="9" fill="#1B1B2F"/><circle cx="22" cy="-10" r="9" fill="#1B1B2F"/>
+      <path d="M-22 22 Q0 38 22 22" class="ink" fill="none"/>
+    </g></g>
+    <text id="s3-tag" class="label" x="540" y="1060" text-anchor="middle">N₂ / O₂ molecule</text>
+  </g>
+
+  <!-- S5 / S6 / S7: ground scene -->
+  <g id="s5">
+    <g id="s5-dots"></g>
+    <g id="s6-sun" transform="translate(860 520)"><circle r="85" class="ink" fill="#FFC93C"/></g>
+    <g id="s5-arrows"></g>
+    <rect x="0" y="1260" width="1080" height="660" fill="#5BC27A" class="ink"/>
+    <g transform="translate(300 1260)"><g id="s5-person">
+      <line x1="0" y1="0" x2="0" y2="-150" class="ink" stroke-width="12"/>
+      <line x1="0" y1="-70" x2="-55" y2="-120" class="ink" stroke-width="10"/>
+      <line x1="0" y1="-70" x2="55" y2="-120" class="ink" stroke-width="10"/>
+      <circle cx="0" cy="-205" r="58" class="ink" fill="#FFD6B0"/>
+      <circle cx="12" cy="-222" r="8" fill="#1B1B2F"/><circle cx="36" cy="-218" r="8" fill="#1B1B2F"/>
+      <path d="M10 -185 Q28 -175 40 -190" class="ink" fill="none" stroke-width="5"/>
+    </g></g>
+  </g>
+
+  <!-- S8: end card -->
+  <g id="s8">
+    <rect x="70" y="760" width="940" height="380" rx="48" class="ink" fill="#FFFFFF"/>
+    <text class="title" x="540" y="925" text-anchor="middle" style="font-size:96px">Follow for more</text>
+    <text class="title" x="540" y="1045" text-anchor="middle" fill="#2F7BFF" style="font-size:96px">everyday science</text>
+  </g>
+
+  <rect id="progress" x="0" y="0" height="14" width="0" fill="#1B1B2F"/>
+</svg>
+<div id="captions"></div>
+</div>
+
+<script type="module">
+import { clamp, lerp, ease, prog, window01, rng, set, pop, drawOn, makeCaptions, loadTimeline } from '../../engine/motion.js';
+
+const TL = await loadTimeline();
+const S = (i) => TL.sentences[i].start;               // when sentence i starts
+const E = (i) => TL.sentences[i].end;
+const next = (i) => TL.sentences[i + 1]?.start ?? TL.duration;
+const $ = (id) => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+window.VIDEO = { width: 1080, height: 1920, fps: 30, duration: TL.duration };
+
+// ---------- build static pieces ----------
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2;
+  el('line', { x1: Math.cos(a) * 185, y1: Math.sin(a) * 185, x2: Math.cos(a) * 245, y2: Math.sin(a) * 245, class: 'ink', 'stroke-width': 12, 'stroke-linecap': 'round' }, $('s0-rays'));
+}
+const RAINBOW = ['#FF4F4F', '#FF9A3C', '#FFD43C', '#4CC774', '#2F7BFF', '#7B61FF'];
+const fanLines = RAINBOW.map((c, i) => el('line', { x1: 610, y1: 880, x2: 1080, y2: 700 + i * 70, stroke: c, 'stroke-width': 26, pathLength: 1 }, $('s1-fan')));
+
+const R = rng(7);
+const mols = Array.from({ length: 34 }, () => {
+  const x = R() * 1080, y = 560 + R() * 720;
+  if (Math.hypot(x - 540, y - 900) < 170 || (Math.abs(x - 540) < 290 && Math.abs(y - 1040) < 70)) return null;  // keep hero + label clear
+  return { x, y, r: 16 + R() * 14, ph: R() * 6.28, c: el('circle', { r: 20, class: 'ink', fill: '#B9F3D0', 'stroke-width': 4 }, $('s3-mols')) };
+}).filter(Boolean);
+
+const scatter = Array.from({ length: 10 }, (_, i) => {
+  const a = (i / 10) * Math.PI * 2 + 0.3;
+  return { a, l: el('line', { x1: 540, y1: 900, x2: 540 + Math.cos(a) * 380, y2: 900 + Math.sin(a) * 380, stroke: '#2F7BFF', 'stroke-width': 14, 'stroke-linecap': 'round', 'marker-end': 'url(#arrowBlue)', pathLength: 1 }, $('s4-scatter')) };
+});
+
+const dots = Array.from({ length: 70 }, () => ({ x: R() * 1080, y: 120 + R() * 1100, vx: (R() - 0.5) * 260, vy: (R() - 0.5) * 260,
+  c: el('circle', { r: 9, fill: '#FFFFFF' }, $('s5-dots')) }));
+const eyeArrows = [[120, 620], [520, 520], [820, 760], [60, 960]].map(([x, y]) =>
+  el('line', { x1: x, y1: y, x2: 330, y2: 1035, stroke: '#2F7BFF', 'stroke-width': 12, 'stroke-linecap': 'round', 'marker-end': 'url(#arrowBlue)', pathLength: 1 }, $('s5-arrows')));
+
+const wave = (x0, x1, y, amp, wl, ph) => {
+  let d = '';
+  for (let x = x0; x <= x1; x += 6) d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + (y + amp * Math.sin(((x - x0) / wl) * Math.PI * 2 - ph)).toFixed(1);
+  return d;
+};
+
+const caption = makeCaptions($('captions'), TL, { wordsPerChunk: 3 });
+const mixHex = (a, b, p) => '#' + [0, 2, 4].map((i) => Math.round(lerp(parseInt(a.substr(i + 1, 2), 16), parseInt(b.substr(i + 1, 2), 16), p)).toString(16).padStart(2, '0')).join('');
+
+// ---------- the frame function: everything is a pure function of t ----------
+window.renderFrame = (t) => {
+  // scene visibility
+  const vis = {
+    s0: window01(t, -1, next(0) + 0.15, 0.3),
+    s1: window01(t, S(1) - 0.1, next(1) + 0.15),
+    s2: window01(t, S(2) - 0.1, next(2) + 0.15),
+    s3: window01(t, S(3) - 0.1, next(4) + 0.15),
+    s5: window01(t, S(5) - 0.1, next(7) + 0.15),
+    s8: window01(t, S(8) - 0.1, TL.duration + 1),
+  };
+  for (const [id, v] of Object.entries(vis)) set($(id), { opacity: v, display: v > 0 ? 'inline' : 'none' });
+
+  // heading per section (pops on each change)
+  const heads = [[1, 'White light = all colours'], [2, 'Colours are waves'], [3, 'Air is full of molecules'], [4, 'Blue scatters most'], [5, 'Blue from every direction'], [6, 'Sunset = longer path'], [8, '']];
+  let h = null;
+  for (const [i, txt] of heads) if (t >= S(i) - 0.1) h = [i, txt];
+  if (h) { $('heading').textContent = h[1]; pop($('heading'), t, S(h[0]) - 0.1, 0.4); } else set($('heading'), { opacity: 0 });
+
+  // S0 — title
+  pop($('s0-sun'), t, 0.1, 0.6);
+  $('s0-sunPos').setAttribute('transform', `translate(540 ${820 + Math.sin(t * 2.2) * 14})`);
+  $('s0-rays').setAttribute('transform', `rotate(${t * 25})`);
+  pop($('s0-title1'), t, 0.35);
+  pop($('s0-title2'), t, 0.75, 0.6);
+  const q = prog(t, 1.2, 0.5, ease.back);
+  set($('s0-q'), { opacity: q, transform: `rotate(${Math.sin(t * 6) * 10}deg) scale(${q})` });
+
+  // S1 — prism
+  drawOn($('s1-beam'), t, S(1) + 0.2, 0.6); drawOn($('s1-beamEdge'), t, S(1) + 0.2, 0.6);
+  fanLines.forEach((l, i) => drawOn(l, t, S(1) + 0.9 + i * 0.12, 0.7));
+  pop($('s1-prism'), t, S(1), 0.5);
+
+  // S2 — waves (scrolling phase = motion)
+  const w2 = prog(t, S(2) + 0.1, 0.8, ease.out);
+  $('s2-red').setAttribute('d', wave(110, 110 + 860 * w2, 840, 80, 430, t * 5));
+  $('s2-blue').setAttribute('d', wave(110, 110 + 860 * prog(t, S(2) + 1.2, 0.8, ease.out), 1200, 80, 120, t * 9));
+
+  // S3/S4 — molecules, then scattering
+  mols.forEach((m, i) => {
+    const s = ease.back(prog(t, S(3) + 0.3 + i * 0.03, 0.4, ease.linear));
+    m.c.setAttribute('cx', m.x + Math.sin(t * 2 + m.ph) * 8);
+    m.c.setAttribute('cy', m.y + Math.cos(t * 1.7 + m.ph) * 8);
+    m.c.setAttribute('r', m.r * s);
+  });
+  const wob = t >= S(4) ? Math.sin((t - S(4)) * 30) * 10 * Math.exp(-(t - S(4)) * 3) : 0;
+  pop($('s3-hero'), t, S(3) + 0.2, 0.5, `rotate(${wob}deg)`);
+  pop($('s3-tag'), t, S(3) + 1.0, 0.4);
+  const beamP = prog(t, S(3) + 1.3, 0.6, ease.out);
+  set($('s3-beam'), { x2: lerp(-20, 540, beamP), opacity: beamP > 0 ? 0.95 : 0 });
+  scatter.forEach((s, i) => drawOn(s.l, t, S(4) + 0.15 + i * 0.05, 0.5));
+  set($('s4-scatter'), { opacity: t >= S(4) ? 1 : 0 });
+  drawOn($('s4-red'), t, S(4) + 0.9, 0.6);
+  set($('s4-red'), { opacity: t >= S(4) + 0.9 ? 1 : 0 });
+
+  // S5–S7 — sky, sunset
+  const sunset = prog(t, S(6) + 0.3, 3.0);
+  const skyOn = t >= S(5) - 0.1 && t < next(7) + 0.15 ? 1 : 0;
+  set($('sky'), { opacity: skyOn * prog(t, S(5) + 0.2, 1.0) });
+  $('skyTop').setAttribute('stop-color', mixHex('#4DA3FF', '#FF6A3D', sunset));
+  $('skyBot').setAttribute('stop-color', mixHex('#BFE0FF', '#FFC56B', sunset));
+  dots.forEach((d) => {
+    const tt = Math.max(0, t - S(5));
+    let x = (d.x + d.vx * tt) % 2160, y = (d.y + d.vy * tt) % 2200;
+    x = x < 0 ? x + 2160 : x; y = y < 0 ? y + 2200 : y;
+    if (x > 1080) x = 2160 - x; if (y > 1100) y = 2200 - y;   // bounce
+    d.c.setAttribute('cx', x); d.c.setAttribute('cy', 80 + y);
+    d.c.setAttribute('fill', mixHex('#FFFFFF', '#FFE2A8', sunset));
+    d.c.setAttribute('opacity', 0.75 * prog(t, S(5) + 0.4, 0.8) * (1 - 0.6 * sunset));
+  });
+  eyeArrows.forEach((a, i) => { drawOn(a, t, S(5) + 1.0 + i * 0.25, 0.6); set(a, { opacity: (1 - sunset) }); });
+  $('s6-sun').setAttribute('transform', `translate(${lerp(860, 780, sunset)} ${lerp(420, 1240, sunset)}) scale(${lerp(1, 1.35, sunset)})`);
+  $('s6-sun').firstElementChild.setAttribute('fill', mixHex('#FFC93C', '#FF5A2E', sunset));
+  pop($('s5-person'), t, S(5) + 0.2, 0.5);
+
+  // S8 — end card
+  pop($('s8'), t, S(8), 0.6);
+
+  // background tint for non-sky scenes
+  set($('bg'), { fill: t > S(8) - 0.2 ? '#E8F3FF' : '#FFF6E9' });
+
+  set($('progress'), { width: (1080 * t) / TL.duration });
+  caption(t);
+};
+
+window.READY = document.fonts.ready.then(() => window.renderFrame(0));
+</script>
+</body>
+</html>

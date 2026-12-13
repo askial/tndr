@@ -1,0 +1,488 @@
+{
+ "duration": 36.85,
+ "estimated": true,
+ "sentences": [
+  {
+   "text": "Why is the sky blue, when sunlight is white?",
+   "start": 0.4,
+   "end": 3.35
+  },
+  {
+   "text": "Sunlight is actually every colour mixed together.",
+   "start": 3.7,
+   "end": 6.85
+  },
+  {
+   "text": "Each colour is a wave, and blue waves are short and choppy.",
+   "start": 7.2,
+   "end": 11.175
+  },
+  {
+   "text": "When sunlight hits the air, it crashes into tiny gas molecules.",
+   "start": 11.525,
+   "end": 15.65
+  },
+  {
+   "text": "Those molecules scatter blue light way more than red.",
+   "start": 16.0,
+   "end": 19.5
+  },
+  {
+   "text": "So blue bounces all over the sky and reaches your eyes from every direction.",
+   "start": 19.85,
+   "end": 24.94
+  },
+  {
+   "text": "At sunset, light travels through so much air that the blue gets scattered away.",
+   "start": 25.29,
+   "end": 30.49
+  },
+  {
+   "text": "Leaving the reds and oranges behind.",
+   "start": 30.84,
+   "end": 33.21
+  },
+  {
+   "text": "Follow for more everyday science.",
+   "start": 33.56,
+   "end": 35.7
+  }
+ ],
+ "words": [
+  {
+   "word": "Why",
+   "start": 0.4,
+   "end": 0.685
+  },
+  {
+   "word": "is",
+   "start": 0.685,
+   "end": 0.915
+  },
+  {
+   "word": "the",
+   "start": 0.915,
+   "end": 1.2
+  },
+  {
+   "word": "sky",
+   "start": 1.2,
+   "end": 1.485
+  },
+  {
+   "word": "blue,",
+   "start": 1.485,
+   "end": 1.825
+  },
+  {
+   "word": "when",
+   "start": 1.825,
+   "end": 2.165
+  },
+  {
+   "word": "sunlight",
+   "start": 2.165,
+   "end": 2.725
+  },
+  {
+   "word": "is",
+   "start": 2.725,
+   "end": 2.955
+  },
+  {
+   "word": "white?",
+   "start": 2.955,
+   "end": 3.35
+  },
+  {
+   "word": "Sunlight",
+   "start": 3.7,
+   "end": 4.26
+  },
+  {
+   "word": "is",
+   "start": 4.26,
+   "end": 4.49
+  },
+  {
+   "word": "actually",
+   "start": 4.49,
+   "end": 5.05
+  },
+  {
+   "word": "every",
+   "start": 5.05,
+   "end": 5.445
+  },
+  {
+   "word": "colour",
+   "start": 5.445,
+   "end": 5.895
+  },
+  {
+   "word": "mixed",
+   "start": 5.895,
+   "end": 6.29
+  },
+  {
+   "word": "together.",
+   "start": 6.29,
+   "end": 6.85
+  },
+  {
+   "word": "Each",
+   "start": 7.2,
+   "end": 7.54
+  },
+  {
+   "word": "colour",
+   "start": 7.54,
+   "end": 7.99
+  },
+  {
+   "word": "is",
+   "start": 7.99,
+   "end": 8.22
+  },
+  {
+   "word": "a",
+   "start": 8.22,
+   "end": 8.4
+  },
+  {
+   "word": "wave,",
+   "start": 8.4,
+   "end": 8.74
+  },
+  {
+   "word": "and",
+   "start": 8.74,
+   "end": 9.025
+  },
+  {
+   "word": "blue",
+   "start": 9.025,
+   "end": 9.365
+  },
+  {
+   "word": "waves",
+   "start": 9.365,
+   "end": 9.76
+  },
+  {
+   "word": "are",
+   "start": 9.76,
+   "end": 10.045
+  },
+  {
+   "word": "short",
+   "start": 10.045,
+   "end": 10.44
+  },
+  {
+   "word": "and",
+   "start": 10.44,
+   "end": 10.725
+  },
+  {
+   "word": "choppy.",
+   "start": 10.725,
+   "end": 11.175
+  },
+  {
+   "word": "When",
+   "start": 11.525,
+   "end": 11.865
+  },
+  {
+   "word": "sunlight",
+   "start": 11.865,
+   "end": 12.425
+  },
+  {
+   "word": "hits",
+   "start": 12.425,
+   "end": 12.765
+  },
+  {
+   "word": "the",
+   "start": 12.765,
+   "end": 13.05
+  },
+  {
+   "word": "air,",
+   "start": 13.05,
+   "end": 13.335
+  },
+  {
+   "word": "it",
+   "start": 13.335,
+   "end": 13.565
+  },
+  {
+   "word": "crashes",
+   "start": 13.565,
+   "end": 14.07
+  },
+  {
+   "word": "into",
+   "start": 14.07,
+   "end": 14.41
+  },
+  {
+   "word": "tiny",
+   "start": 14.41,
+   "end": 14.75
+  },
+  {
+   "word": "gas",
+   "start": 14.75,
+   "end": 15.035
+  },
+  {
+   "word": "molecules.",
+   "start": 15.035,
+   "end": 15.65
+  },
+  {
+   "word": "Those",
+   "start": 16.0,
+   "end": 16.395
+  },
+  {
+   "word": "molecules",
+   "start": 16.395,
+   "end": 17.01
+  },
+  {
+   "word": "scatter",
+   "start": 17.01,
+   "end": 17.515
+  },
+  {
+   "word": "blue",
+   "start": 17.515,
+   "end": 17.855
+  },
+  {
+   "word": "light",
+   "start": 17.855,
+   "end": 18.25
+  },
+  {
+   "word": "way",
+   "start": 18.25,
+   "end": 18.535
+  },
+  {
+   "word": "more",
+   "start": 18.535,
+   "end": 18.875
+  },
+  {
+   "word": "than",
+   "start": 18.875,
+   "end": 19.215
+  },
+  {
+   "word": "red.",
+   "start": 19.215,
+   "end": 19.5
+  },
+  {
+   "word": "So",
+   "start": 19.85,
+   "end": 20.08
+  },
+  {
+   "word": "blue",
+   "start": 20.08,
+   "end": 20.42
+  },
+  {
+   "word": "bounces",
+   "start": 20.42,
+   "end": 20.925
+  },
+  {
+   "word": "all",
+   "start": 20.925,
+   "end": 21.21
+  },
+  {
+   "word": "over",
+   "start": 21.21,
+   "end": 21.55
+  },
+  {
+   "word": "the",
+   "start": 21.55,
+   "end": 21.835
+  },
+  {
+   "word": "sky",
+   "start": 21.835,
+   "end": 22.12
+  },
+  {
+   "word": "and",
+   "start": 22.12,
+   "end": 22.405
+  },
+  {
+   "word": "reaches",
+   "start": 22.405,
+   "end": 22.91
+  },
+  {
+   "word": "your",
+   "start": 22.91,
+   "end": 23.25
+  },
+  {
+   "word": "eyes",
+   "start": 23.25,
+   "end": 23.59
+  },
+  {
+   "word": "from",
+   "start": 23.59,
+   "end": 23.93
+  },
+  {
+   "word": "every",
+   "start": 23.93,
+   "end": 24.325
+  },
+  {
+   "word": "direction.",
+   "start": 24.325,
+   "end": 24.94
+  },
+  {
+   "word": "At",
+   "start": 25.29,
+   "end": 25.52
+  },
+  {
+   "word": "sunset,",
+   "start": 25.52,
+   "end": 25.97
+  },
+  {
+   "word": "light",
+   "start": 25.97,
+   "end": 26.365
+  },
+  {
+   "word": "travels",
+   "start": 26.365,
+   "end": 26.87
+  },
+  {
+   "word": "through",
+   "start": 26.87,
+   "end": 27.375
+  },
+  {
+   "word": "so",
+   "start": 27.375,
+   "end": 27.605
+  },
+  {
+   "word": "much",
+   "start": 27.605,
+   "end": 27.945
+  },
+  {
+   "word": "air",
+   "start": 27.945,
+   "end": 28.23
+  },
+  {
+   "word": "that",
+   "start": 28.23,
+   "end": 28.57
+  },
+  {
+   "word": "the",
+   "start": 28.57,
+   "end": 28.855
+  },
+  {
+   "word": "blue",
+   "start": 28.855,
+   "end": 29.195
+  },
+  {
+   "word": "gets",
+   "start": 29.195,
+   "end": 29.535
+  },
+  {
+   "word": "scattered",
+   "start": 29.535,
+   "end": 30.15
+  },
+  {
+   "word": "away.",
+   "start": 30.15,
+   "end": 30.49
+  },
+  {
+   "word": "Leaving",
+   "start": 30.84,
+   "end": 31.345
+  },
+  {
+   "word": "the",
+   "start": 31.345,
+   "end": 31.63
+  },
+  {
+   "word": "reds",
+   "start": 31.63,
+   "end": 31.97
+  },
+  {
+   "word": "and",
+   "start": 31.97,
+   "end": 32.255
+  },
+  {
+   "word": "oranges",
+   "start": 32.255,
+   "end": 32.76
+  },
+  {
+   "word": "behind.",
+   "start": 32.76,
+   "end": 33.21
+  },
+  {
+   "word": "Follow",
+   "start": 33.56,
+   "end": 34.01
+  },
+  {
+   "word": "for",
+   "start": 34.01,
+   "end": 34.295
+  },
+  {
+   "word": "more",
+   "start": 34.295,
+   "end": 34.635
+  },
+  {
+   "word": "everyday",
+   "start": 34.635,
+   "end": 35.195
+  },
+  {
+   "word": "science.",
+   "start": 35.195,
+   "end": 35.7
+  }
+ ]
+}

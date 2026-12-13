@@ -1,0 +1,29 @@
+# 🧠 TNDR Brain
+
+The memory of our explainer-video studio. Claude reads this at the start of every session and writes back what it learns. You add reference videos and feedback. Over time this is how the videos get better.
+
+## Start here
+- [[How viral Claude animations are made]]: what the research found
+- [[Tool comparison]]: why we picked HTML/SVG + headless Chrome, and when we'd use Remotion, Manim or Blender
+- [[Production pipeline]]: the step-by-step way to make a video
+- [[Script formula]]: how to write a script that holds attention
+- [[Explainer style guide]]: our look (colours, type, motion, captions)
+- [[Lessons learned]]: **the most important note**. Every mistake and fix goes here
+
+## Working folders
+- `References/`: one note per reference video you send me (use the [[Reference video]] template)
+- `Videos/`: one log per video we make (use the [[Video log]] template)
+- `Ideas/`: [[Idea backlog]]
+- `Attachments/`: screenshots and frames
+
+## Videos made
+| # | Title | Status | Log |
+|---|-------|--------|-----|
+| 001 | Why is the sky blue? | Draft v1 (no voice yet) | [[001 Why is the sky blue]] |
+
+## How the loop works
+1. **You** drop references into `References/` (link + what you like about it).
+2. **Claude** studies them and updates [[Explainer style guide]] and [[Script formula]].
+3. We make a video. Claude logs it in `Videos/`.
+4. **You** give feedback. It goes into the video log *and* gets distilled into [[Lessons learned]].
+5. Next video starts by re-reading Lessons learned. Repeat.

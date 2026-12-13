@@ -1,0 +1,13 @@
+{
+  "name": "tndr-studio",
+  "private": true,
+  "type": "module",
+  "description": "Code-driven explainer video studio: HTML/SVG scenes rendered frame-by-frame with headless Chromium + FFmpeg.",
+  "scripts": {
+    "render": "node render.mjs",
+    "preview": "node render.mjs --stills 12"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

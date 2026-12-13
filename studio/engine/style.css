@@ -1,0 +1,34 @@
+/* tndr house style — flat, bold, thick-outline explainer look. See brain/Style/Explainer style guide.md */
+:root {
+  --ink: #1B1B2F;
+  --paper: #FFF6E9;
+  --blue: #2F7BFF;
+  --red: #FF4F4F;
+  --yellow: #FFC93C;
+  --green: #4CC774;
+  --purple: #7B61FF;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+#stage { position: relative; width: 100%; height: 100%; font-family: Inter, 'Inter Display', 'Helvetica Neue', Arial, sans-serif; }
+svg { display: block; }
+/* make CSS scale/rotate pivot on each element's own centre, not the SVG origin */
+svg * { transform-box: fill-box; transform-origin: center; }
+
+.ink { stroke: var(--ink); stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
+.wave { fill: none; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.h1 { font-weight: 900; font-size: 78px; fill: var(--ink); letter-spacing: -1px; }
+.title { font-weight: 900; font-size: 110px; fill: var(--ink); letter-spacing: -3px; }
+.title.big { font-size: 190px; letter-spacing: -6px; }
+.huge { font-weight: 900; font-size: 260px; }
+.label { font-weight: 800; font-size: 52px; fill: var(--ink); }
+
+/* captions: bottom-middle, inside the safe zone that TikTok/Shorts UI doesn't cover */
+#captions {
+  position: absolute; left: 60px; right: 60px; top: 1430px;
+  text-align: center; font-weight: 900; font-size: 84px; line-height: 1.1;
+  color: #fff; letter-spacing: -1px; text-transform: uppercase;
+  -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill;
+}
+#captions .w { display: inline-block; margin: 0 0.14em; }
+#captions .w.on { color: var(--yellow); }

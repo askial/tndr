@@ -1,0 +1,31 @@
+---
+tags: [playbook]
+---
+# Production pipeline
+
+All commands run from `studio/`. Each video lives in `studio/videos/NNN-slug/`.
+
+| Step | What | Command / file |
+|------|------|----------------|
+| 1. Topic | Pick from [[Idea backlog]]. One question, one answer | n/a |
+| 2. Script | Write `script.md` using [[Script formula]]. One sentence per line = one shot. `[notes]` = visuals | `videos/NNN/script.md` |
+| 3. Timing | **With voice** (your computer): `python3 tools/voice.py videos/NNN`, which writes `voice.mp3` + `timeline.json`. **Without voice**: `python3 tools/timeline.py videos/NNN` estimates timings | `timeline.json` |
+| 4. Scenes | Claude writes `scene.html` (SVG + `renderFrame(t)`), synced to sentence starts `S(i)` | `scene.html` |
+| 5. **Stills review** | `node render.mjs videos/NNN --stills 16`, then look at `out/NNN-contact.jpg`. Fix, repeat. **Never skip.** | contact sheet |
+| 6. Music | `python3 tools/music.py videos/NNN` (synth bed) or drop in your own `music.wav` | `music.wav` |
+| 7. Render | `node render.mjs videos/NNN` writes `out/NNN.mp4` (voice + ducked music muxed automatically) | MP4 |
+| 8. Log | Fill `brain/Videos/NNN ….md`, add lessons to [[Lessons learned]] | vault |
+
+## Handy flags
+- `--from 10 --to 16`: render one section only
+- `--scale 0.5`: fast half-res draft
+- `--stills 24`: denser contact sheet
+
+## One-time setup on your own computer
+```bash
+# needs Node 20+, Python 3.10+, FFmpeg
+cd studio
+npm install
+npx playwright install chromium
+pip install edge-tts numpy
+```
