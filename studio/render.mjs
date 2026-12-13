@@ -43,7 +43,18 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${server.address().port}/${path.relative(root, dir)}/scene.html`;
 
-const browser = await chromium.launch();
+// GPU-less WebGL (three.js) needs SwiftShader; harmless for plain SVG scenes.
+const launchArgs = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+let browser;
+try {
+  browser = await chromium.launch({ args: launchArgs });
+} catch (e) {
+  // Playwright version and installed browser don't match (e.g. a sandbox with a preinstalled Chromium):
+  // fall back to a known Chromium binary. Set CHROMIUM_PATH to override.
+  const fallback = process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium';
+  if (!fs.existsSync(fallback)) throw e;
+  browser = await chromium.launch({ executablePath: fallback, args: [...launchArgs, '--headless', '--no-sandbox'] });
+}
 const page = await browser.newPage();
 page.on('pageerror', (e) => console.error('[scene error]', e.message));
 page.on('console', (m) => m.type() === 'error' && console.error('[scene console]', m.text()));

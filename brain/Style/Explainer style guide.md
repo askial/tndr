@@ -1,7 +1,19 @@
 ---
 tags: [style]
 ---
-# Explainer style guide (v1)
+# Explainer style guide
+
+> **Direction change, 2026-12-13 (proposed, pending user confirmation):** references show 3D character-hosted videos dominate. See [[Reference analysis 2026-12]]. **v2 = 3D clay presenter + 2D graphic cards.** v1 (flat 2D) below stays valid for the diagram cards and captions.
+
+## v2: 3D presenter (proposed)
+Code: `studio/engine/character3d.js`, example `studio/videos/000-character-test/`.
+- **Character:** smooth clay toy (MeshStandardMaterial, roughness ~0.55), big round head, dot eyes with catch-lights, small rounded mouth, blush, simple hair cap. Always moving: breathing bob, sway, blinks every 2.5 to 4.5 s, mouth driven by word timings.
+- **Background:** one flat bold colour per video (orange `#FF8A3D` in the test). No environments unless the topic needs one.
+- **Lighting:** hemisphere fill + warm key with soft shadows + rim light. `renderer.outputColorSpace = SRGB`.
+- **Framing (9:16):** top ~35% free for graphic cards and icons; face in the middle band (y ≈ 700 to 1150); captions on the chest (y ≈ 1430+). **Captions must never cover the face.**
+- **Graphics:** 2D SVG cards with thick ink outline + rounded corners pop in above the head, synced to sentences.
+
+# v1: flat 2D
 
 Code lives in `studio/engine/style.css` and `studio/engine/motion.js`. If this note and the code disagree, update both.
 

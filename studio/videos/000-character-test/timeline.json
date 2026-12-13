@@ -1,0 +1,143 @@
+{
+ "duration": 10.81,
+ "estimated": true,
+ "sentences": [
+  {
+   "text": "Hey! I explain one everyday thing in under a minute.",
+   "start": 0.4,
+   "end": 3.865
+  },
+  {
+   "text": "Stuff you use daily but never actually questioned.",
+   "start": 4.215,
+   "end": 7.485
+  },
+  {
+   "text": "Today: why is the sky blue?",
+   "start": 7.835,
+   "end": 9.655
+  }
+ ],
+ "words": [
+  {
+   "word": "Hey!",
+   "start": 0.4,
+   "end": 0.685
+  },
+  {
+   "word": "I",
+   "start": 0.685,
+   "end": 0.865
+  },
+  {
+   "word": "explain",
+   "start": 0.865,
+   "end": 1.37
+  },
+  {
+   "word": "one",
+   "start": 1.37,
+   "end": 1.655
+  },
+  {
+   "word": "everyday",
+   "start": 1.655,
+   "end": 2.215
+  },
+  {
+   "word": "thing",
+   "start": 2.215,
+   "end": 2.61
+  },
+  {
+   "word": "in",
+   "start": 2.61,
+   "end": 2.84
+  },
+  {
+   "word": "under",
+   "start": 2.84,
+   "end": 3.235
+  },
+  {
+   "word": "a",
+   "start": 3.235,
+   "end": 3.415
+  },
+  {
+   "word": "minute.",
+   "start": 3.415,
+   "end": 3.865
+  },
+  {
+   "word": "Stuff",
+   "start": 4.215,
+   "end": 4.61
+  },
+  {
+   "word": "you",
+   "start": 4.61,
+   "end": 4.895
+  },
+  {
+   "word": "use",
+   "start": 4.895,
+   "end": 5.18
+  },
+  {
+   "word": "daily",
+   "start": 5.18,
+   "end": 5.575
+  },
+  {
+   "word": "but",
+   "start": 5.575,
+   "end": 5.86
+  },
+  {
+   "word": "never",
+   "start": 5.86,
+   "end": 6.255
+  },
+  {
+   "word": "actually",
+   "start": 6.255,
+   "end": 6.815
+  },
+  {
+   "word": "questioned.",
+   "start": 6.815,
+   "end": 7.485
+  },
+  {
+   "word": "Today:",
+   "start": 7.835,
+   "end": 8.23
+  },
+  {
+   "word": "why",
+   "start": 8.23,
+   "end": 8.515
+  },
+  {
+   "word": "is",
+   "start": 8.515,
+   "end": 8.745
+  },
+  {
+   "word": "the",
+   "start": 8.745,
+   "end": 9.03
+  },
+  {
+   "word": "sky",
+   "start": 9.03,
+   "end": 9.315
+  },
+  {
+   "word": "blue?",
+   "start": 9.315,
+   "end": 9.655
+  }
+ ]
+}

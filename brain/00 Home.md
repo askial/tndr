@@ -8,6 +8,7 @@ The memory of our explainer-video studio. Claude reads this at the start of ever
 - [[Production pipeline]]: the step-by-step way to make a video
 - [[Script formula]]: how to write a script that holds attention
 - [[Explainer style guide]]: our look (colours, type, motion, captions)
+- [[Reference analysis 2026-12]]: what the user's reference accounts have in common, and the proposed niche
 - [[Lessons learned]]: **the most important note**. Every mistake and fix goes here
 
 ## Working folders
@@ -19,7 +20,8 @@ The memory of our explainer-video studio. Claude reads this at the start of ever
 ## Videos made
 | # | Title | Status | Log |
 |---|-------|--------|-----|
-| 001 | Why is the sky blue? | Draft v1 (no voice yet) | [[001 Why is the sky blue]] |
+| 000 | 3D character test | Style test | [[000 Character test]] |
+| 001 | Why is the sky blue? | Draft v1, flat 2D (no voice yet) | [[001 Why is the sky blue]] |
 
 ## How the loop works
 1. **You** drop references into `References/` (link + what you like about it).

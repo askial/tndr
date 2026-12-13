@@ -13,7 +13,12 @@ tags: [lessons]
 - 2026-12-13: edge-tts can't run in Claude's cloud sandbox (it uses websockets, which the proxy blocks). Generate voice on the user's computer; in the cloud use `tools/timeline.py` estimated timings.
 - 2026-12-13: Render speed in the cloud sandbox: ~19 fps at 1080×1920, so a 37 s video takes ~1 min.
 
+- 2026-12-13: **TikTok blocks automated browsers** from profile video grids. Don't try to get around it. Ask the user for individual video links or screen recordings. Profile bio/stats/avatar do load.
+- 2026-12-13: `npm install` in studio pulls a Playwright newer than the sandbox's browser. `render.mjs` now falls back to `/opt/pw-browsers/chromium` (override with `CHROMIUM_PATH`).
+- 2026-12-13: three.js in headless Chrome needs SwiftShader flags (in `render.mjs`). 3D renders ~6 fps in the cloud vs ~19 fps for SVG, so budget ~1 min per 10 s.
+
 ## Visual / editorial
+- 2026-12-13: 3D framing: first try had the camera too close (head huge, cards overlapping), second try put captions over the face. Use camera `(0, 1.4, 13)` looking at `(0, 1.0, 0)` for a waist-up 9:16 shot.
 - 2026-12-13: Keep labels clear of particle fields (exclude a box around text when scattering random objects).
 - 2026-12-13: Long text in end cards overflows at 110 px. ~96 px max for 16-character lines inside a 940 px card.
 
