@@ -9,6 +9,9 @@ The memory of our explainer-video studio. Claude reads this at the start of ever
 - [[Script formula]]: how to write a script that holds attention
 - [[Explainer style guide]]: our look (colours, type, motion, captions)
 - [[Reference analysis 2026-12]]: what the user's reference accounts have in common, and the proposed niche
+- [[How we make the videos]]: our repo + three.js, and why
+- [[Costs]]: from $20/month
+- [[_Video Bank]]: the library of viral videos we study
 - [[Lessons learned]]: **the most important note**. Every mistake and fix goes here
 
 ## Working folders
@@ -20,7 +23,7 @@ The memory of our explainer-video studio. Claude reads this at the start of ever
 ## Videos made
 | # | Title | Status | Log |
 |---|-------|--------|-----|
-| 000 | 3D character test | Style test | [[000 Character test]] |
+| 000 | 3D character test (clay + low-poly) | Style test | [[000 Character test]] |
 | 001 | Why is the sky blue? | Draft v1, flat 2D (no voice yet) | [[001 Why is the sky blue]] |
 
 ## How the loop works

@@ -5,9 +5,9 @@ tags: [style]
 
 > **Direction change, 2026-12-13 (proposed, pending user confirmation):** references show 3D character-hosted videos dominate. See [[Reference analysis 2026-12]]. **v2 = 3D clay presenter + 2D graphic cards.** v1 (flat 2D) below stays valid for the diagram cards and captions.
 
-## v2: 3D presenter (proposed)
+## v2: 3D presenter, **low-poly** (user confirmed low-poly 2026-12-13; character design not locked yet)
 Code: `studio/engine/character3d.js`, example `studio/videos/000-character-test/`.
-- **Character:** smooth clay toy (MeshStandardMaterial, roughness ~0.55), big round head, dot eyes with catch-lights, small rounded mouth, blush, simple hair cap. Always moving: breathing bob, sway, blinks every 2.5 to 4.5 s, mouth driven by word timings.
+- **Character:** `style: 'lowpoly'`: few segments + flat shading so facets catch the light (Semigenius/Maya look, but our own design). The clay option is kept for reference: smooth clay toy (MeshStandardMaterial, roughness ~0.55), big round head, dot eyes with catch-lights, small rounded mouth, blush, simple hair cap. Always moving: breathing bob, sway, blinks every 2.5 to 4.5 s, mouth driven by word timings.
 - **Background:** one flat bold colour per video (orange `#FF8A3D` in the test). No environments unless the topic needs one.
 - **Lighting:** hemisphere fill + warm key with soft shadows + rim light. `renderer.outputColorSpace = SRGB`.
 - **Framing (9:16):** top ~35% free for graphic cards and icons; face in the middle band (y ≈ 700 to 1150); captions on the chest (y ≈ 1430+). **Captions must never cover the face.**

@@ -17,10 +17,15 @@ tags: [lessons]
 - 2026-12-13: `npm install` in studio pulls a Playwright newer than the sandbox's browser. `render.mjs` now falls back to `/opt/pw-browsers/chromium` (override with `CHROMIUM_PATH`).
 - 2026-12-13: three.js in headless Chrome needs SwiftShader flags (in `render.mjs`). 3D renders ~6 fps in the cloud vs ~19 fps for SVG, so budget ~1 min per 10 s.
 
+- 2026-12-13: faster-whisper's own decoder crashed on this PyAV version. `study.py` decodes audio with FFmpeg to a numpy array instead.
+- 2026-12-13: Scene-cut detection (threshold 0.3) misses soft crossfades. It's fine for TikToks (mostly hard cuts); lower `--threshold` if a video looks under-counted.
+
 ## Visual / editorial
 - 2026-12-13: 3D framing: first try had the camera too close (head huge, cards overlapping), second try put captions over the face. Use camera `(0, 1.4, 13)` looking at `(0, 1.0, 0)` for a waist-up 9:16 shot.
 - 2026-12-13: Keep labels clear of particle fields (exclude a box around text when scattering random objects).
+- 2026-12-13: Low-poly: drop blush spheres (faceted blush looks like bruises); keep eyes smooth so they still read as eyes.
 - 2026-12-13: Long text in end cards overflows at 110 px. ~96 px max for 16-character lines inside a 940 px card.
 
 ## From user feedback
-- *(none yet)*
+- 2026-12-13: User wants **low-poly 3D** (faceted, flat-shaded), the style getting the most views now. The smooth clay test was "not exactly it". Low-poly mode added to `character3d.js` (`style: 'lowpoly'`).
+- 2026-12-13: User wants a **bank of viral videos** to study and remake (format, not copies). See [[_Video Bank]].

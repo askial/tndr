@@ -5,6 +5,7 @@
 //   node render.mjs videos/001-why-is-the-sky-blue --stills 12 -> out/<name>-contact.jpg (review before full render)
 //   node render.mjs videos/001-... --from 4 --to 9              -> render only a section
 //   node render.mjs videos/001-... --scale 0.5                  -> half-res fast draft
+//   node render.mjs videos/000-... --query style=lowpoly        -> scene variant via URL params
 //
 // A video folder holds: scene.html (must set window.VIDEO, window.renderFrame, window.READY),
 // timeline.json, and optionally voice.mp3 / music.wav which get mixed in.
@@ -18,7 +19,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const args = process.argv.slice(2);
-const dir = path.resolve(args.find((a) => !a.startsWith('--') && !/^[\d.]+$/.test(a)) || '');
+const dir = path.resolve(args[0] && !args[0].startsWith('--') ? args[0] : '');
 const opt = (name, dflt) => {
   const i = args.indexOf(`--${name}`);
   return i === -1 ? dflt : Number(args[i + 1]);
@@ -27,7 +28,10 @@ if (!fs.existsSync(path.join(dir, 'scene.html'))) {
   console.error('usage: node render.mjs <video-folder> [--stills N] [--from s] [--to s] [--scale f]');
   process.exit(1);
 }
-const name = path.basename(dir);
+// --query style=lowpoly  -> passed to the scene as ?style=lowpoly (variants of one scene), added to output name
+const qi = args.indexOf('--query');
+const query = qi === -1 ? '' : args[qi + 1];
+const name = path.basename(dir) + (query ? '-' + query.replace(/[^a-z0-9]+/gi, '-') : '');
 const root = path.dirname(new URL(import.meta.url).pathname);
 const outDir = path.join(root, 'out');
 fs.mkdirSync(outDir, { recursive: true });
@@ -41,7 +45,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const url = `http://127.0.0.1:${server.address().port}/${path.relative(root, dir)}/scene.html`;
+const url = `http://127.0.0.1:${server.address().port}/${path.relative(root, dir)}/scene.html${query ? '?' + query : ''}`;
 
 // GPU-less WebGL (three.js) needs SwiftShader; harmless for plain SVG scenes.
 const launchArgs = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];

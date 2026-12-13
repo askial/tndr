@@ -7,6 +7,7 @@ All commands run from `studio/`. Each video lives in `studio/videos/NNN-slug/`.
 
 | Step | What | Command / file |
 |------|------|----------------|
+| 0. Study | Add viral references to the [[_Video Bank]]: `python3 tools/study.py <video.mp4> --account @x --views 1M` | `brain/Bank/` |
 | 1. Topic | Pick from [[Idea backlog]]. One question, one answer | n/a |
 | 2. Script | Write `script.md` using [[Script formula]]. One sentence per line = one shot. `[notes]` = visuals | `videos/NNN/script.md` |
 | 3. Timing | **With voice** (your computer): `python3 tools/voice.py videos/NNN`, which writes `voice.mp3` + `timeline.json`. **Without voice**: `python3 tools/timeline.py videos/NNN` estimates timings | `timeline.json` |
