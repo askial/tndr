@@ -23,7 +23,7 @@ updated: 2026-12-14
 ## Rules for a facts channel (non-negotiable)
 1. **Every number gets checked against a reliable source before animation.** Log the sources in the video note. One wrong stat, and the comments are all about the mistake.
 2. **Comparisons must be fair.** Same competition, or per-90 numbers, and say so. ("Better than Messi" with a Premier League player doesn't work: Messi never played there. Pick a fair angle.)
-3. **No club crests, league logos, broadcast footage or sponsor logos.** Kits in club *colours* only. Player caricatures are drawn in our own style.
+3. ~~No club crests or league logos.~~ **2026-12-14: the user chose to use the real PL logo and club crests** (risk explained: IP takedown reports, monetisation review). Still no broadcast footage or sponsor logos. Player caricatures are drawn in our own style.
 4. Length **61 to 65 s** (just over 1 min, the same as the references).
 
 ## Visual style (flat 2D football)

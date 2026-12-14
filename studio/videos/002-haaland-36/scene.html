@@ -22,7 +22,7 @@
 // Haaland 36, v2: ~41 shots cut on spoken words. Backgrounds change per shot.
 import { clamp, lerp, ease, prog, rng, set, pop, drawOn, makeCaptions, loadTimeline, sfx, collectCues } from '../../engine/motion.js';
 import { stadiumBg, bust, silhouette, trophy, ball, bigText, footballCss, C, INK,
-  figure, POSES, posePlayer, pitchBg, netPath, stageBg, burstBg, phone } from '../../engine/football2d.js';
+  figure, POSES, posePlayer, pitchBg, netPath, stageBg, burstBg, phone, logo, caseFile, typeLines } from '../../engine/football2d.js';
 
 document.getElementById('fcss').textContent = footballCss;
 const TL = await loadTimeline();
@@ -37,20 +37,33 @@ const W = (i, w) => {
   return hit ? hit.start : S(i);
 };
 const $ = (id) => document.getElementById(id);
+// real league / club logos (user decision 2026-12-14). Inlined as data URIs so every frame has them decoded.
+const L = {};
+// the PL wordmark is dark purple: always sit it on a white rounded badge, centred at (x, y), w wide
+const plBadge = (w = 300, x = 0, y = 0) => `<rect x="${x - w / 2}" y="${y - w * 0.22}" width="${w}" height="${w * 0.44}" rx="${w * 0.08}" fill="#FFF" class="ol-thin"/>${logo(L.pl, w * 0.86, x, y).replace(/height="[^"]*"/, `height="${w * 0.36}"`).replace(/ y="[^"]*"/, ` y="${y - w * 0.18}"`)}`;
+await Promise.all(['pl', 'newcastle', 'blackburn', 'liverpool', 'mancity', 'dortmund', 'bayern', 'barcelona'].map(async (k) => {
+  const txt = await (await fetch(`../../assets/logos/${k}.svg`)).text();
+  L[k] = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(txt)));
+  const im = new Image(); im.src = L[k]; await im.decode().catch(() => {});
+}));
 window.VIDEO = { width: 1080, height: 1920, fps: 30, duration: TL.duration };
 
 // ---------- looks (club colours only, no crests) ----------
-const HAA = { hair: 'bun', hairColor: '#E9C46A', skin: '#F5D0B5', kit: { type: 'solid', c1: C.sky, shorts: '#FFFFFF', socks: C.sky } };
-const COLE = { hair: 'crop', hairColor: '#1E1611', skin: '#8A5A3C', kit: { type: 'stripes', c1: '#16161A', c2: '#F4F4F4', shorts: '#16161A', socks: '#16161A' } };
-const SHEA = { hair: 'short', hairColor: '#4A3A2A', kit: { type: 'halves', c1: '#1D5BBF', c2: '#F4F4F4', shorts: '#FFFFFF', socks: '#1D5BBF' } };
-const SALAH = { hair: 'swept', hairColor: '#1E1611', skin: '#B07A55', beard: true, kit: { type: 'solid', c1: '#C8102E', shorts: '#C8102E', socks: '#C8102E' } };
-const LEWY = { hair: 'short', hairColor: '#3A2A1E', skin: '#F0C8A8', kit: { type: 'solid', c1: '#DC052D', shorts: '#DC052D', socks: '#DC052D' } };
-const MESSI = { hair: 'swept', hairColor: '#5A3A22', skin: '#EBC2A0', beard: true, kit: { type: 'stripes', c1: '#A50044', c2: '#004D98', shorts: '#004D98', socks: '#004D98' } };
+const HAA = { crest: L.mancity, hair: 'bun', hairColor: '#E9C46A', skin: '#F5D0B5', kit: { type: 'solid', c1: C.sky, shorts: '#FFFFFF', socks: C.sky } };
+const COLE = { crest: L.newcastle, hair: 'crop', hairColor: '#1E1611', skin: '#8A5A3C', kit: { type: 'stripes', c1: '#16161A', c2: '#F4F4F4', shorts: '#16161A', socks: '#16161A' } };
+const SHEA = { crest: L.blackburn, hair: 'short', hairColor: '#4A3A2A', kit: { type: 'halves', c1: '#1D5BBF', c2: '#F4F4F4', shorts: '#FFFFFF', socks: '#1D5BBF' } };
+const SALAH = { crest: L.liverpool, hair: 'swept', hairColor: '#1E1611', skin: '#B07A55', beard: true, kit: { type: 'solid', c1: '#C8102E', shorts: '#C8102E', socks: '#C8102E' } };
+const LEWY = { crest: L.bayern, hair: 'short', hairColor: '#3A2A1E', skin: '#F0C8A8', kit: { type: 'solid', c1: '#DC052D', shorts: '#DC052D', socks: '#DC052D' } };
+const MESSI = { crest: L.barcelona, hair: 'swept', hairColor: '#5A3A22', skin: '#EBC2A0', beard: true, kit: { type: 'stripes', c1: '#A50044', c2: '#004D98', shorts: '#004D98', socks: '#004D98' } };
 const DADF = { hair: 'swept', hairColor: '#C9A45C', skin: '#F2C8A8', kit: { type: 'solid', c1: '#8EC3EA', shorts: '#FFFFFF', socks: '#8EC3EA' } };
 const SIL = { hair: 'bun', hairColor: '#111827', skin: '#111827', boot: '#111827', kit: { type: 'solid', c1: '#111827', shorts: '#111827', socks: '#111827' } };
-const BUST_HAA = { hair: 'bun', hairColor: '#E9C46A', skin: '#F5D0B5', eyeColor: '#3C6E9E', kit: { type: 'solid', c1: C.sky, c2: '#FFFFFF', collar: '#FFFFFF', numColor: '#FFFFFF' } };
-const BUST_COLE = { hair: 'crop', hairColor: '#1E1611', skin: '#8A5A3C', shade: 'rgba(30,10,10,0.3)', eyeColor: '#3B2414', kit: { type: 'stripes', c1: '#16161A', c2: '#F4F4F4', collar: '#F4F4F4' } };
+const BUST_HAA = { crest: L.mancity, hair: 'bun', hairColor: '#E9C46A', skin: '#F5D0B5', eyeColor: '#3C6E9E', kit: { type: 'solid', c1: C.sky, c2: '#FFFFFF', collar: '#FFFFFF', numColor: '#FFFFFF' } };
+const BUST_COLE = { crest: L.newcastle, hair: 'crop', hairColor: '#1E1611', skin: '#8A5A3C', shade: 'rgba(30,10,10,0.3)', eyeColor: '#3B2414', kit: { type: 'stripes', c1: '#16161A', c2: '#F4F4F4', collar: '#F4F4F4' } };
 const BUST_DAD = { hair: 'swept', hairColor: '#C9A45C', skin: '#F2C8A8', angry: false, eyeColor: '#3C6E9E', kit: { type: 'solid', c1: '#8EC3EA', c2: '#FFFFFF', collar: '#FFFFFF' } };
+const BUST_SHEA = { crest: L.blackburn, hair: 'short', hairColor: '#4A3A2A', eyeColor: '#3C6E9E', kit: { type: 'halves', c1: '#1D5BBF', c2: '#F4F4F4', collar: '#F4F4F4' } };
+const BUST_SALAH = { crest: L.liverpool, hair: 'swept', hairColor: '#1E1611', skin: '#B07A55', shade: 'rgba(40,15,10,0.28)', beard: true, eyeColor: '#3B2414', kit: { type: 'solid', c1: '#C8102E', collar: '#C8102E' } };
+const BUST_LEWY = { crest: L.bayern, hair: 'short', hairColor: '#3A2A1E', skin: '#F0C8A8', eyeColor: '#3C6E9E', kit: { type: 'solid', c1: '#DC052D', collar: '#FFFFFF' } };
+const BUST_MESSI = { crest: L.barcelona, hair: 'swept', hairColor: '#5A3A22', skin: '#EBC2A0', beard: true, angry: false, eyeColor: '#4A3020', kit: { type: 'stripes', c1: '#A50044', c2: '#004D98', collar: '#004D98' } };
 const RIM = 'drop-shadow(0 0 3px #9FD3FF) drop-shadow(0 0 18px rgba(108,171,221,0.75))';
 
 const flag = (kind) => ({
@@ -74,11 +87,31 @@ const GROUND = 1300;
 const SH = [];
 const shot = (id, at, bg, html, anim, opt = {}) => SH.push({ id, at, bg, html, anim, ...opt });
 
+
+// ===== case-file intro (user liked the dad's photo-file look, 2026-12-14) =====
+// big name on top, folder pops, photo drops in, details type out, stamp slams on `stampAt`.
+const cfShot = (id, at, bg, { name, nameCol = C.white, no, photo, photoBg, caption, lines, crest, stamp, stampCol, stampAt = 0.6, cps = 40, sepia = false, extra = '', anim = null }) =>
+  shot(id, at, bg, `
+  ${P(id + '-n', 540, 250, `<text text-anchor="middle" class="big" style="font-size:${name.length > 13 ? 92 : name.length > 10 ? 110 : 140}px" fill="${nameCol}">${name}</text>`)}
+  <g transform="translate(540 880) scale(0.96)">${caseFile({ id, no, photo, photoBg, caption, lines, crest, stamp, stampCol })}</g>${extra}`,
+  (t, a) => {
+    pop(id + '-folder', t, a, 0.3);
+    const pd = clamp((t - a - 0.08) / 0.3);
+    set($(id + '-photo'), { opacity: pd > 0 ? 1 : 0, transform: `translateY(${(1 - ease.out(pd)) * -260}px) rotate(${(1 - ease.out(pd)) * -12}deg)` });
+    const typedEnd = typeLines(id, lines.length, t, a + 0.2, cps);
+    sfx('typing', a + 0.2, { dur: +(Math.min(typedEnd, a + 1.6) - a - 0.2).toFixed(2) }); sfx('paper', a + 0.06);
+    slam(id + '-n', t, a + 0.02);
+    const st = typeof stampAt === 'number' && stampAt < 20 ? a + stampAt : stampAt;
+    slam(id + '-stamp', t, st);
+    if (anim) anim(t, a);
+  }, { sepia });
+
 // ===== HOOK =====
 shot('s-q', 0, ['burst', '#1D5BBF'], `
   ${P('q-sil', 540, 1430, silhouette({ id: 'qs' }), 0.95)}
-  ${P('q-mark', 540, 520, bigText('?', { size: 380, fill: C.gold }))}`,
-(t, a) => { pop('q-sil', t, a, 0.35); slam('q-mark', t, a + 0.25, `rotate(${Math.sin(t * 5) * 10}deg)`); },
+  ${P('q-mark', 540, 520, bigText('?', { size: 380, fill: C.gold }))}
+  ${P('q-pl', 540, 190, plBadge(340))}`,
+(t, a) => { pop('q-sil', t, a, 0.35); pop('q-pl', t, a + 0.1, 0.3); slam('q-mark', t, a + 0.25, `rotate(${Math.sin(t * 5) * 10}deg)`); },
 { rim: ['q-sil'] });
 
 shot('s-broke', W(0, 'broke'), ['pitch'], `
@@ -91,9 +124,9 @@ shot('s-plaque', W(0, 'record'), ['stadium'], `
   ${P('pl', 540, 760, `
     <rect x="-400" y="-260" width="800" height="520" rx="30" fill="#24324D" stroke="${C.gold}" stroke-width="14"/>
     <rect x="-370" y="-230" width="740" height="460" rx="18" fill="none" stroke="${C.gold}" stroke-opacity="0.5" stroke-width="4"/>
-    <text y="-120" text-anchor="middle" class="lbl" fill="${C.gold}">PREMIER LEAGUE</text>
-    <text y="-50" text-anchor="middle" class="lbl">GOALS IN A SEASON</text>
-    ${bigText('34', { size: 240, fill: C.white }).replace('<text ', '<text y="100" ')}
+    ${plBadge(300, 0, -160)}
+    <text y="-30" text-anchor="middle" class="lbl">GOALS IN A SEASON</text>
+    ${bigText('34', { size: 220, fill: C.white }).replace('<text ', '<text y="120" ')}
     <path id="crack" pathLength="1" d="M-60,-260 L-20,-150 L-80,-60 L10,30 L-40,120 L30,260 M-20,-150 L90,-110 M10,30 L130,60" stroke="${INK}" stroke-width="12" fill="none" stroke-linejoin="round"/>`)}`,
 (t, a) => { pop('pl', t, a, 0.3); drawOn('crack', t, a + 0.35, 0.25); if (t > a + 0.35) kick(a + 0.35); sfx('crack', a + 0.35);
   $('pl').style.transform += ` rotate(${t > a + 0.4 ? 2 : 0}deg)`; });
@@ -140,30 +173,34 @@ shot('s-years', S(2), ['stadium'], `
 
 shot('s-34', W(2, 'thirty-four'), ['burst', '#C98A00'], `
   ${P('r34', 540, 720, bigText('34', { size: 520, fill: C.white }))}
-  ${P('r34-l', 540, 1110, `<text text-anchor="middle" class="lbl">THE RECORD</text>`)}`,
-(t, a) => { slam('r34', t, a + 0.02); pop('r34-l', t, a + 0.3, 0.3); }, { confetti: true });
+  ${P('r34-l', 540, 1110, `<text text-anchor="middle" class="lbl">THE RECORD</text>`)}
+  ${P('r34-pl', 540, 250, plBadge(400))}`,
+(t, a) => { slam('r34', t, a + 0.02); pop('r34-l', t, a + 0.3, 0.3); pop('r34-pl', t, a + 0.1, 0.3); }, { confetti: true });
 
-shot('s-cole', S(3), ['pitch'], `
+cfShot('cf-cole', S(3), ['burst', '#2B2B33'], { name: 'ANDY COLE', no: '#01', photo: bust({ id: 'cfc', ...BUST_COLE }), photoBg: '#8A93A6',
+  caption: 'A. COLE', crest: L.newcastle, lines: [['CLUB', 'NEWCASTLE'], ['SEASON', '1993/94'], ['GAMES', '40']], stamp: '34 GOALS', stampAt: 0.75 });
+
+shot('s-cole', W(3, 'newcastle'), ['pitch'], `
   ${FIG('kf1', COLE)} ${BALL('kb1')}
-  ${P('cole-n', 540, 300, `<text text-anchor="middle" class="mid" style="font-size:130px" fill="${C.white}">ANDY COLE</text>`)}`,
-(t, a) => { goal('kf1', 'kb1', t, a, { kickAt: 0.5, x0: -60 }); slam('cole-n', t, a + 0.05); });
+  ${P('cole-n', 540, 300, `<text text-anchor="middle" class="mid" style="font-size:130px" fill="${C.white}">ANDY COLE</text>`)}
+  ${P('cole-c', 540, 490, logo(L.newcastle, 200))}`,
+(t, a) => { goal('kf1', 'kb1', t, a, { kickAt: 0.35, x0: 220 }); pop('cole-n', t, a, 0.2); pop('cole-c', t, a + 0.1, 0.25); });
 
-shot('s-cole2', W(3, 'newcastle'), ['burst', '#2B2B33'], `
-  ${P('cb', 540, 1440, bust({ id: 'cb', ...BUST_COLE, label: 'NEWCASTLE' }), 0.82)}
-  ${P('cb-n', 540, 420, bigText('34', { size: 300, fill: C.gold }))}
-  ${P('cb-y', 540, 620, chip('1993/94', { w: 360 }))}`,
-(t, a) => { pop('cb', t, a, 0.3); idle('cb', t); blink('cb', t, 0.3); slam('cb-n', t, a + 0.2); pop('cb-y', t, a + 0.45, 0.3); });
+cfShot('cf-shea', S(4), ['burst', '#1D5BBF'], { name: 'ALAN SHEARER', no: '#02', photo: bust({ id: 'cfs', ...BUST_SHEA }), photoBg: '#9DB4D6',
+  caption: 'A. SHEARER', crest: L.blackburn, lines: [['CLUB', 'BLACKBURN'], ['SEASON', '1994/95'], ['GAMES', '42 OF 42']], stamp: '34 GOALS', stampAt: 0.5, cps: 75 });
 
-shot('s-shearer', S(4), ['pitch'], `
+shot('s-shearer', W(4, 'matched') - 0.05, ['pitch'], `
   ${FIG('kf2', SHEA)} ${BALL('kb2')}
   ${P('sh-n', 540, 300, `<text text-anchor="middle" class="mid" style="font-size:120px" fill="${C.white}">ALAN SHEARER</text>`)}
-  ${P('sh-34', 540, 470, chip('34 · MATCHED IT', { w: 560 }))}`,
-(t, a) => { goal('kf2', 'kb2', t, a, { kickAt: 0.45, x0: -40, cel: 'salute' }); slam('sh-n', t, a + 0.05); pop('sh-34', t, W(4, 'matched'), 0.3); });
+  ${P('sh-34', 540, 470, chip('34 · MATCHED IT', { w: 560 }))}
+  ${P('sh-c', 940, 470, logo(L.blackburn, 140))}`,
+(t, a) => { goal('kf2', 'kb2', t, a, { kickAt: 0.3, x0: 260, cel: 'salute' }); pop('sh-n', t, a, 0.2); pop('sh-34', t, a + 0.1, 0.25); pop('sh-c', t, a + 0.15, 0.25); });
 
 shot('s-shea-cup', W(4, 'won'), ['stage'], `
   ${FIG('kf3', SHEA, HELD_TROPHY)}
-  ${P('scup-t', 540, 220, `<text text-anchor="middle" class="mid" style="font-size:120px" fill="${C.gold}">CHAMPIONS</text><text y="100" text-anchor="middle" class="lbl">BLACKBURN · 1995</text>`)}`,
-(t, a) => { const s = 1.7; place('kf3', 520, 1320 - 150 * s, s); posePlayer('kf3', POSES.lift(t * 6)); slam('scup-t', t, a + 0.3);
+  ${P('scup-t', 540, 220, `<text text-anchor="middle" class="mid" style="font-size:120px" fill="${C.gold}">CHAMPIONS</text><text y="100" text-anchor="middle" class="lbl">BLACKBURN · 1995</text>`)}
+  ${P('scup-c', 900, 440, logo(L.blackburn, 150))} ${P('scup-pl', 180, 440, plBadge(240))}`,
+(t, a) => { const s = 1.7; place('kf3', 520, 1320 - 150 * s, s); posePlayer('kf3', POSES.lift(t * 6)); slam('scup-t', t, a + 0.3); pop('scup-c', t, a + 0.15, 0.3); pop('scup-pl', t, a + 0.25, 0.3);
   $('stage-beams').setAttribute('transform', 'translate(0 0)'); }, { confetti: true });
 
 shot('s-grid', S(5), ['burst', '#1D5BBF'], `
@@ -207,16 +244,20 @@ shot('s-lock', W(6, 'thirty-four') - 0.05, ['burst', '#3B2A55'], `
 (t, a) => { pop('lk-n', t, a, 0.25); const c = prog(t, a + 0.25, 0.3, ease.out); $('chains').style.opacity = c; sfx('chain', a + 0.25); $('chains').setAttribute('transform', `translate(${(1 - c) * -300} 0)`);
   slam('lk', t, a + 0.55); slam('lk-l', t, W(6, 'impossible')); });
 
-shot('s-salah', W(6, 'salah') - 0.25, ['pitch'], `
+cfShot('cf-salah', W(6, 'salah') - 0.25, ['burst', '#8E1020'], { name: 'MO SALAH', no: '#03', photo: bust({ id: 'cfsa', ...BUST_SALAH }), photoBg: '#D9A0A0',
+  caption: 'M. SALAH', crest: L.liverpool, lines: [['CLUB', 'LIVERPOOL'], ['SEASON', '2017/18'], ['GAMES', '36']], stamp: '32 GOALS', stampAt: 0.7, cps: 50 });
+
+shot('s-salah', W(6, 'thirty-two') - 0.35, ['pitch'], `
   ${FIG('kf5', SALAH)}
   ${P('sal-c', 540, 360, `<rect x="-330" y="-120" width="660" height="240" rx="36" fill="${INK}" stroke="${C.red}" stroke-width="8"/>
-    <text x="-120" y="20" text-anchor="middle" class="chip" style="font-size:56px">SALAH</text>
-    <text id="sal-t" x="170" y="55" text-anchor="middle" class="big" style="font-size:150px" fill="${C.gold}">0</text>`)}
+    ${logo(L.liverpool, 150, -240, 0)}
+    <text x="-60" y="20" text-anchor="middle" class="chip" style="font-size:56px">SALAH</text>
+    <text id="sal-t" x="190" y="55" text-anchor="middle" class="big" style="font-size:150px" fill="${C.gold}">0</text>`)}
   ${P('sal-x', 870, 250, `<path d="M-60,-60 L60,60 M60,-60 L-60,60" stroke="${INK}" stroke-width="44" stroke-linecap="round"/><path d="M-60,-60 L60,60 M60,-60 L-60,60" stroke="${C.red}" stroke-width="26" stroke-linecap="round"/>`)}
   ${P('sal-l', 540, 620, `<text text-anchor="middle" class="lbl">STOPPED AT 32</text>`)}`,
-(t, a) => { const s = 1.8, k = t - a; const x = lerp(-100, 560, clamp(k / 1.2)); place('kf5', x, GROUND - 150 * s, s);
-  posePlayer('kf5', k < 1.2 ? POSES.run(t * 13) : POSES.stand());
-  pop('sal-c', t, a, 0.3); $('sal-t').textContent = Math.round(32 * prog(t, a + 0.2, 1.1, ease.out)); sfx('ticks', a + 0.2, { n: 12, gap: 0.09 });
+(t, a) => { const s = 1.8, k = t - a; const x = lerp(60, 560, clamp(k / 0.8)); place('kf5', x, GROUND - 150 * s, s);
+  posePlayer('kf5', k < 0.8 ? POSES.run(t * 13) : POSES.stand());
+  pop('sal-c', t, a, 0.2); $('sal-t').textContent = Math.round(32 * prog(t, a, 0.45, ease.out)); sfx('ticks', a, { n: 6, gap: 0.07 });
   slam('sal-x', t, W(6, 'thirty-two') + 0.1); pop('sal-l', t, W(6, 'thirty-two') + 0.2, 0.3); });
 
 // ===== THE SIGNING / REVEAL =====
@@ -225,7 +266,7 @@ shot('s-2022', S(7), ['burst', '#2A8FD0'], `${P('y22', 540, 760, bigText('2022',
 
 shot('s-sign', W(7, 'city'), ['burst', '#1B2A4A'], `
   ${P('doc', 540, 840, `<rect x="-330" y="-430" width="660" height="860" rx="20" fill="#FFFDF5" class="ol"/>
-    <text y="-320" text-anchor="middle" style="font:900 60px Inter" fill="${INK}">CONTRACT</text>
+    <text x="-60" y="-320" text-anchor="middle" style="font:900 60px Inter" fill="${INK}">CONTRACT</text>${logo(L.mancity, 110, 220, -340)}
     ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="-260" y="${-240 + i * 70}" width="${i % 3 === 2 ? 340 : 520}" height="18" rx="9" fill="#C9CFDA"/>`).join('')}
     <rect x="-260" y="260" width="520" height="6" fill="${INK}"/>
     <path id="sig" pathLength="1" d="M-230,240 C-200,150 -170,150 -180,230 C-170,180 -130,160 -120,230 C-100,170 -60,170 -50,225 C-20,170 10,200 30,220 C60,160 100,170 120,215 C150,190 190,190 230,200" stroke="#1D5BBF" stroke-width="10" fill="none" stroke-linecap="round"/>
@@ -236,12 +277,12 @@ shot('s-sign', W(7, 'city'), ['burst', '#1B2A4A'], `
   $('pen').setAttribute('transform', `translate(${pt.x} ${pt.y})`); });
 
 shot('s-plane', W(7, 'twenty-one'), ['stadium'], `
-  ${P('tf', 540, 520, `<rect x="-460" y="-200" width="920" height="400" rx="40" fill="${INK}" stroke="${C.sky}" stroke-width="10"/>
-    <text x="-230" y="-10" text-anchor="middle" class="chip" style="font-size:56px" fill="#FDE100">DORTMUND</text>
-    <text x="240" y="-10" text-anchor="middle" class="chip" style="font-size:56px" fill="${C.sky}">MAN CITY</text>
+  ${P('tf', 540, 520, `<rect x="-460" y="-230" width="920" height="470" rx="40" fill="${INK}" stroke="${C.sky}" stroke-width="10"/>${logo(L.dortmund, 140, -320, -90)}${logo(L.mancity, 140, 320, -90)}
+    <text x="-300" y="40" text-anchor="middle" class="chip" style="font-size:42px" fill="#FDE100">DORTMUND</text>
+    <text x="300" y="40" text-anchor="middle" class="chip" style="font-size:42px" fill="${C.sky}">MAN CITY</text>
     <path d="M-110,-110 C-40,-200 40,-200 110,-110" stroke="#FFF" stroke-width="8" stroke-dasharray="20 16" fill="none"/>
     <g id="plane"><path d="M-50,0 L40,-8 C60,-8 70,0 60,8 L-50,8 Z M-10,-4 L-40,-50 L-20,-50 L20,-4 Z M-10,4 L-40,50 L-20,50 L20,4 Z M-50,-2 L-64,-26 L-54,-26 L-36,-2 Z" fill="#FFF" class="ol-thin"/></g>
-    <text y="140" text-anchor="middle" class="big" style="font-size:120px" fill="${C.gold}">AGE 21</text>`)}
+    <text y="180" text-anchor="middle" class="big" style="font-size:110px" fill="${C.gold}">AGE 21</text>`)}
   ${FIG('kf6', SIL)}`,
 (t, a) => { pop('tf', t, a, 0.3); const k = prog(t, a + 0.2, 1.2, ease.inOut), x = lerp(-110, 110, k), y = -110 - 70 * Math.sin(Math.PI * k);
   const ang = Math.atan2(-70 * Math.PI * Math.cos(Math.PI * k), 220) * 57.3;
@@ -249,13 +290,11 @@ shot('s-plane', W(7, 'twenty-one'), ['stadium'], `
   const s = 1.7; place('kf6', lerp(-150, 540, prog(t, a, 1.6, ease.out)), GROUND - 150 * s + 40, s); posePlayer('kf6', t - a < 1.6 ? POSES.run(t * 13) : POSES.stand()); },
 { rim: ['kf6-pos'] });
 
-shot('s-reveal', S(8), ['burst', '#2A8FD0'], `
-  ${P('rv-sil', 540, 1440, silhouette({ id: 'rvs' }), 0.85)}
-  ${P('rv', 540, 1440, bust({ id: 'rv', ...BUST_HAA, number: 9 }), 0.85)}
-  ${P('rv-n', 540, 330, `<text y="-40" text-anchor="middle" class="mid" style="font-size:100px" fill="${C.white}">ERLING</text><text y="100" text-anchor="middle" class="big" style="font-size:170px" fill="${C.sky}">HAALAND</text>`)}`,
-(t, a) => { const rv = W(8, 'haaland') - 0.05; set($('rv-sil'), { opacity: t < rv ? 1 : 0 });
-  set($('rv'), { opacity: t >= rv ? 1 : 0, transform: `scale(${t >= rv ? lerp(1.15, 1, ease.out(clamp((t - rv) / 0.3))) : 1})` });
-  flash(t, rv); slam('rv-n', t, rv); blink('rv', t, 0.1); }, { rim: ['rv-sil'] });
+cfShot('cf-haa', S(8), ['burst', '#2A8FD0'], { name: 'ERLING HAALAND', nameCol: C.sky, no: '#09',
+  photo: `<g id="rv-sil">${silhouette({ id: 'rvs' })}</g><g id="rv">${bust({ id: 'rv', ...BUST_HAA, number: 9 })}</g>`, photoBg: '#BFE0F7',
+  caption: 'E. HAALAND', crest: L.mancity, lines: [['FROM', 'DORTMUND'], ['AGE', '21'], ['SEASON', '2022/23']], stamp: 'SIGNED', stampCol: C.sky, cps: 60,
+  stampAt: 0.55, anim: (t, a) => { const rv = W(8, 'haaland') - 0.05; set($('rv-sil'), { opacity: t < rv ? 1 : 0 }); set($('rv'), { opacity: t >= rv ? 1 : 0 });
+    flash(t, rv); blink('rv', t, 0.1); set($('cf-haa-n'), { opacity: t >= rv ? 1 : 0 }); } });
 
 // ===== STAT BARRAGE =====
 shot('s-36', S(9), ['pitch'], `
@@ -269,10 +308,11 @@ shot('s-board', W(9, 'thirty-five'), ['stadium'], `
   ${P('sb', 540, 700, `<rect x="-470" y="-330" width="940" height="660" rx="30" fill="#05070C" stroke="#3A4560" stroke-width="16"/>
     <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.5" fill="#1A2030"/></pattern>
     <rect x="-450" y="-310" width="900" height="620" rx="20" fill="url(#dots)"/>
-    <text x="-220" y="-40" text-anchor="middle" class="led" fill="${C.gold}">36</text><text x="220" y="-40" text-anchor="middle" class="led" fill="${C.sky}">35</text>
-    <text x="-220" y="40" text-anchor="middle" class="chip" style="font-size:52px" fill="${C.gold}">GOALS</text>
-    <text x="220" y="40" text-anchor="middle" class="chip" style="font-size:52px" fill="${C.sky}">GAMES</text>
-    <rect x="-400" y="120" width="800" height="8" fill="#3A4560"/>
+    ${plBadge(230, 0, -245)}
+    <text x="-220" y="-20" text-anchor="middle" class="led" fill="${C.gold}">36</text><text x="220" y="-20" text-anchor="middle" class="led" fill="${C.sky}">35</text>
+    <text x="-220" y="60" text-anchor="middle" class="chip" style="font-size:52px" fill="${C.gold}">GOALS</text>
+    <text x="220" y="60" text-anchor="middle" class="chip" style="font-size:52px" fill="${C.sky}">GAMES</text>
+    <rect x="-400" y="130" width="800" height="8" fill="#3A4560"/>
     <text y="240" text-anchor="middle" class="chip" style="font-size:60px" fill="#FFF" id="sb-new">NEW RECORD</text>`)}`,
 (t, a) => { pop('sb', t, a, 0.3); sfx('buzzer', a + 0.5); $('sb-new').style.opacity = t > a + 0.5 ? (Math.floor((t - a) * 6) % 2 ? 1 : 0.35) : 0; });
 
@@ -306,10 +346,12 @@ shot('s-ten', W(11, 'another'), ['burst', '#C98A00'], `
 
 shot('s-52', S(12), ['stadium'], `
   ${P('n52', 540, 680, bigText('52', { size: 480, fill: C.gold }))}
-  ${P('n52-l', 540, 1060, `<text text-anchor="middle" class="lbl">ALL COMPETITIONS</text>`)}`,
-(t, a) => { slam('n52', t, a + 0.5, `rotate(${Math.sin(t * 3) * 3}deg)`); pop('n52-l', t, a + 0.1, 0.3); }, { confetti: true });
+  ${P('n52-l', 540, 1060, `<text text-anchor="middle" class="lbl">ALL COMPETITIONS</text>`)}
+  ${P('n52-c', 540, 260, logo(L.mancity, 220))}`,
+(t, a) => { slam('n52', t, a + 0.5, `rotate(${Math.sin(t * 3) * 3}deg)`); pop('n52-l', t, a + 0.1, 0.3); pop('n52-c', t, a, 0.3); }, { confetti: true });
 
 shot('s-44', W(12, 'no') - 0.05, ['burst', '#1B2A4A'], `
+  ${plBadge(300, 540, 190)}
   <text x="540" y="330" text-anchor="middle" class="lbl">PREMIER LEAGUE PLAYERS</text>
   <text x="540" y="410" text-anchor="middle" class="lbl" style="font-size:40px" fill="${C.grey}">ALL COMPETITIONS, ONE SEASON</text>
   <rect x="140" y="560" width="800" height="150" rx="24" fill="#26364F" class="ol-thin"/>
@@ -326,22 +368,19 @@ shot('s-44', W(12, 'no') - 0.05, ['burst', '#1B2A4A'], `
 shot('s-treble', S(13), ['stage'], `
   ${FIG('kf9', HAA, HELD_TROPHY)}
   ${P('tr0', 190, 1290, trophy(), 0.5)} ${P('tr2', 890, 1290, trophy(), 0.5)}
+  ${P('tr-c', 170, 480, logo(L.mancity, 190))}
   ${P('tr-t', 540, 250, bigText('TREBLE', { size: 200, fill: C.gold }))}`,
 (t, a) => { const s = 1.7; place('kf9', 520, 1320 - 150 * s, s); posePlayer('kf9', POSES.lift(t * 6)); slam('tr-t', t, W(13, 'treble'));
-  pop('tr0', t, a + 0.15, 0.3); pop('tr2', t, a + 0.25, 0.3); $('stage-beams').setAttribute('transform', 'translate(0 0)'); }, { confetti: true });
+  pop('tr0', t, a + 0.15, 0.3); pop('tr-c', t, a + 0.05, 0.3); pop('tr2', t, a + 0.25, 0.3); $('stage-beams').setAttribute('transform', 'translate(0 0)'); }, { confetti: true });
 
 // ===== TWIST =====
 shot('s-crazy', S(14), ['burst', '#B3202D'], `
   ${P('cz', 540, 760, `<text y="-90" text-anchor="middle" class="big" style="font-size:150px" fill="${C.white}">THE CRAZY</text><text y="90" text-anchor="middle" class="big" style="font-size:190px" fill="${C.gold}">PART…</text>`)}`,
 (t, a) => slam('cz', t, W(14, 'crazy') - 0.1, `rotate(${Math.sin(t * 10) * 2}deg)`));
 
-shot('s-dad', W(14, 'dad') - 0.1, ['stadium'], `
-  ${P('frame', 540, 860, `<rect x="-380" y="-480" width="760" height="900" fill="#F4E9D0" class="ol"/><rect x="-340" y="-440" width="680" height="700" fill="#7A6A55"/>
-    <clipPath id="frame-c"><rect x="-340" y="-440" width="680" height="700"/></clipPath>
-    <g clip-path="url(#frame-c)"><g transform="translate(0 290) scale(0.78)"><g style="filter:sepia(0.7)">${bust({ id: 'dd', ...BUST_DAD })}</g></g></g>
-    <text y="350" text-anchor="middle" style="font:900 56px Inter" fill="${INK}">HIS DAD</text>`)}
-  ${P('dad-n', 540, 230, `<text text-anchor="middle" class="mid" style="font-size:100px" fill="${C.white}">ALF-INGE</text>`)}`,
-(t, a) => { pop('frame', t, a, 0.35, `rotate(${-4 + Math.sin(t * 2) * 1.5}deg)`); slam('dad-n', t, a + 0.25); blink('dd', t, 0.5); });
+cfShot('cf-dad', W(14, 'dad') - 0.1, ['stadium'], { name: 'ALF-INGE HAALAND', no: '#09-A', photo: `<g style="filter:sepia(0.7)">${bust({ id: 'dd', ...BUST_DAD })}</g>`, photoBg: '#8C7A5E',
+  caption: 'HIS DAD', lines: [['CLUB', 'MAN CITY'], ['YEARS', '2000–03'], ['SON', 'ERLING']], stamp: 'HIS DAD', stampCol: C.red, stampAt: 0.7, cps: 45,
+  anim: (t) => blink('dd', t, 0.5) });
 
 shot('s-dadrun', W(14, 'manchester'), ['pitch'], `
   ${FIG('kf10', DADF)} ${BALL('kb10')}
@@ -368,13 +407,17 @@ shot('s-notclose', W(15, 'not'), ['stadium'], `
   set($('nc36'), { opacity: clamp(1 - k * 1.2), transform: `translate(${-1400 * k * k}px, ${600 * k * k}px) rotate(${-200 * k}deg)` });
   slam('nc41', t, hit - 0.05); slam('nc50', t, hit + 0.2); pop('nc-t', t, a, 0.25); });
 
-shot('s-lewy', S(16), ['pitch'], `
+cfShot('cf-lewy', S(16), ['burst', '#9E0A24'], { name: 'LEWANDOWSKI', no: '#04', photo: bust({ id: 'cfl', ...BUST_LEWY }), photoBg: '#E3A3AE',
+  caption: 'R. LEWANDOWSKI', crest: L.bayern, lines: [['LEAGUE', 'BUNDESLIGA'], ['SEASON', '2020/21'], ['GAMES', '29']], stamp: '41 GOALS', stampAt: 0.75, cps: 45 });
+
+shot('s-lewy', W(16, 'hit') - 0.15, ['pitch'], `
   ${FIG('kf11', LEWY)} ${BALL('kb11')}
   ${P('lw-f', 40, 240, flag('GER'), 1.2)}
   ${P('lw-n', 640, 290, `<text text-anchor="middle" class="mid" style="font-size:88px" fill="${C.white}">LEWANDOWSKI</text>`)}
+  ${P('lw-crest', 900, 490, logo(L.bayern, 180))}
   ${P('lw-c', 540, 480, bigText('0', { size: 220, fill: C.gold }).replace('<text ', '<text id="lw-t" '))}`,
-(t, a) => { goal('kf11', 'kb11', t, a, { kickAt: 0.45, x0: -60, cel: 'salute' }); pop('lw-f', t, a, 0.3); pop('lw-n', t, a + 0.05, 0.3);
-  pop('lw-c', t, a + 0.2, 0.3); $('lw-t').textContent = Math.round(41 * prog(t, W(16, 'forty-one') - 0.4, 0.5, ease.out)); sfx('ticks', W(16, 'forty-one') - 0.4, { n: 7, gap: 0.07 }); });
+(t, a) => { goal('kf11', 'kb11', t, a, { kickAt: 0.3, x0: 250, cel: 'salute' }); pop('lw-f', t, a, 0.3); pop('lw-n', t, a + 0.05, 0.3);
+  slam('lw-c', t, W(16, 'forty-one')); pop('lw-crest', t, a + 0.1, 0.3); $('lw-t').textContent = 41; });
 
 shot('s-40', W(16, 'breaking'), ['burst', '#5A4632'], `
   ${P('old', 540, 700, `<g id="old-a"><path d="M-360,-260 L0,-260 L-30,-60 L20,80 L-20,260 L-360,260 Z" fill="#E6D3A8" class="ol"/></g>
@@ -388,18 +431,23 @@ shot('s-40', W(16, 'breaking'), ['burst', '#5A4632'], `
   $('old-b').setAttribute('transform', `translate(${900 * k * k + 60 * Math.min(k * 10, 1)} ${800 * k * k}) rotate(${60 * k})`);
   $('old-txt').style.opacity = t > hit ? 0 : 1; sfx('smash', hit); slam('new41', t, hit); });
 
-shot('s-messi', S(17), ['pitch'], `
+cfShot('cf-messi', S(17), ['burst', '#5A1040'], { name: 'MESSI', no: '#05', photo: bust({ id: 'cfm', ...BUST_MESSI }), photoBg: '#B7A3D9',
+  caption: 'L. MESSI', crest: L.barcelona, lines: [['LEAGUE', 'LA LIGA'], ['SEASON', '2011/12'], ['GAMES', '37']], stamp: '50 GOALS', stampAt: W(17, 'fifty'), cps: 50 });
+
+shot('s-messi', W(17, 'league') - 0.05, ['pitch'], `
   ${FIG('kf12', MESSI)} ${BALL('kb12')}
   ${P('ms-f', 40, 240, flag('ESP'), 1.2)}
   ${P('ms-n', 600, 290, `<text text-anchor="middle" class="mid" style="font-size:120px" fill="${C.white}">MESSI</text>`)}
+  ${P('ms-crest', 900, 490, logo(L.barcelona, 180))}
   ${P('ms-c', 540, 480, bigText('0', { size: 220, fill: C.gold }).replace('<text ', '<text id="ms-t" '))}`,
-(t, a) => { goal('kf12', 'kb12', t, a, { kickAt: 1.1, x0: -80, dribble: true }); pop('ms-f', t, a, 0.3); pop('ms-n', t, a + 0.05, 0.3);
-  pop('ms-c', t, a + 0.15, 0.3); $('ms-t').textContent = Math.round(50 * prog(t, W(17, 'fifty') - 0.1, 1.0, ease.out)); sfx('ticks', W(17, 'fifty') - 0.1, { n: 11, gap: 0.08 }); });
+(t, a) => { goal('kf12', 'kb12', t, a, { kickAt: 0.4, x0: 200, dribble: true }); pop('ms-f', t, a, 0.3); pop('ms-n', t, a + 0.05, 0.3);
+  pop('ms-c', t, a + 0.15, 0.3); pop('ms-crest', t, a + 0.1, 0.3); $('ms-t').textContent = 50; });
 
 shot('s-board2', W(17, 'single'), ['stadium'], `
   <text x="540" y="300" text-anchor="middle" class="lbl" style="font-size:46px">MOST LEAGUE GOALS · ONE SEASON</text>
-  ${[['ENG', 'HAALAND', 36, C.sky], ['GER', 'LEWANDOWSKI', 41, '#DC052D'], ['ESP', 'MESSI', 50, '#A50044']].map(([f, n, v, col], i) => `
+  ${[['ENG', 'HAALAND', 36, C.sky, L.mancity], ['GER', 'LEWANDOWSKI', 41, '#DC052D', L.bayern], ['ESP', 'MESSI', 50, '#A50044', L.barcelona]].map(([f, n, v, col, cr], i) => `
   <g transform="translate(0 ${520 + i * 230})"><g id="lb${i}">
+    ${logo(cr, 90, 1015, 20)}
     <g transform="translate(60 -40)">${flag(f)}</g>
     <text x="210" y="-60" class="chip" style="font-size:40px">${n}</text>
     <rect id="lb${i}-bar" x="210" y="-30" width="0" height="100" rx="18" fill="${col}" class="ol-thin"/>
@@ -411,8 +459,9 @@ shot('s-board2', W(17, 'single'), ['stadium'], `
 shot('s-73', W(17, 'seventy-three'), ['burst', '#C98A00'], `
   ${P('n73', 540, 700, bigText('73', { size: 520, fill: C.white }))}
   ${P('n73-l', 540, 1080, `<text text-anchor="middle" class="lbl">IN ALL COMPETITIONS</text>`)}
-  ${P('n73-y', 540, 300, chip('MESSI · 2011/12', { w: 560 }))}`,
-(t, a) => { slam('n73', t, a); pop('n73-l', t, a + 0.3, 0.3); pop('n73-y', t, a + 0.5, 0.3);
+  ${P('n73-y', 540, 300, chip('MESSI · 2011/12', { w: 560 }))}
+  ${P('n73-c', 540, 1250, logo(L.barcelona, 190))}`,
+(t, a) => { slam('n73', t, a); pop('n73-l', t, a + 0.3, 0.3); pop('n73-y', t, a + 0.5, 0.3); pop('n73-c', t, a + 0.4, 0.3);
   $('n73').style.filter = `drop-shadow(0 0 ${(20 + 15 * Math.sin(t * 6)).toFixed(1)}px ${C.gold})`; }, { confetti: true });
 
 // ===== CTA =====

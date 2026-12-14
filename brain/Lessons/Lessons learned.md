@@ -34,6 +34,9 @@ tags: [lessons]
 - 2026-12-14: Normalising a sound-effects stem by its peak lets one big hit (the reveal boom) make every other effect quiet. Drive it through tanh (×3) first, and don't stack two booms on the same frame.
 - 2026-12-14: Never use a famous chant riff (e.g. Seven Nation Army) for the crowd chant, even synthesized; it's a copyrighted melody. Write our own.
 
+- 2026-12-14: Wikimedia rate-limits fast (HTTP 429 after ~4 requests). Fetch logos once, spaced ~20 s apart, and keep them in `assets/logos/`. A file URL path is `/wikipedia/<en|commons>/<md5[0]>/<md5[0:2]>/<File_name>`.
+- 2026-12-14: SVG `<image>` inside `display:none` shots may not load before the frame is shot. Inline logos as data URIs and `decode()` them before `READY`.
+
 ## Visual / editorial
 - 2026-12-14: Side-view rig: kick with the FRONT leg (the back leg hides behind the body); celebrate with arms in a V (uF 125 / uB −125, elbows nearly straight), or the arms cover the face.
 - 2026-12-14: Held trophies add ~0.6 of the figure's height above the head. On the stage use figure scale ≤ 1.7 with titles above y 260.
@@ -44,6 +47,8 @@ tags: [lessons]
 - 2026-12-13: Long text in end cards overflows at 110 px. ~96 px max for 16-character lines inside a 940 px card.
 
 ## From user feedback
+- 2026-12-14: **User likes the "case file" photo look for introducing players** (it started as the dad's retro photo frame). Now a standard: `caseFile()` + `cfShot()`: manila folder, paper-clipped polaroid of the bust, typed details, club crest, rubber-stamped stat. Then cut to their match moment.
+- 2026-12-14: **User wants the real Premier League logo and club crests** in videos, after hearing the risks (trademark/IP takedowns, Creator Rewards review). Their call. Logos live in `studio/assets/logos/` (from Wikipedia/Wikimedia). If a video gets an IP report, log it here.
 - 2026-12-14: **Music must fit the topic** ("add relevant background music"). A soft explainer bed under football felt wrong. Use a stadium-anthem score that hits the story beats (drop on the reveal, stop on the twist) plus sound effects on every on-screen action. Tool: `tools/score.py`, cues from the scene via `sfx()`.
 - 2026-12-14: **"Visual pacing is far too slow… twice as many visuals… in-game match shots or them collecting awards… background does not always need to be fixed."** v1 had 9 scene groups in 62 s (~7 s each). v2 has 41 shots (~1.5 s each) cut on spoken words, with 4 rotating backgrounds, match action and trophy lifts. **Promoted to the style guide as the pacing rule.**
 - 2026-12-13: User wants **low-poly 3D** (faceted, flat-shaded), the style getting the most views now. The smooth clay test was "not exactly it". Low-poly mode added to `character3d.js` (`style: 'lowpoly'`).

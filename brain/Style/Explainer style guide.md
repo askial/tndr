@@ -6,7 +6,7 @@ tags: [style]
 ## Football flat 2D (current, 2026-12-14)
 Code: `studio/engine/football2d.js` · example `studio/videos/002-haaland-36/`
 - **Background:** night stadium: navy gradient, two floodlight beams (gently pulsing), crowd silhouette band, pitch strip, drifting light specks.
-- **Characters:** busts with 9 px ink outlines, one cel-shadow tone, almond eyes, angled brows. Recognition comes from **hair + kit colours + number**. No crests, logos or sponsors.
+- **Characters:** busts with 9 px ink outlines, one cel-shadow tone, almond eyes, angled brows. Recognition comes from **hair + kit colours + number + club crest**. **User decision 2026-12-14: use the real Premier League logo and club crests** (files in `studio/assets/logos/`, `logo()` helper, `crest:` option on `bust()`/`figure()`). Still no sponsors or broadcast footage. Use era-correct crests when the moment is historical (e.g. City's 2000s eagle crest for Alf-Inge), or leave the crest off.
 - **Numbers are the heroes:** Inter Black, gold `#FFC93C` with a thick ink stroke, **slam in** (2.4× → 1× in 0.22 s) + camera shake. Counters rattle up.
 - **Layout (9:16):** stats/numbers in the top 0 to 700 px; character bust from ~780 to 1440; captions at 1440+.
 - **Animation rule:** every animated element is an inner `<g id>` inside a positioned `<g transform>`. CSS transforms replace SVG transforms.
@@ -15,6 +15,7 @@ Code: `studio/engine/football2d.js` · example `studio/videos/002-haaland-36/`
 - **Backgrounds rotate; never one fixed backdrop:** `pitchBg` (match action), `stadiumBg` (stats/boards), `stageBg` (awards + confetti), `burstBg` (number slams; pick the colour per mood: gold = record, red = twist/loss, club colour for a player). Use sepia for flashbacks.
 - **Show, don't just state:** each player gets a match moment (figure runs → kicks → net ripples → celebrates); titles and trophies get a stage lift with confetti; numbers get a prop (plaque, scoreboard, clock, padlock, contract).
 - **Every cut:** 7 % punch-in (background half as much) + shake on slams and goals.
+- **Player intros = CASE FILE** (user favourite, 2026-12-14): big name on top, manila folder with a paper-clipped polaroid (bust), typed CLUB / SEASON / GAMES, crest top-right, red rubber stamp with the key stat (e.g. "34 GOALS"). Mystery player = silhouette photo that flashes to the face. Sepia photo for family/past. Then cut to the player's match moment. ~0.8–1.8 s; raise `cps` so typing finishes inside short shots.
 - **Sound:** every visible action makes a sound (`sfx()` in the scene); the music has a drop on the reveal and a stop on the twist. Pipeline step 6.
 - Scene pattern: `shot(id, W(sentence, 'word'), [bg, colour], markup, anim)`; see `videos/002-haaland-36/scene.html`.
 

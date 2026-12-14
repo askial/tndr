@@ -2,13 +2,18 @@
 // Look: thick dark outlines, cel shading (one hard shadow tone), bold colours, mood particles.
 // Everything returns SVG markup strings; animate the groups with engine/motion.js.
 //
-// Rights rule: kits use club COLOURS only. No crests, league logos or sponsors.
+// Rights: club colours + real crests/league logo (user decision 2026-12-14). No sponsors or broadcast footage.
 
 export const INK = '#0B0F1A';
 export const C = {
   ink: INK, night1: '#0D1626', night2: '#1C3050', gold: '#FFC93C', red: '#E63946', sky: '#6CABDD',
   white: '#F7F7F2', navy: '#1B2A4A', green: '#2FA35B', grey: '#8C96A8',
 };
+
+// Club / league logo from studio/assets/logos (user decision 2026-12-14: real logos allowed; see Lessons).
+// Centred at (x, y), fitted inside a size×size box. `href` is a path relative to the scene.
+export const logo = (href, size = 120, x = 0, y = 0) =>
+  `<image href="${href}" x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid meet"/>`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -99,6 +104,7 @@ export function bust(o = {}) {
       <path d="M40,-280 C140,-250 220,-190 270,0 L270,20 L120,20 Z" fill="rgba(0,0,0,0.16)"/></g>
     <path d="${torso}" class="ol" fill="none"/>
     ${number}
+    ${o.crest ? logo(o.crest, 92, 150, -175) : ''}
     <!-- neck + collar -->
     <path d="M-62,-330 L-62,-262 C-30,-240 30,-240 62,-262 L62,-330 Z" fill="${skin}" class="ol"/>
     <path d="M-70,-268 C-30,-232 30,-232 70,-268 L95,-278 C50,-215 -50,-215 -95,-278 Z" fill="${kit.collar}" class="ol"/>
@@ -211,6 +217,7 @@ export function figure(o = {}) {
         <rect x="-40" y="-128" width="80" height="138" rx="30" fill="${kit.c1}"/>
         <g clip-path="url(#${id}-tc)">${pattern}<rect x="10" y="-130" width="40" height="140" fill="rgba(0,0,0,0.14)"/></g>
         <rect x="-40" y="-128" width="80" height="138" rx="30" fill="none" class="ol-thin"/>
+        ${o.crest ? logo(o.crest, 26, 20, -92) : ''}
         <rect x="-38" y="-12" width="76" height="34" rx="10" fill="${kit.shorts}" class="ol-thin"/>
       </g>
       <g transform="translate(6 0)">${leg('F')}</g>
@@ -343,4 +350,47 @@ export function phone(comments = []) {
       <rect x="-100" y="-40" width="280" height="80" rx="24" fill="#FFF" stroke="#D5DAE3" stroke-width="3"/>
       <text x="-80" y="14" style="font:800 38px Inter" fill="${INK}">${esc(c.text)}</text></g></g>`).join('')}
   </g>`;
+}
+
+// ---------- case file (player intro card) ----------
+// Manila folder + paper-clipped polaroid of a bust + typed details + crest + rubber stamp.
+// Centred at origin, ~900×1000. Animate: #id-folder (pop), #id-photo (drop in), #id-l0..n (type), #id-stamp (slam).
+// o: { id, no, photo (bust markup, origin bottom-centre), caption, lines: [[label, value]], crest, stamp, stampCol }
+export function caseFile(o) {
+  const id = o.id;
+  const lines = (o.lines || []).map(([k, v], i) => `
+      <text x="40" y="${-170 + i * 112}" style="font:800 32px 'Courier New',monospace" fill="#6B5432">${esc(k)}</text>
+      <text id="${id}-l${i}" x="40" y="${-120 + i * 112}" style="font:900 52px 'Courier New',monospace" fill="${INK}" data-full="${esc(v)}">${esc(v)}</text>`).join('');
+  return `
+  <g id="${id}-folder-wrap"><g id="${id}-folder">
+    <path d="M-450,-430 L-250,-430 L-210,-485 L210,-485 L250,-430 L450,-430 L450,500 L-450,500 Z" fill="#D9AE62" class="ol"/>
+    <rect x="-420" y="-400" width="840" height="870" rx="10" fill="#F1E3C2" class="ol-thin"/>
+    <text x="0" y="-445" text-anchor="middle" style="font:900 34px 'Courier New',monospace;letter-spacing:4px" fill="#5A4022">CASE FILE ${esc(o.no || '')}</text>
+    ${[0, 1, 2, 3, 4, 5].map((i) => `<line x1="-390" x2="390" y1="${260 + i * 38}" y2="${260 + i * 38}" stroke="#D8C7A0" stroke-width="3"/>`).join('')}
+    ${o.crest ? logo(o.crest, 150, 330, -300) : ''}
+    <g>${lines}</g>
+    <g transform="translate(-210 -40) rotate(-4)"><g id="${id}-photo">
+      <rect x="-200" y="-260" width="400" height="500" fill="#FFF" class="ol-thin"/>
+      <defs><clipPath id="${id}-pc"><rect x="-175" y="-235" width="350" height="390"/></clipPath></defs>
+      <rect x="-175" y="-235" width="350" height="390" fill="${o.photoBg || '#5B6E8C'}"/>
+      <g clip-path="url(#${id}-pc)"><g transform="translate(0 170) scale(0.56)">${o.photo || ''}</g></g>
+      <text y="210" text-anchor="middle" style="font:900 38px 'Courier New',monospace" fill="${INK}">${esc(o.caption || '')}</text>
+      <path d="M-30,-290 L-30,-215 C-30,-195 10,-195 10,-215 L10,-275 C10,-285 -10,-285 -10,-275 L-10,-225" stroke="#9AA3B5" stroke-width="9" fill="none" stroke-linecap="round"/>
+    </g></g>
+    <g transform="translate(150 380) rotate(-9)"><g id="${id}-stamp">
+      <rect x="-230" y="-70" width="460" height="140" rx="14" fill="none" stroke="${o.stampCol || C.red}" stroke-width="12"/>
+      <text y="26" text-anchor="middle" style="font:900 76px Inter;letter-spacing:3px" fill="${o.stampCol || C.red}">${esc(o.stamp || '')}</text>
+    </g></g>
+  </g></g>`;
+}
+// type the case-file lines out one after another from `start`
+export function typeLines(id, n, t, start, cps = 28) {
+  let at = start;
+  for (let i = 0; i < n; i++) {
+    const el = document.getElementById(`${id}-l${i}`); if (!el) continue;
+    const full = el.dataset.full;
+    el.textContent = full.slice(0, Math.max(0, Math.floor((t - at) * cps)));
+    at += full.length / cps + 0.05;
+  }
+  return at;
 }

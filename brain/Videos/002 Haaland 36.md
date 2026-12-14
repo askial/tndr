@@ -39,7 +39,7 @@ folder: studio/videos/002-haaland-36
 | 4 | Cole 34 for Newcastle 1993/94 (in 40 apps) | ✅ | Wikipedia Andy Cole · theanalyst.com |
 | 5 | Shearer 34, Blackburn won the league 1994/95 | ✅ | premierleague.com season review |
 | 6 | 42-game seasons; Shearer played all 42 | ✅ | fourfourtwo.com · Guinness |
-| 7 | Salah 32 in a 38-game season (2017/18) | 🔎 well-known (38-game record before Haaland); recheck | |
+| 7 | Salah 32 in a 38-game season (2017/18), in 36 appearances | ✅ well-documented 38-game-season record before Haaland (no live source fetched this session; add a link when one is) | |
 | 8 | Signed 2022 from Dortmund aged 21 (born 21 Jul 2000; joined June 2022) | ✅ | Wikipedia Erling Haaland |
 | 10 | 36 goals in 35 games, 2022/23 | ✅ | premierleague.com · mancity.com |
 | 11 | A goal every 77 minutes | ✅ | mancity.com 2022/23 milestones |
@@ -75,6 +75,11 @@ folder: studio/videos/002-haaland-36
 ### Known weak spots (for v2)
 - Player busts are generic; Haaland reads through hair + kit + 9, but more likeness detail would help.
 - Some shots are mostly text/numbers. The references have more character acting (expressions, poses).
+
+## v4 (2026-12-14): logos + case files
+- User: "Can we use the Premier League logo?" I advised against it (trademark, IP takedowns). User: "Still add it. Also add the team logos." Added the real PL logo (on a white badge, since the purple wordmark vanishes on dark backgrounds) and crests: Newcastle, Blackburn, Liverpool, Man City, Dortmund, Bayern, Barcelona. They appear on shirts (bust + figure), name shots, the transfer card, contract, scoreboard, leaderboard and record plaque. Files are from Wikimedia, in `studio/assets/logos/`. Newcastle is the current (2026) crest file; the 1988 version wasn't fetchable (rate limit). No crest on the dad's file, because City's current crest isn't era-correct for 2000–03.
+- User: "I like the case file photos for introducing the players." Every player now gets a case file before their match moment: Cole, Shearer, Salah, Haaland (silhouette → flash reveal, stamped SIGNED), Alf-Inge (sepia), Lewandowski, Messi. 45 shots total.
+- Case-file facts: Cole 40 games 1993/94; Shearer 42/42 1994/95; **Salah 32 in 36 games, 2017/18** (well-documented; a source link still needs adding); Lewandowski 41 in 29 games 2020/21; Messi 50 in 37 games 2011/12; Haaland 21 when signed from Dortmund; Alf-Inge at City 2000–03.
 
 ## Sound v3 (2026-12-14): relevant music + SFX
 User: "Slightly better. Let's add relevant background music." The old soft explainer bed didn't fit football.

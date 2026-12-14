@@ -282,6 +282,9 @@ for c in cues:
     elif k == "crack": add(fx, crackle(), t, 0.7)
     elif k == "pen": add(fx, scribble(c["dur"]), t, 0.25)
     elif k == "plane": add(fx, jet(c["dur"]), t, 0.35)
+    elif k == "typing":
+        for j in range(int(c["dur"] * 17)): add(fx, tick(), t + j / 17 + R.uniform(0, 0.02), R.uniform(0.18, 0.3))  # typewriter
+    elif k == "paper": add(fx, whoosh(0.3, 600, 2500), t, 0.3)
     elif k == "buzzer": add(fx, horn(), t, 0.25)
     elif k == "reveal": add(fx, rev_cymbal(), t - 1.0, 0.35)  # the name slam on the same frame brings the boom
     elif k == "section" and c["part"] == "stop": add(fx, scratch(), c["at"], 0.35); add(fx, boom(), c["at"] + 0.05, 0.5)
