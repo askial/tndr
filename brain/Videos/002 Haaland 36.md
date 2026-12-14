@@ -58,10 +58,11 @@ folder: studio/videos/002-haaland-36
 **Kokoro `am_fenrir` (user's pick, 2026-12-14), speed 1.1, gap 0.1 s → 62.3 s.** Transcription check passed after rewording lines 4 and 12 ("set it" was heard as "said it", and "Ten were" lost the "Ten").
 
 ## User feedback
+- 2026-12-14 (on v1): "The visual pacing is far too slow. Be more creative with twice as many visuals, maybe some in-game match shots or them collecting awards. The background does not always need to be fixed." → v2.
 - 2026-12-14: hook should be a quiz ("Can you guess who?"), then previous record holders, then the European record + extra facts to pass 1 minute, fast pacing. Applied.
 
 ## Animation v1 (2026-12-14)
-**Output:** `showcase/002-haaland-36.mp4` (62.3 s, 1080×1920, voice + music, −16 LUFS)
+**Output:** `showcase/002-haaland-36-v1.mp4` (62.3 s, 1080×1920, voice + music, −16 LUFS)
 - Built from the new reusable kit `engine/football2d.js`: night-stadium bg, player busts (kit type/colours, hair, skin), silhouettes with rim light, trophies, balls, big outlined numbers.
 - 9 scene groups synced to sentence starts: hook silhouette + 42→35 counter + GUESS bubble · 34 slam · Cole/Shearer busts · 42-square grid → 4 fall → 38, Salah counter stalls · 2022 transfer card · silhouette → flash → Haaland reveal · stat barrage (36 counter, 77' ring, 10 balls, 52 bar smashing through the 44 line, treble) · dad twist · Europe leaderboard (36/41/50 bars + 73) · WHO'S NEXT CTA.
 - Camera shake on every slam, floating light specks, breathing + blinking characters.
@@ -74,3 +75,22 @@ folder: studio/videos/002-haaland-36
 ### Known weak spots (for v2)
 - Player busts are generic; Haaland reads through hair + kit + 9, but more likeness detail would help.
 - Some shots are mostly text/numbers. The references have more character acting (expressions, poses).
+
+## Animation v2 (2026-12-14): 41 shots
+**Output:** `showcase/002-haaland-36.mp4` (62.3 s, rendered in 2 min 10 s at ~15 fps)
+- **9 groups → 41 shots** (about 1.5 s each). Every cut lands on a spoken word via `W(sentence, 'word')` in the scene, never on hard-coded seconds.
+- **Four backgrounds, swapped every shot:** match pitch (dusk, stands, rippling net), night stadium, awards stage (spotlights + confetti), comic ray-burst in a per-shot colour (red for "−7" and the twist, gold for record numbers, green for the 77' clock, sepia for the 49-year-old record).
+- **Match shots:** the new full-body rig (`figure` + `POSES` + `posePlayer`) runs in, kicks, ball flies, net ripples, celebrates. Used for Cole, Shearer, Salah, Haaland (goal + header), Alf-Inge (sepia flashback), Lewandowski and Messi.
+- **Award shots:** Shearer and Haaland lift trophies on the stage with confetti; treble with three cups.
+- **Props:** cracking record plaque, phone of comment guesses, spinning clock with years rolling, padlock + chains on 34, contract being signed, plane on the Dortmund → City card, LED scoreboard, retro photo frame for the dad, globe, smashed 40 plaque.
+- **Camera:** 7 % punch-in on every cut (background moves half as much, for depth) plus shake on every slam and goal.
+
+### Review rounds (v2)
+1. Engine: the global CSS `transform-origin: center` rule also re-pivoted SVG transform *attributes*, so the rig's limbs spun about their own centres. Removed the rule; `set()` adds the centre pivot only when it writes a CSS transform.
+2. Poses: the kick used the back leg (hidden behind the body), so it now uses the front leg. Celebrate arms came out over the face, so they are now a V.
+3. Contact sheet: trophy lifts ran into the titles (scaled the figure down); plane covered "MAN CITY"; the X hid Salah's 32; flag touched "LEWANDOWSKI".
+4. The white flash layer was only reset during the reveal shot, so a frame rendered out of order could stay washed out. It is now reset every frame (frame purity).
+
+### Known weak spots (for v3)
+- Figures are side-view only; no facing camera or turning.
+- Captions sit over grass on pitch shots; still readable thanks to the ink stroke.

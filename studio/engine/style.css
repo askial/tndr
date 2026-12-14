@@ -12,8 +12,9 @@
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
 #stage { position: relative; width: 100%; height: 100%; font-family: Inter, 'Inter Display', 'Helvetica Neue', Arial, sans-serif; }
 svg { display: block; }
-/* make CSS scale/rotate pivot on each element's own centre, not the SVG origin */
-svg * { transform-box: fill-box; transform-origin: center; }
+/* NOTE: no global transform-origin rule. It also moves the pivot of SVG transform *attributes*
+   (breaks jointed rigs and scale() layouts). motion.js set() adds centre pivots only to elements
+   it animates with CSS transforms. */
 
 .ink { stroke: var(--ink); stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
 .wave { fill: none; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }

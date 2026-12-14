@@ -165,3 +165,182 @@ export const footballCss = `
   .mid { font-family: Inter, sans-serif; font-weight: 900; stroke: ${INK}; stroke-width: 12; paint-order: stroke fill; letter-spacing: -2px; }
   .small { font-family: Inter, sans-serif; font-weight: 800; stroke: ${INK}; stroke-width: 8; paint-order: stroke fill; }
 `;
+
+// =====================================================================
+// FULL-BODY PLAYER RIG (side view, facing right) + match/stage backgrounds
+// =====================================================================
+// figure(o) builds the parts; posePlayer(id, pose) moves them each frame.
+// Hip at (0,0); ground at y = +150 when standing. Scale the parent group (~2x).
+
+const seg = (len, w, col, extra = '') =>
+  `<rect x="${-w / 2}" y="${-w / 2}" width="${w}" height="${len + w}" rx="${w / 2}" fill="${col}" class="ol-thin"/>${extra}`;
+
+export function figure(o = {}) {
+  const id = o.id;
+  const kit = { type: 'solid', c1: C.sky, c2: '#FFFFFF', shorts: '#FFFFFF', socks: o.kit?.c1 || C.sky, ...(o.kit || {}) };
+  const skin = o.skin || '#F2C4A0', hairC = o.hairColor || '#3A2A20', boot = o.boot || '#111';
+  // torso (side view): hip (0,0) up to shoulder (0,-120)
+  let pattern = '';
+  if (kit.type === 'stripes') pattern = [-36, -12, 12].map((x) => `<rect x="${x}" y="-130" width="12" height="140" fill="${kit.c2}"/>`).join('');
+  if (kit.type === 'halves') pattern = `<rect x="0" y="-130" width="40" height="140" fill="${kit.c2}"/>`;
+  if (kit.type === 'hoops') pattern = [-110, -70, -30].map((y) => `<rect x="-40" y="${y}" width="80" height="18" fill="${kit.c2}"/>`).join('');
+  const leg = (side) => `
+    <g id="${id}-thigh${side}">${seg(68, 34, kit.shorts)}
+      <g id="${id}-shin${side}" transform="translate(0 68)">${seg(66, 28, kit.socks)}
+        <path d="M-12,62 L26,62 Q34,62 34,72 L34,78 L-14,78 Z" fill="${boot}" class="ol-thin"/>
+      </g></g>`;
+  const arm = (side) => `
+    <g id="${id}-upper${side}">${seg(52, 24, kit.c1)}
+      <g id="${id}-lower${side}" transform="translate(0 52)">${seg(46, 20, skin)}<circle cx="0" cy="50" r="13" fill="${skin}" class="ol-thin"/></g></g>`;
+  const hair = {
+    bun: `<path d="M-40,-8 C-46,-50 0,-62 30,-48 C40,-40 44,-26 40,-18 C20,-34 -10,-36 -26,-22 L-30,4 Z" fill="${hairC}" class="ol-thin"/><circle cx="-30" cy="-48" r="17" fill="${hairC}" class="ol-thin"/>`,
+    short: `<path d="M-40,-2 C-48,-52 10,-64 36,-40 C40,-32 40,-26 38,-22 C14,-36 -12,-34 -28,-20 L-32,4 Z" fill="${hairC}" class="ol-thin"/>`,
+    crop: `<path d="M-38,-6 C-40,-48 10,-56 34,-36 C36,-30 36,-26 34,-24 C12,-34 -12,-32 -26,-20 L-30,0 Z" fill="${hairC}" class="ol-thin"/>`,
+    swept: `<path d="M-40,-4 C-50,-56 20,-66 44,-36 C42,-30 40,-26 36,-24 C16,-40 -10,-36 -28,-20 L-32,4 Z" fill="${hairC}" class="ol-thin"/>`,
+    none: '',
+  }[o.hair || 'short'];
+  const beard = o.beard ? `<path d="M-6,16 C4,40 30,40 36,18 C28,26 10,26 -6,16 Z" fill="${hairC}" opacity="0.8"/>` : '';
+  return `
+  <g id="${id}">
+    <ellipse id="${id}-shadow" cx="10" cy="150" rx="70" ry="12" fill="#000" opacity="0.25"/>
+    <g id="${id}-body">
+      <g transform="translate(-6 0)">${leg('B')}</g>
+      <g id="${id}-armB-root" transform="translate(-4 -106)">${arm('B')}</g>
+      <g id="${id}-torso">
+        <defs><clipPath id="${id}-tc"><rect x="-40" y="-128" width="80" height="138" rx="30"/></clipPath></defs>
+        <rect x="-40" y="-128" width="80" height="138" rx="30" fill="${kit.c1}"/>
+        <g clip-path="url(#${id}-tc)">${pattern}<rect x="10" y="-130" width="40" height="140" fill="rgba(0,0,0,0.14)"/></g>
+        <rect x="-40" y="-128" width="80" height="138" rx="30" fill="none" class="ol-thin"/>
+        <rect x="-38" y="-12" width="76" height="34" rx="10" fill="${kit.shorts}" class="ol-thin"/>
+      </g>
+      <g transform="translate(6 0)">${leg('F')}</g>
+      <g id="${id}-head" transform="translate(6 -158)">
+        <rect x="-10" y="10" width="20" height="30" fill="${skin}" class="ol-thin"/>
+        <path d="M-36,0 C-38,-38 34,-44 40,-6 L44,8 L38,10 C38,30 20,42 0,40 C-24,38 -36,22 -36,0 Z" fill="${skin}" class="ol-thin"/>
+        <ellipse cx="-14" cy="2" rx="8" ry="11" fill="${skin}" class="ol-thin"/>
+        ${hair}${beard}
+        <circle cx="22" cy="-4" r="4.5" fill="${INK}"/>
+        <path d="M14,-16 L30,-13" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M20,24 L32,22" stroke="${INK}" stroke-width="4" stroke-linecap="round" id="${id}-mouth"/>
+      </g>
+      <g id="${id}-armF-root" transform="translate(4 -106)">${arm('F')}</g>
+      <g id="${id}-prop"></g>
+    </g>
+  </g>`;
+}
+
+// angles: degrees, "forward" positive (towards facing direction), 0 = hanging straight down.
+// knee/elbow: positive = natural bend.
+export const POSES = {
+  stand: () => ({ lean: 0, y: 0, tF: 4, sF: 2, tB: -4, sB: 2, uF: 8, lF: 15, uB: -8, lB: 15, head: 0 }),
+  run: (ph) => ({ lean: 12, y: -Math.abs(Math.sin(ph)) * 10, tF: 42 * Math.sin(ph), sF: 20 + 55 * Math.max(0, Math.sin(ph - 1.4)),
+    tB: 42 * Math.sin(ph + Math.PI), sB: 20 + 55 * Math.max(0, Math.sin(ph + Math.PI - 1.4)),
+    uF: -45 * Math.sin(ph), lF: 75, uB: 45 * Math.sin(ph), lB: 75, head: 4 }),
+  // p: 0 wind-up → 1 follow-through
+  kick: (p) => ({ lean: -8 + 4 * p, y: 0, tB: -8, sB: 10, tF: -45 + 125 * p, sF: 95 * (1 - p) + 5, uF: -70, lF: 30, uB: 80, lB: 20, head: -4 }),
+  header: (p) => { const j = Math.sin(Math.PI * p); return { lean: 15 * j, y: -170 * j, tF: 35, sF: 75, tB: -25, sB: 85, uF: 110 * j, lF: 30, uB: -40, lB: 40, head: 25 * Math.sin(Math.PI * Math.min(1, p * 1.6)) }; },
+  celebrate: (ph) => ({ lean: -6, y: -Math.abs(Math.sin(ph * 2)) * 20, tF: 10, sF: 10, tB: -10, sB: 10, uF: 125 + 10 * Math.sin(ph * 4), lF: -5, uB: -125 - 10 * Math.sin(ph * 4), lB: 5, head: -14 }),
+  // one arm up, the classic striker salute
+  salute: (ph) => ({ lean: -4, y: -Math.abs(Math.sin(ph * 2)) * 8, tF: 20 * Math.sin(ph), sF: 20, tB: -20 * Math.sin(ph), sB: 20, uF: 165, lF: 0, uB: -15, lB: 30, head: -12 }),
+  lift: (ph) => ({ lean: -4, y: -Math.abs(Math.sin(ph)) * 10, tF: 6, sF: 4, tB: -6, sB: 4, uF: 178, lF: -8, uB: 178, lB: -8, head: -18 }),
+};
+
+export function posePlayer(id, p) {
+  const A = (el, tf) => { const e = document.getElementById(`${id}-${el}`); if (e) e.setAttribute('transform', tf); };
+  // SVG rotate is clockwise; a downward limb rotated clockwise points BACK (left). So forward = negative.
+  A('body', `translate(0 ${p.y || 0}) rotate(${p.lean || 0} 0 0)`);
+  A('thighF', `rotate(${-p.tF})`); A('shinF', `translate(0 68) rotate(${p.sF})`);
+  A('thighB', `rotate(${-p.tB})`); A('shinB', `translate(0 68) rotate(${p.sB})`);
+  A('upperF', `rotate(${-p.uF})`); A('lowerF', `translate(0 52) rotate(${-p.lF})`);
+  A('upperB', `rotate(${-p.uB})`); A('lowerB', `translate(0 52) rotate(${-p.lB})`);
+  A('head', `translate(6 -158) rotate(${p.head || 0})`);
+  const sh = document.getElementById(`${id}-shadow`);
+  if (sh) sh.setAttribute('rx', String(70 + (p.y || 0) * 0.15));
+}
+
+// ---------- backgrounds ----------
+// Match pitch, side view: dusk sky, stands with lights, striped grass, goal on the right.
+export function pitchBg({ id = 'pitch', ground = 1300, goalX = 860 } = {}) {
+  const lights = Array.from({ length: 60 }, (_, i) => `<circle cx="${(i * 97) % 1080}" cy="${640 + ((i * 53) % 220)}" r="${3 + (i % 3)}" fill="#FFF" opacity="${0.25 + (i % 4) * 0.12}"/>`).join('');
+  const stripes = Array.from({ length: 7 }, (_, i) => `<rect x="0" y="${ground - 260 + i * 90}" width="1080" height="45" fill="#2E9E50"/>`).join('');
+  return `
+  <defs><linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2350"/><stop offset="0.6" stop-color="#3C3F86"/><stop offset="1" stop-color="#7A5AA8"/></linearGradient></defs>
+  <g id="${id}">
+    <rect width="1080" height="1920" fill="url(#${id}-sky)"/>
+    <path d="M0,600 L1080,560 L1080,${ground - 250} L0,${ground - 230} Z" fill="#141933"/>
+    ${lights}
+    <rect x="0" y="${ground - 260}" width="1080" height="${1920 - ground + 260}" fill="#38B45E"/>
+    ${stripes}
+    <line x1="0" y1="${ground + 10}" x2="1080" y2="${ground + 10}" stroke="#FFF" stroke-width="8" opacity="0.8"/>
+    <g id="${id}-goal" transform="translate(${goalX} ${ground + 10})">
+      <g id="${id}-net"></g>
+      <path d="M0,0 L0,-330 L230,-330" stroke="#FFF" stroke-width="18" fill="none" stroke-linecap="round" class="post"/>
+      <path d="M0,0 L0,-330 L230,-330" stroke="${INK}" stroke-width="28" fill="none" stroke-linecap="round" opacity="0.5" style="mix-blend-mode:multiply"/>
+      <path d="M0,0 L0,-330" stroke="#FFF" stroke-width="18" stroke-linecap="round"/>
+    </g>
+  </g>`;
+}
+// Net lines get rebuilt each frame so they can ripple. amp>0 right after a goal.
+export function netPath(t, hitT, { w = 220, h = 320 } = {}) {
+  const k = t - hitT, amp = k > 0 && k < 1.2 ? 40 * Math.exp(-k * 3.5) * Math.sin(k * 22) : 0;
+  let d = '';
+  for (let x = 20; x <= w; x += 30) {
+    d += `M${x},0`;
+    for (let y = 0; y >= -h; y -= 20) d += ` L${x + amp * Math.sin((y / -h) * Math.PI) * (x / w)},${y}`;
+  }
+  for (let y = -20; y >= -h; y -= 30) {
+    d += ` M10,${y}`;
+    for (let x = 10; x <= w; x += 20) d += ` L${x + amp * Math.sin((y / -h) * Math.PI) * (x / w)},${y}`;
+  }
+  return `<path d="${d}" stroke="#FFF" stroke-opacity="0.55" stroke-width="3" fill="none"/>`;
+}
+
+// Awards stage: deep purple, spotlights, floor, confetti layer (#<id>-confetti).
+export function stageBg({ id = 'stage' } = {}) {
+  return `
+  <defs>
+    <radialGradient id="${id}-g" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stop-color="#5B2A86"/><stop offset="1" stop-color="#160B2E"/></radialGradient>
+    <linearGradient id="${id}-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8" stop-opacity="0.45"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g id="${id}">
+    <rect width="1080" height="1920" fill="url(#${id}-g)"/>
+    <g id="${id}-beams"><polygon points="300,0 380,0 760,1400 160,1400" fill="url(#${id}-beam)"/><polygon points="700,0 780,0 920,1400 320,1400" fill="url(#${id}-beam)"/></g>
+    <ellipse cx="540" cy="1330" rx="520" ry="90" fill="#2B1550" stroke="${C.gold}" stroke-width="6"/>
+    <g id="${id}-confetti"></g>
+  </g>`;
+}
+
+// Comic "burst": rotating rays in one colour. Set colours with burstColour().
+export function burstBg({ id = 'burst' } = {}) {
+  const rays = Array.from({ length: 18 }, (_, i) => {
+    const a0 = (i / 18) * Math.PI * 2, a1 = a0 + Math.PI / 18;
+    return `<polygon points="0,0 ${Math.cos(a0) * 2000},${Math.sin(a0) * 2000} ${Math.cos(a1) * 2000},${Math.sin(a1) * 2000}"/>`;
+  }).join('');
+  return `
+  <defs><radialGradient id="${id}-v" cx="0.5" cy="0.5" r="0.75"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs>
+  <g id="${id}">
+    <rect id="${id}-base" width="1080" height="1920" fill="#1D5BBF"/>
+    <g transform="translate(540 820)"><g id="${id}-rays" fill="#FFFFFF" opacity="0.12">${rays}</g></g>
+    <rect width="1080" height="1920" fill="url(#${id}-v)"/>
+  </g>`;
+}
+
+// Golden Boot prop
+export function goldenBoot() {
+  return `<g class="boot"><path d="M-80,-120 L10,-120 L20,-40 C60,-35 110,-20 120,10 L120,30 L-80,30 Z" fill="${C.gold}" class="ol"/>
+    <path d="M-60,-100 L-60,10" stroke="#FFF" stroke-opacity="0.5" stroke-width="12" stroke-linecap="round"/>
+    <rect x="-110" y="30" width="250" height="50" rx="10" fill="#3A2A10" class="ol"/></g>`;
+}
+
+// Phone with comments (for "comment your guess" CTAs)
+export function phone(comments = []) {
+  return `<g class="phone">
+    <rect x="-230" y="-420" width="460" height="840" rx="60" fill="#0B0F1A" stroke="#3A4560" stroke-width="10"/>
+    <rect x="-200" y="-380" width="400" height="760" rx="36" fill="#F2F4F8"/>
+    <text x="-170" y="-320" style="font:900 36px Inter" fill="${INK}">Comments</text>
+    ${comments.map((c, i) => `<g id="${c.id}" transform="translate(0 ${-230 + i * 140})"><g id="${c.id}-in">
+      <circle cx="-150" cy="0" r="34" fill="${c.col || C.sky}"/>
+      <rect x="-100" y="-40" width="280" height="80" rx="24" fill="#FFF" stroke="#D5DAE3" stroke-width="3"/>
+      <text x="-80" y="14" style="font:800 38px Inter" fill="${INK}">${esc(c.text)}</text></g></g>`).join('')}
+  </g>`;
+}

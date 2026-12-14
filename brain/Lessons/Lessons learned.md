@@ -28,7 +28,12 @@ tags: [lessons]
 - 2026-12-14: `pop()/set()/drawOn()` now accept bare ids ('cole'), not just selectors. A bare id used to silently match nothing, so elements never hid.
 - 2026-12-14: **REPEATED MISTAKE:** CSS-transform-on-positioned-group hit again (Europe rows). Rule: **any element you pop/slam/animate must be an inner `<g id>` inside a positioned parent `<g transform>`.** Promoted to the style guide.
 
+- 2026-12-14: **Do not put `transform-origin`/`transform-box` on all SVG elements in CSS.** It also changes the pivot of SVG `transform` attributes (`rotate(a)` spun limbs about their bbox centre). `set()` now adds the centre pivot only to elements it moves with CSS.
+- 2026-12-14: Anything a single shot touches (flash, filters, shared layers) must be reset at the top of every `renderFrame`, or frames rendered out of order (contact sheets, `--from`) inherit stale state.
+
 ## Visual / editorial
+- 2026-12-14: Side-view rig: kick with the FRONT leg (the back leg hides behind the body); celebrate with arms in a V (uF 125 / uB −125, elbows nearly straight), or the arms cover the face.
+- 2026-12-14: Held trophies add ~0.6 of the figure's height above the head. On the stage use figure scale ≤ 1.7 with titles above y 260.
 - 2026-12-14: Dark backgrounds: silhouettes need a rim-light glow (drop-shadow) or they vanish. Keep big numbers off the character's head; the top 0 to 700 px is the stats zone when a bust is on screen.
 - 2026-12-13: 3D framing: first try had the camera too close (head huge, cards overlapping), second try put captions over the face. Use camera `(0, 1.4, 13)` looking at `(0, 1.0, 0)` for a waist-up 9:16 shot.
 - 2026-12-13: Keep labels clear of particle fields (exclude a box around text when scattering random objects).
@@ -36,6 +41,7 @@ tags: [lessons]
 - 2026-12-13: Long text in end cards overflows at 110 px. ~96 px max for 16-character lines inside a 940 px card.
 
 ## From user feedback
+- 2026-12-14: **"Visual pacing is far too slow… twice as many visuals… in-game match shots or them collecting awards… background does not always need to be fixed."** v1 had 9 scene groups in 62 s (~7 s each). v2 has 41 shots (~1.5 s each) cut on spoken words, with 4 rotating backgrounds, match action and trophy lifts. **Promoted to the style guide as the pacing rule.**
 - 2026-12-13: User wants **low-poly 3D** (faceted, flat-shaded), the style getting the most views now. The smooth clay test was "not exactly it". Low-poly mode added to `character3d.js` (`style: 'lowpoly'`).
 - 2026-12-14: **Channel voice = Kokoro `am_fenrir` (deeper US male), speed ~1.1.** Fenrir reads ~7% faster than Michael, so re-check the length after switching voices. Short clipped phrases ("set it", "Ten were") get swallowed; use fuller wording.
 - 2026-12-14: **Engagement is the goal; scripts set us apart.** Hook = quiz + "comment before I tell you". Then old record holders, reveal, stat barrage, re-hook, wider context (Europe), argument-bait CTA. 61 to 65 s, fast pacing. Formula in [[Script formula]].

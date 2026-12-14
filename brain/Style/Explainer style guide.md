@@ -11,6 +11,11 @@ Code: `studio/engine/football2d.js` · example `studio/videos/002-haaland-36/`
 - **Layout (9:16):** stats/numbers in the top 0 to 700 px; character bust from ~780 to 1440; captions at 1440+.
 - **Animation rule:** every animated element is an inner `<g id>` inside a positioned `<g transform>`. CSS transforms replace SVG transforms.
 - Silhouettes for mystery/quiz moments get a blue rim-light glow.
+- **PACING RULE (user feedback 2026-12-14): a new shot about every 1.5 s (max ~2.5 s), cut on a spoken keyword.** About 40 shots per 60 s video. Each shot shows one idea.
+- **Backgrounds rotate; never one fixed backdrop:** `pitchBg` (match action), `stadiumBg` (stats/boards), `stageBg` (awards + confetti), `burstBg` (number slams; pick the colour per mood: gold = record, red = twist/loss, club colour for a player). Use sepia for flashbacks.
+- **Show, don't just state:** each player gets a match moment (figure runs → kicks → net ripples → celebrates); titles and trophies get a stage lift with confetti; numbers get a prop (plaque, scoreboard, clock, padlock, contract).
+- **Every cut:** 7 % punch-in (background half as much) + shake on slams and goals.
+- Scene pattern: `shot(id, W(sentence, 'word'), [bg, colour], markup, anim)`; see `videos/002-haaland-36/scene.html`.
 
 
 > **2026-12-14: DIRECTION SET: flat 2D vector, football niche.** The user chose the anime-lore explainer look (see [[Niche - Football facts]]). The 3D section below is parked, not deleted.

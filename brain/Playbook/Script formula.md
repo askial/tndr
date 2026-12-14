@@ -18,6 +18,7 @@ tags: [playbook, writing]
 - Lines of 3 to 12 words. One fact per line. No warm-up sentences.
 - Voice: Kokoro `am_fenrir` at speed 1.1, 0.1 s between lines. ~180 words ≈ 62 s.
 - Every line must be drawable (a [visual] note for each).
+- **Plan two visuals for most lines** (user feedback 2026-12-14): mark the keyword where each cut lands. Aim for ~40 shots per video, with match action and award moments, not just numbers.
 - **Accuracy is engagement too:** a wrong stat gets the comments attacking the mistake instead of the topic. Every number has a source in the video note.
 - Check the voiceover by transcribing it: phrases like "fifty in one" can come out as "50-1".
 

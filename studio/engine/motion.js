@@ -46,6 +46,11 @@ export const resolve = (el) =>
 export function set(el, props) {
   el = resolve(el);
   if (!el) return;
+  if ('transform' in props && !el.style.transformBox) {
+    // CSS scale/rotate should pivot on the element's own centre
+    el.style.transformBox = 'fill-box';
+    el.style.transformOrigin = 'center';
+  }
   for (const [k, v] of Object.entries(props)) {
     if (k in el.style) el.style[k] = v;
     else el.setAttribute(k, v);
