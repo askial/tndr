@@ -1,39 +1,61 @@
 ---
 tags: [video, football]
-status: script-draft
+status: script-final + voice done; animation next
 format: 9:16 short, flat 2D
-length: target 61-65s
-folder: studio/videos/002-haaland-36 (not built yet)
+length: 63.8s
+voice: kokoro am_michael @1.2 (free)
+folder: studio/videos/002-haaland-36
 ---
-# 002 Haaland 36: the record with 7 fewer games
+# 002 Haaland 36: the record with seven fewer games
 
-## Draft script (v1)
-1. This record stood for almost 30 years, and he broke it with seven fewer games.
-2. In the nineties, a Premier League season had forty-two games.
-3. Andy Cole scored thirty-four. Then Alan Shearer scored thirty-four.
-4. Then the league cut down to thirty-eight games, and thirty-four started to look impossible.
-5. For almost three decades, nobody got there.
-6. Then, in 2022, Manchester City signed a twenty-two-year-old from Norway.
-7. Erling Haaland.
-8. He scored thirty-six Premier League goals. In thirty-five games.
-9. That's a goal every seventy-seven minutes he was on the pitch.
-10. Four hat-tricks. Ten headed goals, the most anyone has scored in one Premier League season.
-11. And City won the treble.
-12. So here's the question.
-13. Does anyone ever beat thirty-six? Tell me who in the comments.
+**Script:** `studio/videos/002-haaland-36/script.md` (with visual notes) · **Voice:** `voice.mp3` · **Timings:** `timeline.json`
 
-~125 words, about 50 s at normal pace. Needs ~10 s more: add a beat on what made him so hard to stop, or slow the delivery with dramatic pauses. Decide after the first voice test.
+## Final script (v3)
+1. Did you know one player broke the Premier League scoring record in seven fewer games?
+2. Can you guess who? Comment it before I tell you.
+3. For almost thirty years, the record was thirty-four.
+4. Andy Cole set it for Newcastle.
+5. Then Alan Shearer matched it, and won the league with Blackburn.
+6. But back then, seasons had forty-two games. Shearer played all of them.
+7. Then seasons dropped to thirty-eight, and thirty-four looked impossible. Even Salah stopped at thirty-two.
+8. Then in 2022, City signed a twenty-one-year-old from Dortmund.
+9. Erling Haaland.
+10. Thirty-six goals. In just thirty-five games.
+11. That's a goal every seventy-seven minutes.
+12. Ten were headers, also a record.
+13. Fifty-two in all competitions. No Premier League player had ever passed forty-four.
+14. And City won the treble.
+15. But here's the crazy part. His dad played for Manchester City too.
+16. So is thirty-six the best in Europe? Not even close.
+17. In Germany, Lewandowski hit forty-one, breaking a forty-nine-year-old record.
+18. And Messi? Fifty league goals in a single season. Seventy-three in all competitions.
+19. So who's the next to break it? Drop your pick below.
 
 ## Fact check
-| Claim | Status | Source |
-|---|---|---|
-| 36 PL goals in 35 games, 2022–23; single-season record | ✅ | premierleague.com/news/3488764 · olympics.com record article · Guinness World Records |
-| Previous record 34 (Cole, Shearer) in 42-game seasons | ✅ | olympics.com · premierleague.com |
-| 1 goal every 77 minutes | ✅ (Man City: best minutes-per-goal in PL history; rounded) | mancity.com 2022-23 milestones |
-| 4 hat-tricks; 10 headed goals = most in one season | ✅ | mancity.com 2022-23 milestones |
-| Signed age 22, from Norway (via Dortmund) | 🔎 re-check wording ("from Dortmund" is more precise) | |
-| City won the treble 2022–23 | 🔎 well-known, confirm | |
-| "Almost 30 years": Cole 1993–94, Shearer 1994–95, broken 2023 | 🔎 confirm seasons | |
+| # | Claim | Status | Source |
+|---|---|---|---|
+| 1 | Record broken in 7 fewer games: Haaland 36 in 35 games vs Shearer 34 in 42 apps | ✅ | premierleague.com/news/3488764 · fourfourtwo.com Shearer 1994/95 (started all 42) |
+| 3 | Record 34 for "almost 30 years" (Cole 1993/94, broken May 2023, about 29 years) | ✅ | olympics.com record article · Guinness (42-game record) |
+| 4 | Cole 34 for Newcastle 1993/94 (in 40 apps) | ✅ | Wikipedia Andy Cole · theanalyst.com |
+| 5 | Shearer 34, Blackburn won the league 1994/95 | ✅ | premierleague.com season review |
+| 6 | 42-game seasons; Shearer played all 42 | ✅ | fourfourtwo.com · Guinness |
+| 7 | Salah 32 in a 38-game season (2017/18) | 🔎 well-known (38-game record before Haaland); recheck | |
+| 8 | Signed 2022 from Dortmund aged 21 (born 21 Jul 2000; joined June 2022) | ✅ | Wikipedia Erling Haaland |
+| 10 | 36 goals in 35 games, 2022/23 | ✅ | premierleague.com · mancity.com |
+| 11 | A goal every 77 minutes | ✅ | mancity.com 2022/23 milestones |
+| 12 | 10 headers = most in a PL season | ✅ | mancity.com milestones |
+| 13 | 52 all comps; previous PL-player best 44 (Salah 17/18, Van Nistelrooy 02/03) | ✅ | theanalyst.com 2022-23 records |
+| 14 | City won the treble 2022/23 | ✅ well-known | |
+| 15 | Father Alf-Inge Haaland played for Man City (2000 to 2003) | ✅ | goal.com fun facts · fourfourtwo.com |
+| 17 | Lewandowski 41 Bundesliga 2020/21 broke Müller's 40 (1971/72): 49 years | ✅ | bundesliga.com · Guinness |
+| 18 | Messi 50 La Liga + 73 all comps in 2011/12 | ✅ | Guinness · fcbarcelona.com · theanalyst.com |
 
-## Visual plan (draft)
-Flat 2D: 42 vs 38 game counter → two 90s strikers (generic kits, era colours) on "34" scoreboards → calendar years flipping → silhouette of a tall blond striker → ball counter rattling up to 36 → 77-minute clock → hat-trick/header icons → three trophies (generic, no logos) → question card.
+## Engagement design
+- Hook = quiz + "comment before I tell you" (comments from second 3)
+- Reveal at ~24 s (37%), stat barrage, re-hook at ~43 s ("crazy part"), Europe zoom for saves, argument-bait CTA.
+
+## Voice
+Kokoro `am_michael` speed 1.2, gap 0.1 s. Transcription check passed. Alternatives auditioned: fenrir, puck, george.
+
+## User feedback
+- 2026-12-14: hook should be a quiz ("Can you guess who?"), then previous record holders, then the European record + extra facts to pass 1 minute, fast pacing. Applied.

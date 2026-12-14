@@ -22,6 +22,9 @@ tags: [lessons]
 
 - 2026-12-14: No browser signed in to the user's TikTok is available in the cloud session, and auto-scrolling a real account with a bot risks a ban. Collect links instead: `tools/bank-add.mjs` gets the numbers and covers from public pages.
 
+- 2026-12-14: **Kokoro (kokoro-onnx) is our free voice and works in the cloud sandbox** (model from GitHub releases). The main `kokoro` pip package fails on Python 3.13; use `kokoro-onnx`. Tool: `tools/voice_kokoro.py`.
+- 2026-12-14: Check voiceovers by transcribing them with faster-whisper ("fifty in one" came out as "50-1").
+
 ## Visual / editorial
 - 2026-12-13: 3D framing: first try had the camera too close (head huge, cards overlapping), second try put captions over the face. Use camera `(0, 1.4, 13)` looking at `(0, 1.0, 0)` for a waist-up 9:16 shot.
 - 2026-12-13: Keep labels clear of particle fields (exclude a box around text when scattering random objects).
@@ -30,6 +33,7 @@ tags: [lessons]
 
 ## From user feedback
 - 2026-12-13: User wants **low-poly 3D** (faceted, flat-shaded), the style getting the most views now. The smooth clay test was "not exactly it". Low-poly mode added to `character3d.js` (`style: 'lowpoly'`).
+- 2026-12-14: **Engagement is the goal; scripts set us apart.** Hook = quiz + "comment before I tell you". Then old record holders, reveal, stat barrage, re-hook, wider context (Europe), argument-bait CTA. 61 to 65 s, fast pacing. Formula in [[Script formula]].
 - 2026-12-14: **Niche decided: football facts/stories/quizzes in flat 2D** (anime-lore explainer style). Basketball maybe later. Low-poly 3D parked.
 - 2026-12-14: Facts channel: check every stat and keep comparisons fair (the user's "better than Messi" hook didn't hold up as worded, because Messi never played in the PL).
 - 2026-12-13: User wants a **bank of viral videos** to study and remake (format, not copies). See [[_Video Bank]].

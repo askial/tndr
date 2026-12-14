@@ -11,7 +11,8 @@ Prices checked 2026-12-13. Check the official pages before buying.
 |---|---|---|
 | **Claude Pro** | **$20/mo** | Includes Claude Code, which is what builds and renders the videos. Start here. |
 | Node, FFmpeg, Playwright, three.js, Obsidian, Blender | **$0** | All free / open source |
-| Voice (edge-tts) | **$0** | Free Microsoft voices. Decent, a bit "TTS-sounding" |
+| **Voice (Kokoro)** | **$0** | **Default since 2026-12-14.** Open-source (Apache 2.0), top-ranked free model, runs offline on any CPU, commercial use OK. ElevenLabs only if Kokoro ever isn't good enough |
+| Voice (edge-tts) | $0 | Older fallback |
 | Music (our generator) or TikTok in-app sounds | **$0** | Adding a trending sound in the TikTok app when posting is free |
 | Your computer | $0 | No GPU needed for three.js low-poly |
 

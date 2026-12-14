@@ -1,7 +1,33 @@
 ---
 tags: [playbook, writing]
 ---
-# Script formula: short explainer (30 to 45 s, 9:16)
+# Script formula
+
+## ⚡ THE RULE: engagement first (user directive, 2026-12-14)
+**Our scripts are what set us apart.** The goal of every script is **engagement**: comments, saves, shares and watch-through. Engagement is what makes videos go viral. Every line has to earn its place.
+
+### Football short formula (61 to 65 s, fast pacing)
+1. **Hook = quiz + open loop (0 to 5 s).** "Did you know one player broke [record] in [surprising condition]? **Can you guess who? Comment it before I tell you.**" The viewer has to stay to find out, and comments start immediately.
+2. **Back-story (the old record/holders).** Name names, give numbers, add a constraint that makes it seem impossible ("seasons had 42 games…").
+3. **Reveal** (around 35 to 45% of the way in). Name slam, then a rapid-fire stat barrage, each stat its own short sentence.
+4. **Re-hook mid-video:** "But here's the crazy part…" with a twist fact. Stops the 30 to 40 s drop-off.
+5. **Zoom out:** put it in a bigger context (Europe, all-time, other leagues). This is the content people *save*.
+6. **CTA question** that people can argue about: "Who's next to break it? Drop your pick below." Never "like and subscribe".
+
+### Pacing rules
+- Lines of 3 to 12 words. One fact per line. No warm-up sentences.
+- Voice speed 1.2 (Kokoro), 0.1 s between lines. ~180 words ≈ 64 s.
+- Every line must be drawable (a [visual] note for each).
+- **Accuracy is engagement too:** a wrong stat gets the comments attacking the mistake instead of the topic. Every number has a source in the video note.
+- Check the voiceover by transcribing it: phrases like "fifty in one" can come out as "50-1".
+
+### Style references
+The anime-lore explainers in the [[_Video Bank]] ("How X actually works", "What secret did X…"): mystery framing, treat facts like lore.
+
+---
+
+# General explainer formula (earlier)
+
 
 **Budget:** ~2.7 spoken words/sec, so 30 s ≈ 80 words, 45 s ≈ 120 words. 6 to 10 sentences. Each sentence = one shot.
 

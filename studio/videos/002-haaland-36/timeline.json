@@ -1,0 +1,988 @@
+{
+ "duration": 63.81,
+ "voice": "kokoro:am_michael@1.2",
+ "sentences": [
+  {
+   "text": "Did you know one player broke the Premier League scoring record in seven fewer games?",
+   "start": 0.25,
+   "end": 4.603
+  },
+  {
+   "text": "Can you guess who? Comment it before I tell you.",
+   "start": 4.703,
+   "end": 7.096
+  },
+  {
+   "text": "For almost thirty years, the record was thirty-four.",
+   "start": 7.196,
+   "end": 9.804
+  },
+  {
+   "text": "Andy Cole set it for Newcastle.",
+   "start": 9.904,
+   "end": 11.555
+  },
+  {
+   "text": "Then Alan Shearer matched it, and won the league with Blackburn.",
+   "start": 11.655,
+   "end": 14.6
+  },
+  {
+   "text": "But back then, seasons had forty-two games. Shearer played all of them.",
+   "start": 14.7,
+   "end": 18.583
+  },
+  {
+   "text": "Then seasons dropped to thirty-eight, and thirty-four looked impossible. Even Salah stopped at thirty-two.",
+   "start": 18.683,
+   "end": 24.476
+  },
+  {
+   "text": "Then in 2022, City signed a twenty-one-year-old from Dortmund.",
+   "start": 24.576,
+   "end": 29.065
+  },
+  {
+   "text": "Erling Haaland.",
+   "start": 29.165,
+   "end": 30.087
+  },
+  {
+   "text": "Thirty-six goals. In just thirty-five games.",
+   "start": 30.187,
+   "end": 32.868
+  },
+  {
+   "text": "That's a goal every seventy-seven minutes.",
+   "start": 32.968,
+   "end": 35.196
+  },
+  {
+   "text": "Ten were headers, also a record.",
+   "start": 35.296,
+   "end": 37.003
+  },
+  {
+   "text": "Fifty-two in all competitions. No Premier League player had ever passed forty-four.",
+   "start": 37.103,
+   "end": 41.933
+  },
+  {
+   "text": "And City won the treble.",
+   "start": 42.033,
+   "end": 43.331
+  },
+  {
+   "text": "But here's the crazy part. His dad played for Manchester City too.",
+   "start": 43.431,
+   "end": 47.182
+  },
+  {
+   "text": "So is thirty-six the best in Europe? Not even close.",
+   "start": 47.282,
+   "end": 50.45
+  },
+  {
+   "text": "In Germany, Lewandowski hit forty-one, breaking a forty-nine-year-old record.",
+   "start": 50.55,
+   "end": 55.199
+  },
+  {
+   "text": "And Messi? Fifty league goals in a single season. Seventy-three in all competitions.",
+   "start": 55.299,
+   "end": 60.284
+  },
+  {
+   "text": "So who's the next to break it? Drop your pick below.",
+   "start": 60.384,
+   "end": 63.111
+  }
+ ],
+ "words": [
+  {
+   "word": "Did",
+   "start": 0.25,
+   "end": 0.35
+  },
+  {
+   "word": "you",
+   "start": 0.35,
+   "end": 0.43
+  },
+  {
+   "word": "know",
+   "start": 0.43,
+   "end": 0.59
+  },
+  {
+   "word": "one",
+   "start": 0.59,
+   "end": 0.81
+  },
+  {
+   "word": "player",
+   "start": 0.81,
+   "end": 1.13
+  },
+  {
+   "word": "broke",
+   "start": 1.13,
+   "end": 1.43
+  },
+  {
+   "word": "the",
+   "start": 1.43,
+   "end": 1.61
+  },
+  {
+   "word": "Premier",
+   "start": 1.61,
+   "end": 1.75
+  },
+  {
+   "word": "League",
+   "start": 1.75,
+   "end": 2.13
+  },
+  {
+   "word": "scoring",
+   "start": 2.13,
+   "end": 2.37
+  },
+  {
+   "word": "record",
+   "start": 2.37,
+   "end": 2.91
+  },
+  {
+   "word": "in",
+   "start": 2.91,
+   "end": 3.29
+  },
+  {
+   "word": "seven",
+   "start": 3.29,
+   "end": 3.53
+  },
+  {
+   "word": "fewer",
+   "start": 3.53,
+   "end": 3.93
+  },
+  {
+   "word": "games?",
+   "start": 3.93,
+   "end": 4.29
+  },
+  {
+   "word": "Can",
+   "start": 4.703,
+   "end": 4.803
+  },
+  {
+   "word": "you",
+   "start": 4.803,
+   "end": 4.903
+  },
+  {
+   "word": "guess",
+   "start": 4.903,
+   "end": 5.123
+  },
+  {
+   "word": "who?",
+   "start": 5.123,
+   "end": 5.363
+  },
+  {
+   "word": "Comment",
+   "start": 5.643,
+   "end": 5.923
+  },
+  {
+   "word": "it",
+   "start": 5.923,
+   "end": 6.083
+  },
+  {
+   "word": "before",
+   "start": 6.083,
+   "end": 6.283
+  },
+  {
+   "word": "I",
+   "start": 6.283,
+   "end": 6.503
+  },
+  {
+   "word": "tell",
+   "start": 6.503,
+   "end": 6.703
+  },
+  {
+   "word": "you.",
+   "start": 6.703,
+   "end": 6.943
+  },
+  {
+   "word": "For",
+   "start": 7.196,
+   "end": 7.256
+  },
+  {
+   "word": "almost",
+   "start": 7.256,
+   "end": 7.456
+  },
+  {
+   "word": "thirty",
+   "start": 7.456,
+   "end": 7.816
+  },
+  {
+   "word": "years,",
+   "start": 7.816,
+   "end": 8.156
+  },
+  {
+   "word": "the",
+   "start": 8.476,
+   "end": 8.516
+  },
+  {
+   "word": "record",
+   "start": 8.516,
+   "end": 8.716
+  },
+  {
+   "word": "was",
+   "start": 8.716,
+   "end": 8.996
+  },
+  {
+   "word": "thirty-four.",
+   "start": 8.996,
+   "end": 9.296
+  },
+  {
+   "word": "Andy",
+   "start": 9.904,
+   "end": 10.084
+  },
+  {
+   "word": "Cole",
+   "start": 10.084,
+   "end": 10.324
+  },
+  {
+   "word": "set",
+   "start": 10.324,
+   "end": 10.624
+  },
+  {
+   "word": "it",
+   "start": 10.624,
+   "end": 10.744
+  },
+  {
+   "word": "for",
+   "start": 10.744,
+   "end": 10.864
+  },
+  {
+   "word": "Newcastle.",
+   "start": 10.864,
+   "end": 11.044
+  },
+  {
+   "word": "Then",
+   "start": 11.655,
+   "end": 11.775
+  },
+  {
+   "word": "Alan",
+   "start": 11.775,
+   "end": 12.035
+  },
+  {
+   "word": "Shearer",
+   "start": 12.035,
+   "end": 12.455
+  },
+  {
+   "word": "matched",
+   "start": 12.455,
+   "end": 12.715
+  },
+  {
+   "word": "it,",
+   "start": 12.715,
+   "end": 12.975
+  },
+  {
+   "word": "and",
+   "start": 12.975,
+   "end": 13.315
+  },
+  {
+   "word": "won",
+   "start": 13.315,
+   "end": 13.455
+  },
+  {
+   "word": "the",
+   "start": 13.455,
+   "end": 13.575
+  },
+  {
+   "word": "league",
+   "start": 13.575,
+   "end": 13.735
+  },
+  {
+   "word": "with",
+   "start": 13.735,
+   "end": 13.935
+  },
+  {
+   "word": "Blackburn.",
+   "start": 13.935,
+   "end": 14.195
+  },
+  {
+   "word": "But",
+   "start": 14.7,
+   "end": 14.78
+  },
+  {
+   "word": "back",
+   "start": 14.78,
+   "end": 14.96
+  },
+  {
+   "word": "then,",
+   "start": 14.96,
+   "end": 15.2
+  },
+  {
+   "word": "seasons",
+   "start": 15.36,
+   "end": 15.64
+  },
+  {
+   "word": "had",
+   "start": 15.64,
+   "end": 15.92
+  },
+  {
+   "word": "forty-two",
+   "start": 15.92,
+   "end": 16.24
+  },
+  {
+   "word": "games.",
+   "start": 16.24,
+   "end": 16.68
+  },
+  {
+   "word": "Shearer",
+   "start": 17.44,
+   "end": 17.6
+  },
+  {
+   "word": "played",
+   "start": 17.6,
+   "end": 17.86
+  },
+  {
+   "word": "all",
+   "start": 17.86,
+   "end": 18.18
+  },
+  {
+   "word": "of",
+   "start": 18.18,
+   "end": 18.3
+  },
+  {
+   "word": "them.",
+   "start": 18.3,
+   "end": 18.46
+  },
+  {
+   "word": "Then",
+   "start": 18.683,
+   "end": 18.803
+  },
+  {
+   "word": "seasons",
+   "start": 18.803,
+   "end": 19.043
+  },
+  {
+   "word": "dropped",
+   "start": 19.043,
+   "end": 19.443
+  },
+  {
+   "word": "to",
+   "start": 19.443,
+   "end": 19.683
+  },
+  {
+   "word": "thirty-eight,",
+   "start": 19.683,
+   "end": 20.063
+  },
+  {
+   "word": "and",
+   "start": 20.063,
+   "end": 20.563
+  },
+  {
+   "word": "thirty-four",
+   "start": 20.563,
+   "end": 20.843
+  },
+  {
+   "word": "looked",
+   "start": 20.843,
+   "end": 21.423
+  },
+  {
+   "word": "impossible.",
+   "start": 21.423,
+   "end": 21.843
+  },
+  {
+   "word": "Even",
+   "start": 22.883,
+   "end": 22.883
+  },
+  {
+   "word": "Salah",
+   "start": 22.883,
+   "end": 23.343
+  },
+  {
+   "word": "stopped",
+   "start": 23.343,
+   "end": 23.543
+  },
+  {
+   "word": "at",
+   "start": 23.543,
+   "end": 23.763
+  },
+  {
+   "word": "thirty-two.",
+   "start": 23.763,
+   "end": 24.023
+  },
+  {
+   "word": "Then",
+   "start": 24.576,
+   "end": 24.933
+  },
+  {
+   "word": "in",
+   "start": 24.933,
+   "end": 25.146
+  },
+  {
+   "word": "2022,",
+   "start": 25.146,
+   "end": 25.574
+  },
+  {
+   "word": "City",
+   "start": 25.574,
+   "end": 25.93
+  },
+  {
+   "word": "signed",
+   "start": 25.93,
+   "end": 26.429
+  },
+  {
+   "word": "a",
+   "start": 26.429,
+   "end": 26.571
+  },
+  {
+   "word": "twenty-one-year-old",
+   "start": 26.571,
+   "end": 27.997
+  },
+  {
+   "word": "from",
+   "start": 27.997,
+   "end": 28.353
+  },
+  {
+   "word": "Dortmund.",
+   "start": 28.353,
+   "end": 29.065
+  },
+  {
+   "word": "Erling",
+   "start": 29.165,
+   "end": 29.405
+  },
+  {
+   "word": "Haaland.",
+   "start": 29.405,
+   "end": 29.745
+  },
+  {
+   "word": "Thirty-six",
+   "start": 30.187,
+   "end": 30.527
+  },
+  {
+   "word": "goals.",
+   "start": 30.527,
+   "end": 30.847
+  },
+  {
+   "word": "In",
+   "start": 30.847,
+   "end": 31.447
+  },
+  {
+   "word": "just",
+   "start": 31.447,
+   "end": 31.567
+  },
+  {
+   "word": "thirty-five",
+   "start": 31.567,
+   "end": 31.947
+  },
+  {
+   "word": "games.",
+   "start": 31.947,
+   "end": 32.507
+  },
+  {
+   "word": "That's",
+   "start": 32.968,
+   "end": 33.148
+  },
+  {
+   "word": "a",
+   "start": 33.148,
+   "end": 33.188
+  },
+  {
+   "word": "goal",
+   "start": 33.188,
+   "end": 33.388
+  },
+  {
+   "word": "every",
+   "start": 33.388,
+   "end": 33.808
+  },
+  {
+   "word": "seventy-seven",
+   "start": 33.808,
+   "end": 34.448
+  },
+  {
+   "word": "minutes.",
+   "start": 34.448,
+   "end": 34.908
+  },
+  {
+   "word": "Ten",
+   "start": 35.296,
+   "end": 35.436
+  },
+  {
+   "word": "were",
+   "start": 35.436,
+   "end": 35.576
+  },
+  {
+   "word": "headers,",
+   "start": 35.576,
+   "end": 35.776
+  },
+  {
+   "word": "also",
+   "start": 36.116,
+   "end": 36.336
+  },
+  {
+   "word": "a",
+   "start": 36.336,
+   "end": 36.496
+  },
+  {
+   "word": "record.",
+   "start": 36.496,
+   "end": 36.736
+  },
+  {
+   "word": "Fifty-two",
+   "start": 37.103,
+   "end": 37.423
+  },
+  {
+   "word": "in",
+   "start": 37.423,
+   "end": 37.783
+  },
+  {
+   "word": "all",
+   "start": 37.783,
+   "end": 37.983
+  },
+  {
+   "word": "competitions.",
+   "start": 37.983,
+   "end": 38.483
+  },
+  {
+   "word": "No",
+   "start": 39.323,
+   "end": 39.443
+  },
+  {
+   "word": "Premier",
+   "start": 39.443,
+   "end": 39.643
+  },
+  {
+   "word": "League",
+   "start": 39.643,
+   "end": 40.023
+  },
+  {
+   "word": "player",
+   "start": 40.023,
+   "end": 40.463
+  },
+  {
+   "word": "had",
+   "start": 40.463,
+   "end": 40.623
+  },
+  {
+   "word": "ever",
+   "start": 40.623,
+   "end": 40.843
+  },
+  {
+   "word": "passed",
+   "start": 40.843,
+   "end": 41.063
+  },
+  {
+   "word": "forty-four.",
+   "start": 41.063,
+   "end": 41.483
+  },
+  {
+   "word": "And",
+   "start": 42.033,
+   "end": 42.113
+  },
+  {
+   "word": "City",
+   "start": 42.113,
+   "end": 42.333
+  },
+  {
+   "word": "won",
+   "start": 42.333,
+   "end": 42.633
+  },
+  {
+   "word": "the",
+   "start": 42.633,
+   "end": 42.813
+  },
+  {
+   "word": "treble.",
+   "start": 42.813,
+   "end": 43.173
+  },
+  {
+   "word": "But",
+   "start": 43.431,
+   "end": 43.511
+  },
+  {
+   "word": "here's",
+   "start": 43.511,
+   "end": 43.791
+  },
+  {
+   "word": "the",
+   "start": 43.791,
+   "end": 43.871
+  },
+  {
+   "word": "crazy",
+   "start": 43.871,
+   "end": 44.051
+  },
+  {
+   "word": "part.",
+   "start": 44.051,
+   "end": 44.571
+  },
+  {
+   "word": "His",
+   "start": 45.051,
+   "end": 45.111
+  },
+  {
+   "word": "dad",
+   "start": 45.111,
+   "end": 45.371
+  },
+  {
+   "word": "played",
+   "start": 45.371,
+   "end": 45.691
+  },
+  {
+   "word": "for",
+   "start": 45.691,
+   "end": 45.951
+  },
+  {
+   "word": "Manchester",
+   "start": 45.951,
+   "end": 46.211
+  },
+  {
+   "word": "City",
+   "start": 46.211,
+   "end": 46.691
+  },
+  {
+   "word": "too.",
+   "start": 46.691,
+   "end": 46.951
+  },
+  {
+   "word": "So",
+   "start": 47.282,
+   "end": 47.402
+  },
+  {
+   "word": "is",
+   "start": 47.402,
+   "end": 47.522
+  },
+  {
+   "word": "thirty-six",
+   "start": 47.522,
+   "end": 47.882
+  },
+  {
+   "word": "the",
+   "start": 47.882,
+   "end": 48.382
+  },
+  {
+   "word": "best",
+   "start": 48.382,
+   "end": 48.562
+  },
+  {
+   "word": "in",
+   "start": 48.562,
+   "end": 48.742
+  },
+  {
+   "word": "Europe?",
+   "start": 48.742,
+   "end": 48.962
+  },
+  {
+   "word": "Not",
+   "start": 49.422,
+   "end": 49.582
+  },
+  {
+   "word": "even",
+   "start": 49.582,
+   "end": 49.782
+  },
+  {
+   "word": "close.",
+   "start": 49.782,
+   "end": 50.022
+  },
+  {
+   "word": "In",
+   "start": 50.55,
+   "end": 50.728
+  },
+  {
+   "word": "Germany,",
+   "start": 50.728,
+   "end": 51.265
+  },
+  {
+   "word": "Lewandowski",
+   "start": 51.265,
+   "end": 51.98
+  },
+  {
+   "word": "hit",
+   "start": 51.98,
+   "end": 52.219
+  },
+  {
+   "word": "forty-one,",
+   "start": 52.219,
+   "end": 52.874
+  },
+  {
+   "word": "breaking",
+   "start": 52.874,
+   "end": 53.411
+  },
+  {
+   "word": "a",
+   "start": 53.411,
+   "end": 53.53
+  },
+  {
+   "word": "forty-nine-year-old",
+   "start": 53.53,
+   "end": 54.722
+  },
+  {
+   "word": "record.",
+   "start": 54.722,
+   "end": 55.199
+  },
+  {
+   "word": "And",
+   "start": 55.299,
+   "end": 55.379
+  },
+  {
+   "word": "Messi?",
+   "start": 55.379,
+   "end": 55.559
+  },
+  {
+   "word": "Fifty",
+   "start": 55.999,
+   "end": 56.319
+  },
+  {
+   "word": "league",
+   "start": 56.319,
+   "end": 56.499
+  },
+  {
+   "word": "goals",
+   "start": 56.499,
+   "end": 56.839
+  },
+  {
+   "word": "in",
+   "start": 56.839,
+   "end": 57.059
+  },
+  {
+   "word": "a",
+   "start": 57.059,
+   "end": 57.119
+  },
+  {
+   "word": "single",
+   "start": 57.119,
+   "end": 57.319
+  },
+  {
+   "word": "season.",
+   "start": 57.319,
+   "end": 57.779
+  },
+  {
+   "word": "Seventy-three",
+   "start": 58.119,
+   "end": 58.639
+  },
+  {
+   "word": "in",
+   "start": 58.639,
+   "end": 59.079
+  },
+  {
+   "word": "all",
+   "start": 59.079,
+   "end": 59.279
+  },
+  {
+   "word": "competitions.",
+   "start": 59.279,
+   "end": 59.679
+  },
+  {
+   "word": "So",
+   "start": 60.384,
+   "end": 60.524
+  },
+  {
+   "word": "who's",
+   "start": 60.524,
+   "end": 60.784
+  },
+  {
+   "word": "the",
+   "start": 60.784,
+   "end": 60.864
+  },
+  {
+   "word": "next",
+   "start": 60.864,
+   "end": 61.024
+  },
+  {
+   "word": "to",
+   "start": 61.024,
+   "end": 61.224
+  },
+  {
+   "word": "break",
+   "start": 61.224,
+   "end": 61.404
+  },
+  {
+   "word": "it?",
+   "start": 61.404,
+   "end": 61.624
+  },
+  {
+   "word": "Drop",
+   "start": 61.964,
+   "end": 62.084
+  },
+  {
+   "word": "your",
+   "start": 62.084,
+   "end": 62.284
+  },
+  {
+   "word": "pick",
+   "start": 62.284,
+   "end": 62.464
+  },
+  {
+   "word": "below.",
+   "start": 62.464,
+   "end": 62.764
+  }
+ ]
+}
