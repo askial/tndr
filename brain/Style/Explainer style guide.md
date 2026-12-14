@@ -15,6 +15,7 @@ Code: `studio/engine/football2d.js` · example `studio/videos/002-haaland-36/`
 - **Backgrounds rotate; never one fixed backdrop:** `pitchBg` (match action), `stadiumBg` (stats/boards), `stageBg` (awards + confetti), `burstBg` (number slams; pick the colour per mood: gold = record, red = twist/loss, club colour for a player). Use sepia for flashbacks.
 - **Show, don't just state:** each player gets a match moment (figure runs → kicks → net ripples → celebrates); titles and trophies get a stage lift with confetti; numbers get a prop (plaque, scoreboard, clock, padlock, contract).
 - **Every cut:** 7 % punch-in (background half as much) + shake on slams and goals.
+- **Sound:** every visible action makes a sound (`sfx()` in the scene); the music has a drop on the reveal and a stop on the twist. Pipeline step 6.
 - Scene pattern: `shot(id, W(sentence, 'word'), [bg, colour], markup, anim)`; see `videos/002-haaland-36/scene.html`.
 
 

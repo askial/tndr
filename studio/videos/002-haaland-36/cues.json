@@ -1,0 +1,606 @@
+[
+ {
+  "type": "section",
+  "at": 0,
+  "part": "intro"
+ },
+ {
+  "type": "slam",
+  "at": 0.25
+ },
+ {
+  "type": "cut",
+  "at": 1.15
+ },
+ {
+  "type": "crowd",
+  "at": 1.15,
+  "end": 2.61
+ },
+ {
+  "type": "strike",
+  "at": 1.6
+ },
+ {
+  "type": "goal",
+  "at": 1.88
+ },
+ {
+  "type": "slam",
+  "at": 1.9
+ },
+ {
+  "type": "cut",
+  "at": 2.61
+ },
+ {
+  "type": "crack",
+  "at": 2.96
+ },
+ {
+  "type": "cut",
+  "at": 3.41
+ },
+ {
+  "type": "ticks",
+  "at": 3.66,
+  "n": 7,
+  "gap": 0.07
+ },
+ {
+  "type": "slam",
+  "at": 4.21
+ },
+ {
+  "type": "cut",
+  "at": 4.83
+ },
+ {
+  "type": "slam",
+  "at": 4.93
+ },
+ {
+  "type": "cut",
+  "at": 5.65
+ },
+ {
+  "type": "pop",
+  "at": 5.95
+ },
+ {
+  "type": "pop",
+  "at": 6.17
+ },
+ {
+  "type": "pop",
+  "at": 6.39
+ },
+ {
+  "type": "pop",
+  "at": 6.61
+ },
+ {
+  "type": "cut",
+  "at": 7.074
+ },
+ {
+  "type": "ticks",
+  "at": 7.274,
+  "n": 14,
+  "gap": 0.08
+ },
+ {
+  "type": "cut",
+  "at": 8.734
+ },
+ {
+  "type": "slam",
+  "at": 8.754
+ },
+ {
+  "type": "cut",
+  "at": 9.574
+ },
+ {
+  "type": "crowd",
+  "at": 9.574,
+  "end": 10.754
+ },
+ {
+  "type": "slam",
+  "at": 9.624
+ },
+ {
+  "type": "strike",
+  "at": 10.074
+ },
+ {
+  "type": "goal",
+  "at": 10.354
+ },
+ {
+  "type": "cut",
+  "at": 10.754
+ },
+ {
+  "type": "slam",
+  "at": 10.954
+ },
+ {
+  "type": "cut",
+  "at": 11.572
+ },
+ {
+  "type": "crowd",
+  "at": 11.572,
+  "end": 13.092
+ },
+ {
+  "type": "slam",
+  "at": 11.622
+ },
+ {
+  "type": "strike",
+  "at": 12.022
+ },
+ {
+  "type": "goal",
+  "at": 12.302
+ },
+ {
+  "type": "cut",
+  "at": 13.092
+ },
+ {
+  "type": "applause",
+  "at": 13.092,
+  "end": 14.569
+ },
+ {
+  "type": "slam",
+  "at": 13.392
+ },
+ {
+  "type": "cut",
+  "at": 14.569
+ },
+ {
+  "type": "slam",
+  "at": 14.619
+ },
+ {
+  "type": "ticks",
+  "at": 14.969,
+  "n": 21,
+  "gap": 0.09
+ },
+ {
+  "type": "cut",
+  "at": 17.009
+ },
+ {
+  "type": "crowd",
+  "at": 17.009,
+  "end": 18.374
+ },
+ {
+  "type": "cut",
+  "at": 18.374
+ },
+ {
+  "type": "fall",
+  "at": 19.364
+ },
+ {
+  "type": "cut",
+  "at": 20.184
+ },
+ {
+  "type": "chain",
+  "at": 20.434
+ },
+ {
+  "type": "slam",
+  "at": 20.734
+ },
+ {
+  "type": "slam",
+  "at": 21.094
+ },
+ {
+  "type": "cut",
+  "at": 22.224
+ },
+ {
+  "type": "crowd",
+  "at": 22.224,
+  "end": 24.394
+ },
+ {
+  "type": "ticks",
+  "at": 22.424,
+  "n": 12,
+  "gap": 0.09
+ },
+ {
+  "type": "slam",
+  "at": 23.554
+ },
+ {
+  "type": "section",
+  "at": 24.394,
+  "part": "build"
+ },
+ {
+  "type": "cut",
+  "at": 24.394
+ },
+ {
+  "type": "slam",
+  "at": 24.444
+ },
+ {
+  "type": "cut",
+  "at": 25.391
+ },
+ {
+  "type": "pen",
+  "at": 25.691,
+  "dur": 0.7
+ },
+ {
+  "type": "cut",
+  "at": 26.388
+ },
+ {
+  "type": "plane",
+  "at": 26.588,
+  "dur": 1.2
+ },
+ {
+  "type": "cut",
+  "at": 28.98
+ },
+ {
+  "type": "section",
+  "at": 29.11,
+  "part": "drop"
+ },
+ {
+  "type": "reveal",
+  "at": 29.11
+ },
+ {
+  "type": "slam",
+  "at": 29.11
+ },
+ {
+  "type": "cut",
+  "at": 29.907
+ },
+ {
+  "type": "crowd",
+  "at": 29.907,
+  "end": 30.967
+ },
+ {
+  "type": "ticks",
+  "at": 29.957,
+  "n": 10,
+  "gap": 0.08
+ },
+ {
+  "type": "strike",
+  "at": 30.257
+ },
+ {
+  "type": "goal",
+  "at": 30.537
+ },
+ {
+  "type": "cut",
+  "at": 30.967
+ },
+ {
+  "type": "buzzer",
+  "at": 31.467
+ },
+ {
+  "type": "cut",
+  "at": 32.247
+ },
+ {
+  "type": "ticks",
+  "at": 32.397,
+  "n": 11,
+  "gap": 0.08
+ },
+ {
+  "type": "slam",
+  "at": 33.297
+ },
+ {
+  "type": "cut",
+  "at": 34.394
+ },
+ {
+  "type": "crowd",
+  "at": 34.394,
+  "end": 35.414
+ },
+ {
+  "type": "slam",
+  "at": 34.854
+ },
+ {
+  "type": "header",
+  "at": 34.894
+ },
+ {
+  "type": "goal",
+  "at": 35.194
+ },
+ {
+  "type": "slam",
+  "at": 35.414
+ },
+ {
+  "type": "cut",
+  "at": 35.414
+ },
+ {
+  "type": "pop",
+  "at": 35.464
+ },
+ {
+  "type": "pop",
+  "at": 35.514
+ },
+ {
+  "type": "pop",
+  "at": 35.564
+ },
+ {
+  "type": "pop",
+  "at": 35.614
+ },
+ {
+  "type": "pop",
+  "at": 35.664
+ },
+ {
+  "type": "pop",
+  "at": 35.714
+ },
+ {
+  "type": "pop",
+  "at": 35.764
+ },
+ {
+  "type": "pop",
+  "at": 35.814
+ },
+ {
+  "type": "pop",
+  "at": 35.864
+ },
+ {
+  "type": "pop",
+  "at": 35.914
+ },
+ {
+  "type": "slam",
+  "at": 36.014
+ },
+ {
+  "type": "cut",
+  "at": 36.346
+ },
+ {
+  "type": "slam",
+  "at": 36.846
+ },
+ {
+  "type": "cut",
+  "at": 38.376
+ },
+ {
+  "type": "ticks",
+  "at": 38.576,
+  "n": 12,
+  "gap": 0.07
+ },
+ {
+  "type": "smash",
+  "at": 39.206
+ },
+ {
+  "type": "cut",
+  "at": 41.384
+ },
+ {
+  "type": "applause",
+  "at": 41.384,
+  "end": 42.598
+ },
+ {
+  "type": "slam",
+  "at": 41.944
+ },
+ {
+  "type": "section",
+  "at": 42.598,
+  "part": "stop"
+ },
+ {
+  "type": "cut",
+  "at": 42.598
+ },
+ {
+  "type": "slam",
+  "at": 42.978
+ },
+ {
+  "type": "section",
+  "at": 44.118,
+  "part": "tension"
+ },
+ {
+  "type": "cut",
+  "at": 44.118
+ },
+ {
+  "type": "slam",
+  "at": 44.368
+ },
+ {
+  "type": "cut",
+  "at": 45.038
+ },
+ {
+  "type": "crowd",
+  "at": 45.038,
+  "end": 46.4
+ },
+ {
+  "type": "strike",
+  "at": 45.588
+ },
+ {
+  "type": "goal",
+  "at": 45.868
+ },
+ {
+  "type": "section",
+  "at": 46.4,
+  "part": "build"
+ },
+ {
+  "type": "cut",
+  "at": 46.4
+ },
+ {
+  "type": "slam",
+  "at": 47.7
+ },
+ {
+  "type": "cut",
+  "at": 48.4
+ },
+ {
+  "type": "slam",
+  "at": 48.7
+ },
+ {
+  "type": "hit",
+  "at": 48.75
+ },
+ {
+  "type": "slam",
+  "at": 48.95
+ },
+ {
+  "type": "cut",
+  "at": 49.415
+ },
+ {
+  "type": "crowd",
+  "at": 49.415,
+  "end": 51.661
+ },
+ {
+  "type": "strike",
+  "at": 49.865
+ },
+ {
+  "type": "goal",
+  "at": 50.145
+ },
+ {
+  "type": "ticks",
+  "at": 50.628,
+  "n": 7,
+  "gap": 0.07
+ },
+ {
+  "type": "cut",
+  "at": 51.661
+ },
+ {
+  "type": "smash",
+  "at": 52.395
+ },
+ {
+  "type": "slam",
+  "at": 52.395
+ },
+ {
+  "type": "cut",
+  "at": 54.007
+ },
+ {
+  "type": "crowd",
+  "at": 54.007,
+  "end": 55.747
+ },
+ {
+  "type": "ticks",
+  "at": 54.187,
+  "n": 11,
+  "gap": 0.08
+ },
+ {
+  "type": "strike",
+  "at": 55.107
+ },
+ {
+  "type": "goal",
+  "at": 55.387
+ },
+ {
+  "type": "cut",
+  "at": 55.747
+ },
+ {
+  "type": "section",
+  "at": 56.807,
+  "part": "drop"
+ },
+ {
+  "type": "slam",
+  "at": 56.807
+ },
+ {
+  "type": "cut",
+  "at": 56.807
+ },
+ {
+  "type": "section",
+  "at": 59.027,
+  "part": "outro"
+ },
+ {
+  "type": "cut",
+  "at": 59.027
+ },
+ {
+  "type": "slam",
+  "at": 59.547
+ },
+ {
+  "type": "cut",
+  "at": 60.487
+ },
+ {
+  "type": "pop",
+  "at": 60.687
+ },
+ {
+  "type": "pop",
+  "at": 60.937
+ },
+ {
+  "type": "pop",
+  "at": 61.187
+ }
+]

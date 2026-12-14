@@ -4,3 +4,4 @@ videos/*/frames/
 videos/*/music.wav
 __pycache__/
 videos/_lab/
+videos/*/sfx.wav

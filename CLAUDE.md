@@ -25,5 +25,6 @@ Follow `brain/Playbook/Production pipeline.md`. Non-negotiables:
 
 ## Environment notes
 - Voice: `tools/voice_kokoro.py --voice am_fenrir --speed 1.1 --gap 0.1` (free Kokoro, channel voice chosen by user; works in the cloud sandbox). Always transcribe the result to check it. edge-tts is blocked in the cloud.
+- Music + SFX: `node render.mjs videos/NNN --cues` then `python3 tools/score.py videos/NNN` (original football score + synced effects, free). `--remix` re-mixes audio without re-rendering frames.
 - Scripts: engagement first. Follow the football formula in `brain/Playbook/Script formula.md`.
 - Finished renders the user should see go in `showcase/`. `studio/out/` is scratch (gitignored).

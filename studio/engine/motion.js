@@ -133,3 +133,18 @@ export async function loadTimeline(url = './timeline.json') {
   const res = await fetch(url);
   return res.json();
 }
+
+// ---------- sound cues ----------
+// Scenes call sfx('goal', at) wherever a visual event happens (at = its start time, not t).
+// `node render.mjs <dir> --cues` sweeps every frame, collects the unique cues and writes
+// <dir>/cues.json for tools/score.py, so the sound design follows the picture automatically.
+const CUES = new Map();
+export function sfx(type, at, extra = {}) {
+  const k = `${type}@${at.toFixed(3)}`;
+  if (!CUES.has(k)) CUES.set(k, { type, at: +at.toFixed(3), ...extra });
+}
+export function collectCues(renderFrame, duration, fps = 30) {
+  CUES.clear();
+  for (let i = 0; i <= duration * fps; i++) renderFrame(i / fps);
+  return [...CUES.values()].filter((c) => c.at >= 0 && c.at < duration).sort((a, b) => a.at - b.at);
+}

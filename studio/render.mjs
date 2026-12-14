@@ -6,6 +6,8 @@
 //   node render.mjs videos/001-... --from 4 --to 9              -> render only a section
 //   node render.mjs videos/001-... --scale 0.5                  -> half-res fast draft
 //   node render.mjs videos/000-... --query style=lowpoly        -> scene variant via URL params
+//   node render.mjs videos/002-... --remix [--music 0.3 --sfx 0.5] -> re-mix audio onto the last render
+//   node render.mjs videos/002-... --cues                       -> write cues.json (sound events) for tools/score.py
 //
 // A video folder holds: scene.html (must set window.VIDEO, window.renderFrame, window.READY),
 // timeline.json, and optionally voice.mp3 / music.wav which get mixed in.
@@ -85,7 +87,19 @@ const ff = (argv) => {
 };
 
 const stills = opt('stills', 0);
-if (stills) {
+if (args.includes('--remix')) {
+  // new music/sfx/levels on the last full render, without redrawing frames
+  const out = path.join(outDir, `${name}.mp4`), tmp = path.join(outDir, `.${name}-remix.mp4`);
+  fs.copyFileSync(out, tmp);
+  await mixAudio(tmp, out);
+  fs.rmSync(tmp);
+} else if (args.includes('--cues')) {
+  // sound cues for tools/score.py (scene must expose window.collectCues)
+  const cues = await page.evaluate(() => window.collectCues ? window.collectCues() : null);
+  if (!cues) throw new Error('scene has no window.collectCues');
+  fs.writeFileSync(path.join(dir, 'cues.json'), JSON.stringify(cues, null, 1));
+  console.log(`cues -> ${path.relative(process.cwd(), path.join(dir, 'cues.json'))} (${cues.length})`);
+} else if (stills) {
   // contact sheet — review composition/timing before spending time on a full render
   const tmp = fs.mkdtempSync(path.join(outDir, '.stills-'));
   for (let i = 0; i < stills; i++) {
@@ -120,28 +134,37 @@ if (stills) {
   await done;
   console.log();
 
-  // mix audio: voice at full level, music ducked underneath
   const out = path.join(outDir, `${name}.mp4`);
-  const voice = path.join(dir, 'voice.mp3'), music = path.join(dir, 'music.wav');
-  const inputs = ['-i', silent];
-  let filter = null, amap = [];
-  const hasV = fs.existsSync(voice), hasM = fs.existsSync(music);
+  await mixAudio(silent, out);
+  fs.rmSync(silent);
+}
+
+// mix audio: voice at full level, music.wav ducked underneath (sidechain), sfx.wav on top (not ducked).
+// Levels: --music 0.3 --sfx 0.5 (linear gain). --remix re-mixes onto the last render without redrawing frames.
+async function mixAudio(videoIn, out) {
+  const voice = path.join(dir, 'voice.mp3'), music = path.join(dir, 'music.wav'), fxw = path.join(dir, 'sfx.wav');
   const ss = t0 ? ['-ss', String(t0)] : [];
-  if (hasV) inputs.push(...ss, '-i', voice);
-  if (hasM) inputs.push(...ss, '-i', music);
-  if (hasV && hasM) {
-    filter = '[2:a]volume=0.25[m];[1:a][m]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[duck];[1:a][duck]amix=inputs=2:duration=first:normalize=0[a]';
-    amap = ['-filter_complex', filter, '-map', '0:v', '-map', '[a]'];
-  } else if (hasV || hasM) {
-    amap = ['-map', '0:v', '-map', '1:a'];
+  const inputs = ['-i', videoIn];
+  const has = { v: fs.existsSync(voice), m: fs.existsSync(music), x: fs.existsSync(fxw) };
+  const idx = {};
+  let n = 1;
+  for (const [k, f] of [['v', voice], ['m', music], ['x', fxw]]) if (has[k]) { inputs.push(...ss, '-i', f); idx[k] = n++; }
+  const parts = [], mixIn = [];
+  if (has.v) { parts.push(`[${idx.v}:a]asplit=2[v1][v2]`); mixIn.push('[v1]'); }
+  if (has.m) {
+    parts.push(`[${idx.m}:a]volume=${opt('music', 0.3)}[m]`);
+    if (has.v) { parts.push('[m][v2]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[md]'); mixIn.push('[md]'); }
+    else mixIn.push('[m]');
   }
-  if (amap.length) {
+  if (has.x) { parts.push(`[${idx.x}:a]volume=${opt('sfx', 0.5)}[x]`); mixIn.push('[x]'); }
+  if (has.v && !has.m) parts.push('[v2]anullsink');
+  let amap = [];
+  if (mixIn.length) {
+    parts.push(`${mixIn.join('')}amix=inputs=${mixIn.length}:duration=longest:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100[a]`);
+    amap = ['-filter_complex', parts.join(';'), '-map', '0:v', '-map', '[a]'];
     await ff([...inputs, ...amap, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', String(t1 - t0), '-movflags', '+faststart', out]);
-    fs.rmSync(silent);
-  } else {
-    fs.renameSync(silent, out);
-  }
-  console.log(`video -> ${path.relative(process.cwd(), out)}  (${hasV ? 'voice' : 'no voice'}${hasM ? ' + music' : ''})`);
+  } else fs.copyFileSync(videoIn, out);
+  console.log(`video -> ${path.relative(process.cwd(), out)}  (${['voice', 'music', 'sfx'].filter((_, i) => has['vmx'[i]]).join(' + ') || 'silent'})`);
 }
 
 await browser.close();

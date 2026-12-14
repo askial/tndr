@@ -31,6 +31,9 @@ tags: [lessons]
 - 2026-12-14: **Do not put `transform-origin`/`transform-box` on all SVG elements in CSS.** It also changes the pivot of SVG `transform` attributes (`rotate(a)` spun limbs about their bbox centre). `set()` now adds the centre pivot only to elements it moves with CSS.
 - 2026-12-14: Anything a single shot touches (flash, filters, shared layers) must be reset at the top of every `renderFrame`, or frames rendered out of order (contact sheets, `--from`) inherit stale state.
 
+- 2026-12-14: Normalising a sound-effects stem by its peak lets one big hit (the reveal boom) make every other effect quiet. Drive it through tanh (×3) first, and don't stack two booms on the same frame.
+- 2026-12-14: Never use a famous chant riff (e.g. Seven Nation Army) for the crowd chant, even synthesized; it's a copyrighted melody. Write our own.
+
 ## Visual / editorial
 - 2026-12-14: Side-view rig: kick with the FRONT leg (the back leg hides behind the body); celebrate with arms in a V (uF 125 / uB −125, elbows nearly straight), or the arms cover the face.
 - 2026-12-14: Held trophies add ~0.6 of the figure's height above the head. On the stage use figure scale ≤ 1.7 with titles above y 260.
@@ -41,6 +44,7 @@ tags: [lessons]
 - 2026-12-13: Long text in end cards overflows at 110 px. ~96 px max for 16-character lines inside a 940 px card.
 
 ## From user feedback
+- 2026-12-14: **Music must fit the topic** ("add relevant background music"). A soft explainer bed under football felt wrong. Use a stadium-anthem score that hits the story beats (drop on the reveal, stop on the twist) plus sound effects on every on-screen action. Tool: `tools/score.py`, cues from the scene via `sfx()`.
 - 2026-12-14: **"Visual pacing is far too slow… twice as many visuals… in-game match shots or them collecting awards… background does not always need to be fixed."** v1 had 9 scene groups in 62 s (~7 s each). v2 has 41 shots (~1.5 s each) cut on spoken words, with 4 rotating backgrounds, match action and trophy lifts. **Promoted to the style guide as the pacing rule.**
 - 2026-12-13: User wants **low-poly 3D** (faceted, flat-shaded), the style getting the most views now. The smooth clay test was "not exactly it". Low-poly mode added to `character3d.js` (`style: 'lowpoly'`).
 - 2026-12-14: **Channel voice = Kokoro `am_fenrir` (deeper US male), speed ~1.1.** Fenrir reads ~7% faster than Michael, so re-check the length after switching voices. Short clipped phrases ("set it", "Ten were") get swallowed; use fuller wording.

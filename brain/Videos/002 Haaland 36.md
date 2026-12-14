@@ -76,8 +76,14 @@ folder: studio/videos/002-haaland-36
 - Player busts are generic; Haaland reads through hair + kit + 9, but more likeness detail would help.
 - Some shots are mostly text/numbers. The references have more character acting (expressions, poses).
 
+## Sound v3 (2026-12-14): relevant music + SFX
+User: "Slightly better. Let's add relevant background music." The old soft explainer bed didn't fit football.
+- **Score (`tools/score.py`):** original stadium anthem, A minor (Am–F–C–G), 120 bpm, cued to the story: half-time groove under the quiz/back-story → snare roll + riser over the signing → **drop on "Haaland"** (four-on-the-floor, brass stabs, our own "oh-oh" crowd chant) → **tape-stop + scratch on "the crazy part"** → heartbeat + clock tension for the dad → build over Europe → **second drop on Messi's 73** → chant outro + final whistle.
+- **SFX (141 cues from the scene's `sfx()` calls):** kick-off whistle, ball strikes/header, net swish + crowd roar on all 8 goals, crowd murmur on pitch shots, whoosh on every cut, boom on 29 slams, ticks on counters, glass smash (44 line, 40 plaque), chains, pen scribble, plane, scoreboard horn, comment pops, applause on trophy stages.
+- Mix: voice / music ducked at 0.3 / sfx at 0.5 → −15.8 LUFS. Whisper (small) on the final mix: same words as the voice-only track (only the old "Andy Cole → Nicole" mishearing remains).
+
 ## Animation v2 (2026-12-14): 41 shots
-**Output:** `showcase/002-haaland-36.mp4` (62.3 s, rendered in 2 min 10 s at ~15 fps)
+**Output:** `showcase/002-haaland-36.mp4` (62.3 s; v3 audio added on top, rendered in 2 min 10 s at ~15 fps)
 - **9 groups → 41 shots** (about 1.5 s each). Every cut lands on a spoken word via `W(sentence, 'word')` in the scene, never on hard-coded seconds.
 - **Four backgrounds, swapped every shot:** match pitch (dusk, stands, rippling net), night stadium, awards stage (spotlights + confetti), comic ray-burst in a per-shot colour (red for "−7" and the twist, gold for record numbers, green for the 77' clock, sepia for the 49-year-old record).
 - **Match shots:** the new full-body rig (`figure` + `POSES` + `posePlayer`) runs in, kicks, ball flies, net ripples, celebrates. Used for Cole, Shearer, Salah, Haaland (goal + header), Alf-Inge (sepia flashback), Lewandowski and Messi.

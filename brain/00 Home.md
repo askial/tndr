@@ -27,7 +27,7 @@ The memory of our explainer-video studio. Claude reads this at the start of ever
 | # | Title | Status | Log |
 |---|-------|--------|-----|
 | 000 | 3D character test (clay + low-poly) | Style test | [[000 Character test]] |
-| 002 | Haaland 36 (football) | **v2 rendered** (41 shots, after pacing feedback): `showcase/002-haaland-36.mp4` · v1 kept as `-v1` | [[002 Haaland 36]] |
+| 002 | Haaland 36 (football) | **v2 + v3 audio** (41 shots; football score + SFX): `showcase/002-haaland-36.mp4` · v1 kept as `-v1` | [[002 Haaland 36]] |
 | 001 | Why is the sky blue? | Draft v1, flat 2D (no voice yet) | [[001 Why is the sky blue]] |
 
 ## How the loop works
