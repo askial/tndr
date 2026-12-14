@@ -1,11 +1,14 @@
 # TNDR: explainer video studio
 
-We make short animated explainer videos (9:16, 30 to 45 s) entirely in code: HTML/SVG scenes rendered frame by frame with headless Chromium and stitched with FFmpeg.
+We make short animated videos entirely in code: HTML/SVG scenes rendered frame by frame with headless Chromium and stitched with FFmpeg.
+
+**Current niche (2026-12-14): football facts, stories and quizzes in flat 2D vector style, 61 to 65 s, 9:16.** See `brain/Research/Niche - Football facts.md`. Every stat must be fact-checked with sources logged in the video note.
 
 ## Every session, before making anything
 1. Read `brain/Lessons/Lessons learned.md`. Do not repeat a logged mistake.
 2. Read `brain/Style/Explainer style guide.md` and `brain/Playbook/Script formula.md`.
-3. Skim any new notes in `brain/References/` and fill in the "Breakdown" section of any that are empty.
+3. Skim the Video Bank (`brain/Bank/_Video Bank.md`); new links go in with `node studio/tools/bank-add.mjs <links>`.
+4. Skim any new notes in `brain/References/` and fill in the "Breakdown" section of any that are empty.
 
 ## Making a video
 Follow `brain/Playbook/Production pipeline.md`. Non-negotiables:

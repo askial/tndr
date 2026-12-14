@@ -8,7 +8,7 @@ Our library of viral videos to study. Every video gets the same breakdown (hook 
 **Goal:** 30+ videos to start. 3 to 5 from each reference account (their *most viewed*), plus any viral low-poly 3D video you come across.
 
 ## How to add videos (pick whichever is easiest)
-0. **Just paste the link:** Claude gets the caption, views, likes, saves, length, sound and cover automatically. That's enough to rank videos, but not to study the pacing or script.
+0. **Just paste links** (any number, in chat or a `links.txt`). Claude runs `node studio/tools/bank-add.mjs <links>`, which gets the caption, views, likes, saves, length, sound and cover automatically. That's enough to rank videos, but not to study the pacing or script.
 1. **Upload in chat:** screen-record or save the video on your phone, then send it to Claude. Add the link and view count.
 2. **Google Drive:** drop videos into a Drive folder called `TNDR Video Bank`. Claude pulls them from there (Drive is connected).
 3. **Do it yourself:** put files in `bank/inbox/` and run
@@ -23,7 +23,7 @@ Tip: put the view count and link in the filename or message. Views are how we te
 We remake the **format**: structure, pacing, hook type, camera moves. We use our **own characters, scripts and art**. Copying someone's character or video one-for-one risks copyright strikes and doesn't build *our* brand.
 
 ## Studied so far
-| Video | Account | Views | Cuts/10s | Words/s | Studied |
-|---|---|---|---|---|---|
-| [[prismewhite-eren-titan-transformation\|How Eren's Titan Transformation Works]] | @prismewhite | 1.3M | ? | ? | partial |
-| [[anxme-jiraiya-secret\|What secret did Jiraiya discover?]] | @anxme_v1bes | 571.7K (1 day) | ? | ? | partial |
+| Video | Account | Views | /day | Saves % | Length | Studied |
+|---|---|---|---|---|---|---|
+| [[prismewhite-7710027350640987424\|How Erens Titan Transformation Actually Works]] | @prismewhite | 1.3M | 53.4K | 1.08 | 63s | metadata |
+| [[anxme_v1bes-7718900279323790631\|What secret did Jiraiya discover before he died?]] | @anxme_v1bes | 585.2K | 585.2K | 1.47 | 63s | metadata |

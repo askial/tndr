@@ -3,7 +3,9 @@ tags: [style]
 ---
 # Explainer style guide
 
-> **Direction change, 2026-12-13 (proposed, pending user confirmation):** references show 3D character-hosted videos dominate. See [[Reference analysis 2026-12]]. **v2 = 3D clay presenter + 2D graphic cards.** v1 (flat 2D) below stays valid for the diagram cards and captions.
+> **2026-12-14: DIRECTION SET: flat 2D vector, football niche.** The user chose the anime-lore explainer look (see [[Niche - Football facts]]). The 3D section below is parked, not deleted.
+>
+> **Earlier, 2026-12-13 (proposed, pending user confirmation):** references show 3D character-hosted videos dominate. See [[Reference analysis 2026-12]]. **v2 = 3D clay presenter + 2D graphic cards.** v1 (flat 2D) below stays valid for the diagram cards and captions.
 
 ## v2: 3D presenter, **low-poly** (user confirmed low-poly 2026-12-13; character design not locked yet)
 Code: `studio/engine/character3d.js`, example `studio/videos/000-character-test/`.

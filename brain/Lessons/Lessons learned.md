@@ -20,6 +20,8 @@ tags: [lessons]
 - 2026-12-13: faster-whisper's own decoder crashed on this PyAV version. `study.py` decodes audio with FFmpeg to a numpy array instead.
 - 2026-12-13: Scene-cut detection (threshold 0.3) misses soft crossfades. It's fine for TikToks (mostly hard cuts); lower `--threshold` if a video looks under-counted.
 
+- 2026-12-14: No browser signed in to the user's TikTok is available in the cloud session, and auto-scrolling a real account with a bot risks a ban. Collect links instead: `tools/bank-add.mjs` gets the numbers and covers from public pages.
+
 ## Visual / editorial
 - 2026-12-13: 3D framing: first try had the camera too close (head huge, cards overlapping), second try put captions over the face. Use camera `(0, 1.4, 13)` looking at `(0, 1.0, 0)` for a waist-up 9:16 shot.
 - 2026-12-13: Keep labels clear of particle fields (exclude a box around text when scattering random objects).
@@ -28,4 +30,6 @@ tags: [lessons]
 
 ## From user feedback
 - 2026-12-13: User wants **low-poly 3D** (faceted, flat-shaded), the style getting the most views now. The smooth clay test was "not exactly it". Low-poly mode added to `character3d.js` (`style: 'lowpoly'`).
+- 2026-12-14: **Niche decided: football facts/stories/quizzes in flat 2D** (anime-lore explainer style). Basketball maybe later. Low-poly 3D parked.
+- 2026-12-14: Facts channel: check every stat and keep comparisons fair (the user's "better than Messi" hook didn't hold up as worded, because Messi never played in the PL).
 - 2026-12-13: User wants a **bank of viral videos** to study and remake (format, not copies). See [[_Video Bank]].

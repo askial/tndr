@@ -5,8 +5,8 @@ updated: 2026-12-14
 # Signal: anime lore explainers (flat 2D)
 
 The user's first two bank videos are **both anime lore explainers in a flat 2D vector cartoon style**, *not* low-poly 3D:
-- [[prismewhite-eren-titan-transformation]]: 1.3M views
-- [[anxme-jiraiya-secret]]: 571.7K views in ~1 day
+- [[prismewhite-7710027350640987424]]: 1.3M views
+- [[anxme_v1bes-7718900279323790631]]: 571.7K views in ~1 day
 
 ## Shared recipe (from metadata + covers)
 - Format: **"How X actually works"** / **"What secret did X…"**: treat fiction like science or a mystery.

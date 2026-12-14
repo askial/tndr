@@ -2,6 +2,9 @@
 
 The memory of our explainer-video studio. Claude reads this at the start of every session and writes back what it learns. You add reference videos and feedback. Over time this is how the videos get better.
 
+## 🎯 Current direction (2026-12-14)
+**Football facts, stories & quizzes in flat 2D vector style** (like the viral anime-lore explainers). See [[Niche - Football facts]] · ideas [[Football idea backlog]] · first script [[002 Haaland 36]]
+
 ## Start here
 - [[How viral Claude animations are made]]: what the research found
 - [[Tool comparison]]: why we picked HTML/SVG + headless Chrome, and when we'd use Remotion, Manim or Blender
@@ -24,6 +27,7 @@ The memory of our explainer-video studio. Claude reads this at the start of ever
 | # | Title | Status | Log |
 |---|-------|--------|-----|
 | 000 | 3D character test (clay + low-poly) | Style test | [[000 Character test]] |
+| 002 | Haaland 36 (football) | Script draft, facts checked | [[002 Haaland 36]] |
 | 001 | Why is the sky blue? | Draft v1, flat 2D (no voice yet) | [[001 Why is the sky blue]] |
 
 ## How the loop works
