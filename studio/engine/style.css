@@ -27,9 +27,9 @@ svg { display: block; }
 /* captions: bottom-middle, inside the safe zone that TikTok/Shorts UI doesn't cover */
 #captions {
   position: absolute; left: 60px; right: 60px; top: 1430px;
-  text-align: center; font-weight: 900; font-size: 84px; line-height: 1.1;
+  text-align: center; font-weight: 900; font-size: 70px; line-height: 1.1;
   color: #fff; letter-spacing: -1px; text-transform: uppercase;
-  -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill;
+  -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill;
 }
-#captions .w { display: inline-block; margin: 0 0.14em; }
+#captions .w { display: inline-block; margin: 0 0.24em; }
 #captions .w.on { color: var(--yellow); }

@@ -125,21 +125,21 @@ def render_section(buf, start, end, kind):
     for t, s, b, p in grid(start, end):
         root = CHORDS[b % 4][0]; ch = CHORDS[b % 4][1]
         if kind == "intro":  # half-time groove: room for the voice, still moving
-            if s in (0, 5): add(buf, kick(0.85), t)
+            if s in (0, 5): add(buf, kick(0.4), t)
             if s == 4: add(buf, clap(0.5), t)
             add(buf, hat(0.22 if s % 2 else 0.12), t)
-            if s in (0, 3, 6): add(buf, bass(root, STEP * 1.6, 0.42), t)
+            if s in (0, 3, 6): add(buf, bass(root, STEP * 1.6, 0.2), t)
         elif kind == "build":  # four-on-the-floor + snare roll that speeds up
-            if s % 2 == 0: add(buf, kick(0.7 + 0.3 * p), t)
-            add(buf, bass(root, STEP * 0.9, 0.38), t)
+            if s % 2 == 0: add(buf, kick(0.35 + 0.25 * p), t)
+            add(buf, bass(root, STEP * 0.9, 0.2), t)
             div = 1 if p < 0.5 else 2 if p < 0.8 else 4
             for k in range(div): add(buf, snare(0.18 + 0.5 * p), t + k * STEP / div)
         elif kind in ("drop", "outro"):
-            if s % 2 == 0: add(buf, kick(1.0), t)
+            if s % 2 == 0: add(buf, kick(0.55), t)
             if s in (2, 6): add(buf, clap(0.75), t)
             add(buf, hat(0.28, open_=True) if s % 2 else hat(0.2), t)
             add(buf, hat(0.12), t + STEP / 2)
-            pump = 0.25 if s % 2 == 0 else 0.5  # bass ducks on the kick
+            pump = 0.12 if s % 2 == 0 else 0.25  # bass ducks on the kick
             add(buf, bass(root, STEP * 0.95, pump), t)
             if kind == "drop" and s in (0, 3, 6): add(buf, stab(ch), t, 0.33)
             m = MEL[(b // 2) % 2][(b % 2) * 8 + s]
@@ -162,7 +162,7 @@ def render_section(buf, start, end, kind):
         add(buf, lp(sw, 3000) * np.linspace(0, 1, len(sw)) ** 2, rs, 0.12)
         g0 = int((end - 0.16) * SR); buf[g0:int(end * SR)] *= np.linspace(1, 0, int(end * SR) - g0) ** 3
     if kind == "drop":
-        add(buf, crash(0.5), start); add(buf, kick(1.2), start)
+        add(buf, crash(0.5), start); add(buf, kick(0.7), start)
     if kind == "tension":
         drone = lp(osc(midi(33), end - start, "saw") + osc(midi(33) * 1.005, end - start, "saw"), 260)
         add(buf, drone * adsr(len(drone), 0.4, 0.3), start, 0.3)
@@ -191,6 +191,7 @@ for c, nxt in zip(secs, secs[1:]):
 fade = int(1.5 * SR); e = int(dur * SR)
 music[e - fade:e] *= np.linspace(1, 0, fade); music[e:] = 0
 music[:int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))
+music = hp(music, 55)  # less sub rumble under the voice
 
 # ---------- sound effects ----------
 def whistle(sec=0.7):
@@ -256,14 +257,20 @@ def scratch():
     return bp(osc(f, 0.35, "saw") + 0.5 * noise(0.35), 300, 3000) * adsr(len(u), 0.01, 0.05)
 
 fx = np.zeros(N)
+last_boom = -9
 slams = [c["at"] for c in cues if c["type"] == "slam"]
 near_slam = lambda t: any(abs(t - s) < 0.08 for s in slams)
-add(fx, whistle(0.75), 0.02, 0.35)
-add(fx, whistle(1.0), dur - 1.35, 0.3)
+# whistles go in gaps of the voice, never over words (user feedback 2026-12-14: the hook must be clear)
+tl = json.loads((a.video_dir / "timeline.json").read_text())
+s0_end, s1_start = tl["sentences"][0]["end"], tl["sentences"][1]["start"]
+w0 = s0_end - 0.07  # the pause after the hook question
+add(fx, whistle(max(0.15, min(0.26, s1_start + 0.12 - w0))), w0, 0.22)
+last = tl["words"][-1]["end"]
+if dur - last > 0.35: add(fx, whistle(min(0.7, dur - last - 0.1)), last + 0.05, 0.22)
 for c in cues:
     t, k = c["at"], c["type"]
     if k == "cut" and not near_slam(t): add(fx, whoosh(), t - 0.12, 0.22)
-    elif k == "slam": add(fx, boom(), t, 0.55); add(fx, hp(noise(0.08), 1500) * np.exp(-T(0.08) * 50), t, 0.25)
+    elif k == "slam": add(fx, boom(), t, 0.15 if t - last_boom < 1.2 else 0.28); last_boom = t; add(fx, hp(noise(0.08), 1500) * np.exp(-T(0.08) * 50), t, 0.25)
     elif k == "strike": add(fx, thump(110, 26), t, 0.8)
     elif k == "header": add(fx, thump(150, 30), t, 0.6)
     elif k == "goal":

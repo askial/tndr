@@ -86,8 +86,29 @@ export function bust(o = {}) {
     bun: `<ellipse cx="10" cy="-760" rx="62" ry="50" fill="${hairC}" class="ol"/>
           <path d="M-152,-555 C-165,-690 -70,-735 5,-732 C95,-730 168,-680 152,-555 C140,-625 80,-660 5,-662 C-70,-660 -135,-625 -152,-555 Z" fill="${hairC}" class="ol"/>
           <path d="M-70,-700 C-30,-690 40,-690 90,-700 M-40,-720 C0,-735 50,-735 80,-722" stroke="rgba(120,80,20,0.35)" stroke-width="7" fill="none"/>`,
+    // close buzz cut (Andy Cole, 90s)
+    buzz: `<path d="M-146,-585 C-146,-690 -70,-712 0,-712 C80,-712 146,-690 146,-585 C120,-628 60,-646 0,-646 C-60,-646 -120,-628 -146,-585 Z" fill="${hairC}" class="ol-thin"/>
+           <path d="M-110,-640 L-100,-655 M-60,-670 L-50,-684 M0,-680 L5,-694 M60,-670 L66,-684 M110,-640 L118,-654" stroke="rgba(255,255,255,0.18)" stroke-width="6"/>`,
+    // short with a side parting, volume swept to one side (Lewandowski, Shearer)
+    sidepart: `<path d="M-152,-555 C-168,-690 -60,-748 20,-742 C120,-735 175,-668 152,-560 C140,-612 110,-640 60,-652 C20,-640 -40,-628 -80,-618 C-110,-605 -135,-585 -152,-555 Z" fill="${hairC}" class="ol"/>
+               <path d="M-75,-735 C-70,-700 -66,-670 -62,-640" stroke="rgba(0,0,0,0.35)" stroke-width="7" fill="none"/>
+               <path d="M-40,-700 C20,-712 90,-700 130,-660" stroke="rgba(255,255,255,0.2)" stroke-width="8" fill="none"/>`,
+    // longer shaggy hair with a fringe over the forehead and over the ears (Messi, 2011/12)
+    shaggy: `<path d="M-160,-470 C-185,-640 -90,-745 10,-742 C120,-740 190,-650 162,-470 C150,-520 140,-560 130,-575 C110,-590 95,-560 80,-590 C60,-575 40,-560 20,-590 C0,-570 -25,-565 -45,-592 C-60,-570 -85,-565 -100,-590 C-115,-575 -135,-560 -145,-540 Z" fill="${hairC}" class="ol"/>
+             <path d="M-90,-700 C-40,-720 40,-720 100,-690 M-120,-650 C-80,-670 -30,-675 10,-668" stroke="rgba(255,255,255,0.16)" stroke-width="7" fill="none"/>`,
+    // big curly afro (Salah). The cloud itself is in hairBack (drawn behind the head).
+    afro: `<path d="M-152,-540 C-160,-660 -80,-708 0,-708 C80,-708 160,-660 152,-540 C140,-585 110,-612 70,-606 C40,-622 -40,-622 -70,-606 C-110,-612 -140,-585 -152,-540 Z" fill="${hairC}" class="ol"/>
+           ${[[-90, -660], [-30, -680], [40, -676], [100, -650], [-120, -600], [125, -598]].map(([x, y]) => `<path d="M${x - 14},${y} a14,14 0 0 1 28,0" stroke="rgba(255,255,255,0.18)" stroke-width="5" fill="none"/>`).join('')}`,
     none: '',
   };
+  // hair that sits BEHIND the head (afro volume)
+  const afroPts = Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (1.08 - 1.16 * i / 14); return [Math.cos(a) * 205, -585 - Math.sin(a) * 215]; });
+  const hairBack = o.hair === 'afro'
+    ? `<g>${afroPts.map(([x, y]) => `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="74" fill="${hairC}" class="ol"/>`).join('')}
+       <ellipse cx="0" cy="-600" rx="205" ry="190" fill="${hairC}"/>
+       ${afroPts.filter((_, i) => i % 2).map(([x, y]) => `<path d="M${(x * 0.85 - 16).toFixed(0)},${(y * 0.98 + 30).toFixed(0)} a16,16 0 0 1 32,0" stroke="rgba(255,255,255,0.15)" stroke-width="6" fill="none"/>`).join('')}</g>`
+    : '';
+  const browW = o.brows === 'thick' ? 24 : 16;
   const brows = o.angry === false
     ? `<path d="M-95,-545 L-30,-548 M30,-548 L95,-545" class="brow"/>`
     : `<path d="M-100,-558 L-28,-535 M28,-535 L100,-558" class="brow"/>`;
@@ -108,6 +129,7 @@ export function bust(o = {}) {
     <!-- neck + collar -->
     <path d="M-62,-330 L-62,-262 C-30,-240 30,-240 62,-262 L62,-330 Z" fill="${skin}" class="ol"/>
     <path d="M-70,-268 C-30,-232 30,-232 70,-268 L95,-278 C50,-215 -50,-215 -95,-278 Z" fill="${kit.collar}" class="ol"/>
+    ${hairBack}
     <!-- ears -->
     <ellipse cx="-150" cy="-470" rx="26" ry="40" fill="${skin}" class="ol"/>
     <ellipse cx="150" cy="-470" rx="26" ry="40" fill="${skin}" class="ol"/>
@@ -117,7 +139,7 @@ export function bust(o = {}) {
     <path d="M-150,-560 C-155,-700 155,-700 150,-560 L140,-430 C120,-330 60,-300 0,-298 C-60,-300 -120,-330 -140,-430 Z" class="ol" fill="none"/>
     ${hairs[o.hair || 'short']}
     <!-- face -->
-    ${brows}
+    ${brows.replace('class="brow"', `class="brow" style="stroke-width:${browW}px"`)}
     <g class="eyes">
       <path d="M-100,-500 C-80,-525 -40,-525 -25,-500 C-45,-488 -80,-488 -100,-500 Z" fill="#FFFFFF" class="ol-thin"/>
       <path d="M100,-500 C80,-525 40,-525 25,-500 C45,-488 80,-488 100,-500 Z" fill="#FFFFFF" class="ol-thin"/>
@@ -127,7 +149,12 @@ export function bust(o = {}) {
     </g>
     <path d="M-8,-470 L-22,-410 L8,-405" class="ol-thin" fill="none"/>
     <path d="M-38,-362 C-12,-352 14,-352 38,-362" class="ol-thin" fill="none"/>
-    ${o.beard ? `<path d="M-120,-420 C-100,-330 -40,-300 0,-298 C40,-300 100,-330 120,-420 C90,-360 50,-345 0,-345 C-50,-345 -90,-360 -120,-420 Z" fill="${hairC}" opacity="0.55"/>` : ''}
+    ${o.beard === 'full' ? `
+      <path d="M-147,-500 C-150,-380 -100,-285 0,-278 C100,-285 150,-380 147,-500 L128,-500 C122,-430 95,-395 55,-398 C30,-410 -30,-410 -55,-398 C-95,-395 -122,-430 -128,-500 Z" fill="${hairC}" class="ol-thin"/>
+      <path d="M-62,-388 C-35,-408 35,-408 62,-388 C40,-372 -40,-372 -62,-388 Z" fill="${hairC}"/>
+      <ellipse cx="0" cy="-356" rx="30" ry="10" fill="#8C4A3C"/>`
+    : o.beard === 'stubble' ? `<path d="M-130,-430 C-110,-330 -40,-300 0,-298 C40,-300 110,-330 130,-430 C90,-370 50,-350 0,-350 C-50,-350 -90,-370 -130,-430 Z" fill="${hairC}" opacity="0.3"/>`
+    : o.beard ? `<path d="M-120,-420 C-100,-330 -40,-300 0,-298 C40,-300 100,-330 120,-420 C90,-360 50,-345 0,-345 C-50,-345 -90,-360 -120,-420 Z" fill="${hairC}" opacity="0.55"/>` : ''}
     ${label}
   </g>`;
 }
@@ -203,9 +230,14 @@ export function figure(o = {}) {
     short: `<path d="M-40,-2 C-48,-52 10,-64 36,-40 C40,-32 40,-26 38,-22 C14,-36 -12,-34 -28,-20 L-32,4 Z" fill="${hairC}" class="ol-thin"/>`,
     crop: `<path d="M-38,-6 C-40,-48 10,-56 34,-36 C36,-30 36,-26 34,-24 C12,-34 -12,-32 -26,-20 L-30,0 Z" fill="${hairC}" class="ol-thin"/>`,
     swept: `<path d="M-40,-4 C-50,-56 20,-66 44,-36 C42,-30 40,-26 36,-24 C16,-40 -10,-36 -28,-20 L-32,4 Z" fill="${hairC}" class="ol-thin"/>`,
+    buzz: `<path d="M-36,-10 C-38,-46 10,-52 32,-36 C34,-30 34,-26 32,-24 C12,-32 -12,-30 -24,-20 L-28,-4 Z" fill="${hairC}" class="ol-thin"/>`,
+    sidepart: `<path d="M-40,-2 C-50,-56 14,-66 40,-40 C42,-32 42,-26 40,-22 C24,-36 0,-34 -26,-22 L-32,4 Z" fill="${hairC}" class="ol-thin"/>`,
+    shaggy: `<path d="M-42,14 C-56,-50 10,-64 40,-40 C46,-30 46,-20 42,-10 C36,-22 30,-26 26,-24 C16,-32 -10,-32 -24,-20 L-28,16 Z" fill="${hairC}" class="ol-thin"/>`,
+    afro: `<path d="M-46,10 C-76,-10 -66,-74 -8,-80 C40,-84 66,-52 50,-14 C44,-24 38,-28 32,-28 C14,-36 -12,-34 -26,-20 L-30,10 Z" fill="${hairC}" class="ol-thin"/>`,
     none: '',
   }[o.hair || 'short'];
-  const beard = o.beard ? `<path d="M-6,16 C4,40 30,40 36,18 C28,26 10,26 -6,16 Z" fill="${hairC}" opacity="0.8"/>` : '';
+  const beard = o.beard === 'full' ? `<path d="M-14,4 C-10,44 34,46 42,14 L40,8 C30,22 10,24 -6,8 Z" fill="${hairC}" class="ol-thin"/>`
+    : o.beard ? `<path d="M-6,16 C4,40 30,40 36,18 C28,26 10,26 -6,16 Z" fill="${hairC}" opacity="${o.beard === 'stubble' ? 0.35 : 0.8}"/>` : '';
   return `
   <g id="${id}">
     <ellipse id="${id}-shadow" cx="10" cy="150" rx="70" ry="12" fill="#000" opacity="0.25"/>

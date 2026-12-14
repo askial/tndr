@@ -76,6 +76,14 @@ folder: studio/videos/002-haaland-36
 - Player busts are generic; Haaland reads through hair + kit + 9, but more likeness detail would help.
 - Some shots are mostly text/numbers. The references have more character acting (expressions, poses).
 
+## v5 (2026-12-14): clean captions, softer beat, clear hook, likeness
+- User feedback: remove caption punctuation and make captions smaller; the bass beat is repetitive and too much; the whistle covers the hook; players don't look like themselves (Salah especially).
+- Captions: punctuation stripped, 84 → 70 px, wider word gap.
+- Score: kick and bass about halved, 55 Hz high-pass, repeated slam booms softened.
+- Whistle moved into the gap after "…seven fewer games?" (4.73 to 4.83 s). The end whistle comes after the last word. Whisper on the final mix reads the hook word for word.
+- Likeness: Salah gets an afro, full beard and thick brows; Cole a buzz cut; Shearer and Lewandowski side parts; Messi (2011/12) a shaggy fringe and stubble; Alf-Inge a blond side part. Haaland keeps the bun.
+- Loudness −15.9 LUFS. 45 shots, same edit.
+
 ## v4 (2026-12-14): logos + case files
 - User: "Can we use the Premier League logo?" I advised against it (trademark, IP takedowns). User: "Still add it. Also add the team logos." Added the real PL logo (on a white badge, since the purple wordmark vanishes on dark backgrounds) and crests: Newcastle, Blackburn, Liverpool, Man City, Dortmund, Bayern, Barcelona. They appear on shirts (bust + figure), name shots, the transfer card, contract, scoreboard, leaderboard and record plaque. Files are from Wikimedia, in `studio/assets/logos/`. Newcastle is the current (2026) crest file; the 1988 version wasn't fetchable (rate limit). No crest on the dad's file, because City's current crest isn't era-correct for 2000–03.
 - User: "I like the case file photos for introducing the players." Every player now gets a case file before their match moment: Cole, Shearer, Salah, Haaland (silhouette → flash reveal, stamped SIGNED), Alf-Inge (sepia), Lewandowski, Messi. 45 shots total.

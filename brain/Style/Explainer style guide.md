@@ -59,6 +59,9 @@ Code lives in `studio/engine/style.css` and `studio/engine/motion.js`. If this n
 ## Captions
 - Uppercase, white with a thick ink stroke, **current word in yellow + slight scale pop**.
 - 3 words per chunk, never crossing a sentence boundary.
+- **No punctuation** (`captionText()` strips it) and 70 px font (user feedback 2026-12-14).
+- **Likeness:** every real player gets their signature hair, beard and brows from their era (bust + figure styles in `football2d.js`). Generic heads are not acceptable.
+- **Hook audio:** no SFX on top of the hook's words; whistles and hits go in voice gaps.
 - Sit at y ≈ 1430 to 1600: inside the safe zone (bottom ~300 px and right edge get covered by TikTok/Shorts UI).
 
 ## Motion

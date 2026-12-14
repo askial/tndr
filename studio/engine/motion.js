@@ -90,6 +90,10 @@ export function drawOn(el, t, start, dur = 0.8) {
 //
 // Shows short chunks of words with the spoken word highlighted — the style that
 // performs on Shorts/TikTok/Reels.
+// captions show words without punctuation ("GAMES?" -> "GAMES", "THIRTY-FOUR." -> "THIRTY FOUR");
+// apostrophes inside words stay (WHO'S, THAT'S). User feedback 2026-12-14.
+export const captionText = (w) => w.replace(/[-–—]/g, ' ').replace(/[^\p{L}\p{N}' ]/gu, '').replace(/^'+|'+$/g, '').trim();
+
 export function makeCaptions(container, timeline, { wordsPerChunk = 3 } = {}) {
   const words = timeline.words || [];
   const chunks = [];
@@ -107,7 +111,7 @@ export function makeCaptions(container, timeline, { wordsPerChunk = 3 } = {}) {
     const c = chunks.find((c, i) => t >= c.start && t < (chunks[i + 1]?.start ?? c.end + 0.4));
     if (c !== shown) {
       container.innerHTML = c
-        ? c.words.map((w) => `<span class="w">${w.word}</span>`).join(' ')
+        ? c.words.map((w) => `<span class="w">${captionText(w.word)}</span>`).join(' ')
         : '';
       shown = c;
     }
