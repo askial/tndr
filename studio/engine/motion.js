@@ -38,9 +38,13 @@ export function rng(seed = 1) {
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
 
+// accept an element, a CSS selector ('#id', '.cls') or a bare id ('id')
+export const resolve = (el) =>
+  typeof el !== 'string' ? el : document.getElementById(el) || document.querySelector(el);
+
 // set a bunch of style / attribute values on an element in one go
 export function set(el, props) {
-  if (typeof el === 'string') el = document.querySelector(el);
+  el = resolve(el);
   if (!el) return;
   for (const [k, v] of Object.entries(props)) {
     if (k in el.style) el.style[k] = v;
@@ -53,7 +57,8 @@ export function set(el, props) {
 // `extra` is any additional CSS transform to apply (e.g. 'rotate(5deg)').
 // Put positioning on a parent <g transform="translate(...)"> — CSS transforms replace SVG transform attributes.
 export function pop(el, t, start, dur = 0.45, extra = '') {
-  if (typeof el === 'string') el = document.querySelector(el);
+  el = resolve(el);
+  if (!el) return;
   const p = clamp((t - start) / dur);
   const s = p === 0 ? 0 : ease.back(p);
   set(el, { opacity: clamp(p * 2), transform: `${extra} scale(${s})` });
@@ -61,7 +66,7 @@ export function pop(el, t, start, dur = 0.45, extra = '') {
 
 // draw an SVG path progressively (requires pathLength="1" on the element)
 export function drawOn(el, t, start, dur = 0.8) {
-  if (typeof el === 'string') el = document.querySelector(el);
+  el = resolve(el);
   const p = prog(t, start, dur);
   el.style.strokeDasharray = '1';
   el.style.strokeDashoffset = String(1 - p);

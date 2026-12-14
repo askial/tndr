@@ -25,7 +25,11 @@ tags: [lessons]
 - 2026-12-14: **Kokoro (kokoro-onnx) is our free voice and works in the cloud sandbox** (model from GitHub releases). The main `kokoro` pip package fails on Python 3.13; use `kokoro-onnx`. Tool: `tools/voice_kokoro.py`.
 - 2026-12-14: Check voiceovers by transcribing them with faster-whisper ("fifty in one" came out as "50-1").
 
+- 2026-12-14: `pop()/set()/drawOn()` now accept bare ids ('cole'), not just selectors. A bare id used to silently match nothing, so elements never hid.
+- 2026-12-14: **REPEATED MISTAKE:** CSS-transform-on-positioned-group hit again (Europe rows). Rule: **any element you pop/slam/animate must be an inner `<g id>` inside a positioned parent `<g transform>`.** Promoted to the style guide.
+
 ## Visual / editorial
+- 2026-12-14: Dark backgrounds: silhouettes need a rim-light glow (drop-shadow) or they vanish. Keep big numbers off the character's head; the top 0 to 700 px is the stats zone when a bust is on screen.
 - 2026-12-13: 3D framing: first try had the camera too close (head huge, cards overlapping), second try put captions over the face. Use camera `(0, 1.4, 13)` looking at `(0, 1.0, 0)` for a waist-up 9:16 shot.
 - 2026-12-13: Keep labels clear of particle fields (exclude a box around text when scattering random objects).
 - 2026-12-13: Low-poly: drop blush spheres (faceted blush looks like bruises); keep eyes smooth so they still read as eyes.

@@ -1,6 +1,6 @@
 ---
 tags: [video, football]
-status: script-final + voice done; animation next
+status: v1 rendered, awaiting user feedback
 format: 9:16 short, flat 2D
 length: 62.3s
 voice: kokoro am_fenrir @1.1 (free), user's pick
@@ -59,3 +59,18 @@ folder: studio/videos/002-haaland-36
 
 ## User feedback
 - 2026-12-14: hook should be a quiz ("Can you guess who?"), then previous record holders, then the European record + extra facts to pass 1 minute, fast pacing. Applied.
+
+## Animation v1 (2026-12-14)
+**Output:** `showcase/002-haaland-36.mp4` (62.3 s, 1080×1920, voice + music, −16 LUFS)
+- Built from the new reusable kit `engine/football2d.js`: night-stadium bg, player busts (kit type/colours, hair, skin), silhouettes with rim light, trophies, balls, big outlined numbers.
+- 9 scene groups synced to sentence starts: hook silhouette + 42→35 counter + GUESS bubble · 34 slam · Cole/Shearer busts · 42-square grid → 4 fall → 38, Salah counter stalls · 2022 transfer card · silhouette → flash → Haaland reveal · stat barrage (36 counter, 77' ring, 10 balls, 52 bar smashing through the 44 line, treble) · dad twist · Europe leaderboard (36/41/50 bars + 73) · WHO'S NEXT CTA.
+- Camera shake on every slam, floating light specks, breathing + blinking characters.
+
+### Review rounds
+1. Engine bug: bare ids weren't resolved, so hidden elements showed from the start. Fixed in `motion.js` (`resolve()`).
+2. Layout: stopwatch hand over number; 52 over Haaland's head; chip over bar; 73 into the captions; silhouettes invisible on dark bg (added rim light).
+3. Europe rows jumped to the top: CSS transform replacing the `translate` again (already a logged lesson, missed). Wrapped rows in a parent `<g>`.
+
+### Known weak spots (for v2)
+- Player busts are generic; Haaland reads through hair + kit + 9, but more likeness detail would help.
+- Some shots are mostly text/numbers. The references have more character acting (expressions, poses).

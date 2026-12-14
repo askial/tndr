@@ -3,6 +3,16 @@ tags: [style]
 ---
 # Explainer style guide
 
+## Football flat 2D (current, 2026-12-14)
+Code: `studio/engine/football2d.js` · example `studio/videos/002-haaland-36/`
+- **Background:** night stadium: navy gradient, two floodlight beams (gently pulsing), crowd silhouette band, pitch strip, drifting light specks.
+- **Characters:** busts with 9 px ink outlines, one cel-shadow tone, almond eyes, angled brows. Recognition comes from **hair + kit colours + number**. No crests, logos or sponsors.
+- **Numbers are the heroes:** Inter Black, gold `#FFC93C` with a thick ink stroke, **slam in** (2.4× → 1× in 0.22 s) + camera shake. Counters rattle up.
+- **Layout (9:16):** stats/numbers in the top 0 to 700 px; character bust from ~780 to 1440; captions at 1440+.
+- **Animation rule:** every animated element is an inner `<g id>` inside a positioned `<g transform>`. CSS transforms replace SVG transforms.
+- Silhouettes for mystery/quiz moments get a blue rim-light glow.
+
+
 > **2026-12-14: DIRECTION SET: flat 2D vector, football niche.** The user chose the anime-lore explainer look (see [[Niche - Football facts]]). The 3D section below is parked, not deleted.
 >
 > **Earlier, 2026-12-13 (proposed, pending user confirmation):** references show 3D character-hosted videos dominate. See [[Reference analysis 2026-12]]. **v2 = 3D clay presenter + 2D graphic cards.** v1 (flat 2D) below stays valid for the diagram cards and captions.
