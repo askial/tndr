@@ -24,6 +24,6 @@ Follow `brain/Playbook/Production pipeline.md`. Non-negotiables:
 - Update the table in `brain/00 Home.md`.
 
 ## Environment notes
-- Voice: `tools/voice_kokoro.py` (free Kokoro, works in the cloud sandbox). Always transcribe the result to check it. edge-tts is blocked in the cloud.
+- Voice: `tools/voice_kokoro.py --voice am_fenrir --speed 1.1 --gap 0.1` (free Kokoro, channel voice chosen by user; works in the cloud sandbox). Always transcribe the result to check it. edge-tts is blocked in the cloud.
 - Scripts: engagement first. Follow the football formula in `brain/Playbook/Script formula.md`.
 - Finished renders the user should see go in `showcase/`. `studio/out/` is scratch (gitignored).

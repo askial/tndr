@@ -7,7 +7,7 @@ Can you guess who? Comment it before I tell you. [comment-bubble icon pops, coun
 
 ## THE OLD RECORD
 For almost thirty years, the record was thirty-four. [giant "34" slams in]
-Andy Cole set it for Newcastle. [90s striker A, black and white stripes, no crest]
+Andy Cole did it first, for Newcastle. [90s striker A, black and white stripes, no crest]
 Then Alan Shearer matched it, and won the league with Blackburn. [striker B, blue and white halves, trophy silhouette]
 But back then, seasons had forty-two games. Shearer played all of them. [42 calendar squares fill up]
 Then seasons dropped to thirty-eight, and thirty-four looked impossible. Even Salah stopped at thirty-two. [4 squares crack and fall away; 32 counter stalls, red X]
@@ -17,7 +17,7 @@ Then in 2022, City signed a twenty-one-year-old from Dortmund. [plane / transfer
 Erling Haaland. [silhouette lights up, name slam, flash]
 Thirty-six goals. In just thirty-five games. [ball counter rattles 1 → 36, game counter 35]
 That's a goal every seventy-seven minutes. [stopwatch spins to 77]
-Ten were headers, also a record. [header icon ×10]
+Ten of them were headers. Another record. [header icon ×10]
 Fifty-two in all competitions. No Premier League player had ever passed forty-four. [52 smashes through a 44 barrier]
 And City won the treble. [three generic trophies]
 

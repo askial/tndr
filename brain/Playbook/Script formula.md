@@ -16,7 +16,7 @@ tags: [playbook, writing]
 
 ### Pacing rules
 - Lines of 3 to 12 words. One fact per line. No warm-up sentences.
-- Voice speed 1.2 (Kokoro), 0.1 s between lines. ~180 words ≈ 64 s.
+- Voice: Kokoro `am_fenrir` at speed 1.1, 0.1 s between lines. ~180 words ≈ 62 s.
 - Every line must be drawable (a [visual] note for each).
 - **Accuracy is engagement too:** a wrong stat gets the comments attacking the mistake instead of the topic. Every number has a source in the video note.
 - Check the voiceover by transcribing it: phrases like "fifty in one" can come out as "50-1".

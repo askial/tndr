@@ -33,6 +33,7 @@ tags: [lessons]
 
 ## From user feedback
 - 2026-12-13: User wants **low-poly 3D** (faceted, flat-shaded), the style getting the most views now. The smooth clay test was "not exactly it". Low-poly mode added to `character3d.js` (`style: 'lowpoly'`).
+- 2026-12-14: **Channel voice = Kokoro `am_fenrir` (deeper US male), speed ~1.1.** Fenrir reads ~7% faster than Michael, so re-check the length after switching voices. Short clipped phrases ("set it", "Ten were") get swallowed; use fuller wording.
 - 2026-12-14: **Engagement is the goal; scripts set us apart.** Hook = quiz + "comment before I tell you". Then old record holders, reveal, stat barrage, re-hook, wider context (Europe), argument-bait CTA. 61 to 65 s, fast pacing. Formula in [[Script formula]].
 - 2026-12-14: **Niche decided: football facts/stories/quizzes in flat 2D** (anime-lore explainer style). Basketball maybe later. Low-poly 3D parked.
 - 2026-12-14: Facts channel: check every stat and keep comparisons fair (the user's "better than Messi" hook didn't hold up as worded, because Messi never played in the PL).

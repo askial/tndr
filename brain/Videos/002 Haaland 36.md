@@ -2,8 +2,8 @@
 tags: [video, football]
 status: script-final + voice done; animation next
 format: 9:16 short, flat 2D
-length: 63.8s
-voice: kokoro am_michael @1.2 (free)
+length: 62.3s
+voice: kokoro am_fenrir @1.1 (free), user's pick
 folder: studio/videos/002-haaland-36
 ---
 # 002 Haaland 36: the record with seven fewer games
@@ -14,7 +14,7 @@ folder: studio/videos/002-haaland-36
 1. Did you know one player broke the Premier League scoring record in seven fewer games?
 2. Can you guess who? Comment it before I tell you.
 3. For almost thirty years, the record was thirty-four.
-4. Andy Cole set it for Newcastle.
+4. Andy Cole did it first, for Newcastle.
 5. Then Alan Shearer matched it, and won the league with Blackburn.
 6. But back then, seasons had forty-two games. Shearer played all of them.
 7. Then seasons dropped to thirty-eight, and thirty-four looked impossible. Even Salah stopped at thirty-two.
@@ -22,7 +22,7 @@ folder: studio/videos/002-haaland-36
 9. Erling Haaland.
 10. Thirty-six goals. In just thirty-five games.
 11. That's a goal every seventy-seven minutes.
-12. Ten were headers, also a record.
+12. Ten of them were headers. Another record.
 13. Fifty-two in all competitions. No Premier League player had ever passed forty-four.
 14. And City won the treble.
 15. But here's the crazy part. His dad played for Manchester City too.
@@ -55,7 +55,7 @@ folder: studio/videos/002-haaland-36
 - Reveal at ~24 s (37%), stat barrage, re-hook at ~43 s ("crazy part"), Europe zoom for saves, argument-bait CTA.
 
 ## Voice
-Kokoro `am_michael` speed 1.2, gap 0.1 s. Transcription check passed. Alternatives auditioned: fenrir, puck, george.
+**Kokoro `am_fenrir` (user's pick, 2026-12-14), speed 1.1, gap 0.1 s → 62.3 s.** Transcription check passed after rewording lines 4 and 12 ("set it" was heard as "said it", and "Ten were" lost the "Ten").
 
 ## User feedback
 - 2026-12-14: hook should be a quiz ("Can you guess who?"), then previous record holders, then the European record + extra facts to pass 1 minute, fast pacing. Applied.
