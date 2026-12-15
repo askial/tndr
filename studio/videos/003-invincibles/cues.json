@@ -6,58 +6,54 @@
  },
  {
   "type": "pop",
-  "at": 0.1
+  "at": 0.12
  },
  {
   "type": "pop",
-  "at": 0.15
+  "at": 0.17
  },
  {
   "type": "pop",
-  "at": 0.2
+  "at": 0.22
  },
  {
   "type": "pop",
-  "at": 0.25
+  "at": 0.27
  },
  {
   "type": "pop",
-  "at": 0.3
+  "at": 0.32
  },
  {
   "type": "pop",
-  "at": 0.35
+  "at": 0.37
  },
  {
   "type": "pop",
-  "at": 0.4
+  "at": 0.42
  },
  {
   "type": "pop",
-  "at": 0.45
+  "at": 0.47
  },
  {
   "type": "pop",
-  "at": 0.5
+  "at": 0.52
  },
  {
   "type": "pop",
-  "at": 0.55
+  "at": 0.57
  },
  {
   "type": "pop",
-  "at": 0.6
- },
- {
-  "type": "slam",
-  "at": 0.72
+  "at": 0.62
  },
  {
   "type": "cut",
   "at": 1.24
  },
  {
-  "type": "applause",
+  "type": "crowd",
   "at": 1.24,
   "end": 2.65
  },
@@ -74,10 +70,6 @@
   "at": 2.8,
   "n": 19,
   "gap": 0.04
- },
- {
-  "type": "slam",
-  "at": 3.65
  },
  {
   "type": "cut",
@@ -148,7 +140,7 @@
  },
  {
   "type": "slam",
-  "at": 12.439
+  "at": 12.619
  },
  {
   "type": "cut",
@@ -229,7 +221,7 @@
  },
  {
   "type": "slam",
-  "at": 27.092
+  "at": 26.962
  },
  {
   "type": "cut",
@@ -242,6 +234,11 @@
  {
   "type": "cut",
   "at": 28.797
+ },
+ {
+  "type": "crowd",
+  "at": 28.797,
+  "end": 29.857
  },
  {
   "type": "slam",
@@ -258,6 +255,11 @@
  {
   "type": "cut",
   "at": 30.657
+ },
+ {
+  "type": "crowd",
+  "at": 30.657,
+  "end": 31.87
  },
  {
   "type": "slam",
@@ -364,15 +366,11 @@
  },
  {
   "type": "slam",
-  "at": 42.294
+  "at": 42.214
  },
  {
   "type": "cut",
   "at": 43.054
- },
- {
-  "type": "slam",
-  "at": 43.304
  },
  {
   "type": "buzzer",
@@ -417,7 +415,7 @@
   "at": 46.5
  },
  {
-  "type": "applause",
+  "type": "crowd",
   "at": 46.5,
   "end": 47.375
  },
@@ -435,13 +433,9 @@
   "at": 47.375
  },
  {
-  "type": "applause",
+  "type": "crowd",
   "at": 47.375,
   "end": 49.491
- },
- {
-  "type": "slam",
-  "at": 48.588
  },
  {
   "type": "section",
@@ -492,10 +486,6 @@
  },
  {
   "type": "slam",
-  "at": 51.709
- },
- {
-  "type": "slam",
   "at": 53.569
  },
  {
@@ -509,25 +499,22 @@
   "gap": 0.05
  },
  {
-  "type": "slam",
-  "at": 55.779
- },
- {
   "type": "cut",
   "at": 56.779
  },
  {
-  "type": "applause",
+  "type": "crowd",
   "at": 56.779,
   "end": 58.099
  },
  {
-  "type": "slam",
-  "at": 56.879
- },
- {
   "type": "cut",
   "at": 58.099
+ },
+ {
+  "type": "crowd",
+  "at": 58.099,
+  "end": 59.392
  },
  {
   "type": "slam",
@@ -541,10 +528,6 @@
  {
   "type": "cut",
   "at": 59.392
- },
- {
-  "type": "slam",
-  "at": 59.442
  },
  {
   "type": "cut",
