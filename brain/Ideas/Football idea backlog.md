@@ -19,5 +19,8 @@ tags: [ideas, football]
 | 10 | Quiz: guess the player from 4 stats (one revealed every few seconds) | Quiz | per video |
 | 11 | Haaland vs Messi *fairly*: per-90 in their best league seasons | Versus | to research |
 | 12 | Shearer's 260 Premier League goals: who could still catch him? | Record story | 🔎 check current totals |
+| 13 | Agüero, 93:20: City win the league with the last kick of the season (2012) | How it happened (ticking clock) | 🔎 |
+| 14 | "The fastest things in PL history" countdown: Long's 7.69 s goal, Mané's 2:56 hat-trick, Agüero's 5 goals in about 20 min | Countdown | 🔎 |
+| 15 | **"Case file" quiz series:** a redacted case file, clues typed one by one, "comment who it is", reveal at the end | Quiz series (user favourite look) | per video |
 
 Your example ("a Premier League player who had a season better than Messi") becomes #11, done fairly with per-90 numbers so the comments can't tear it apart.
