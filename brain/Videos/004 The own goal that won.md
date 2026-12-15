@@ -49,4 +49,5 @@ folder: studio/videos/004-barbados-grenada
 - Whisper on the voice heard "in either net" as "ethernet", so the line was changed to "at either end".
 
 ## Feedback
+- Render: 2160×3840, 61.5 s, −15.8 LUFS, hook transcribes word for word. 4K at ~1.3 fps (blur filters on whips + grain), so it takes ~23 min.
 - (waiting for the user)
