@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+<style id="fcss"></style>
+<style>
+  html, body { background: #0A1020; }
+  .chalk { font: 900 120px Inter, sans-serif; fill: #FFFFFF; }
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<div id="captions" class="v2"></div>
+</div>
+
+<script type="module">
+// 004 The own goal that won the game (Barbados 4-2 Grenada, 27 Jan 1994). Facts + sources: brain/Videos/004.
+// First video in the FLOW style: every shot is a full card that whips/zooms/dissolves into the next.
+import { clamp, lerp, ease, rng, set, pop, drawOn, makeCaptions2, loadTimeline, sfx, collectCues } from '../../engine/motion.js';
+import { footballCss, trophy, phone } from '../../engine/football2d.js';
+import { hero, heroCss, heroLive, HINK } from '../../engine/hero2d.js';
+import { flow, nameChip } from '../../engine/flow.js';
+import { flag, scoreboard, tacticsBoard, token, chalkBall, netShot, netMesh, bigBall, stopwatch, arcPath, rulebook,
+  banSign, checkBadge, crossBadge, warnSign, gavel, block, bulb, qmark, bigNum } from '../../engine/props2d.js';
+
+document.getElementById('fcss').textContent = footballCss + heroCss;
+const TL = await loadTimeline();
+const S = (i) => TL.sentences[i].start;
+const N = (i) => TL.sentences[i + 1]?.start ?? TL.duration;
+const W = (i, w) => {
+  const inS = TL.words.filter((x) => x.start >= S(i) - 0.05 && x.start < N(i));
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const hit = inS.find((x) => norm(x.word) === w) || inS.find((x) => norm(x.word).includes(w));
+  if (!hit) console.warn('cue not found', i, w);
+  return hit ? hit.start : S(i);
+};
+const $ = (id) => document.getElementById(id);
+window.VIDEO = { width: 1080, height: 1920, fps: 30, duration: TL.duration };
+
+// ---------- cast (kit colours are stylised from the flags: no source records what was worn) ----------
+const mini = (k) => `<g transform="translate(-48 -32) scale(0.32)">${flag(k)}</g>`;
+const BAR_KIT = { c1: '#1E4FBF', c2: '#FFC726' };
+const GRN_KIT = { c1: '#0E8A4E', c2: '#FCD116' };
+const SEALEY = { hair: 'fade', skin: '#6B4430', eyeColor: '#3A2214', kit: BAR_KIT, badge: mini('BAR') };
+const STOUTE = { hair: 'crop', skin: '#4A2E20', eyeColor: '#2A1A10', kit: { c1: '#3A3F4C', c2: '#FFC726', type: 'keeper' }, badge: mini('BAR') };
+const THORNE = { hair: 'hightop', skin: '#5A3826', eyeColor: '#2E1C12', kit: BAR_KIT, badge: mini('BAR') };
+const BAR2 = { hair: 'crop', skin: '#7A5038', eyeColor: '#3A2214', kit: BAR_KIT, badge: mini('BAR') };
+const GRNP = { hair: 'locs', skin: '#5A3826', eyeColor: '#2E1C12', kit: GRN_KIT, badge: mini('GRN') };
+const COACH = { hair: 'recede', hairColor: '#A8A8AE', skin: '#6E4630', age: 'old', beard: 'tache', eyeColor: '#2E1C12', kit: { c1: '#C8102E', c2: '#FCD116', type: 'jacket' } };
+
+// positioned wrapper: outer <g> holds the SVG position, inner <g id> takes CSS animation
+const P = (id, x, y, inner, s = 1) => `<g transform="translate(${x} ${y})${s !== 1 ? ` scale(${s})` : ''}"><g id="${id}">${inner}</g></g>`;
+const HERO = (id, look, o = {}) => `<g transform="translate(${o.x ?? 540} ${o.y ?? 930}) scale(${o.s ?? 1.55})">${hero({ id, ...look, ...o.f })}</g>`;
+const SH = [];
+const shot = (id, at, theme, tr, html, anim, opts = {}) => SH.push({ id, at, theme, tr, html, anim, ...opts });
+
+let F; // flow controller (set after mount)
+const kick = (at) => F.kick(at);
+function slam(id, t, start, extra = '') {
+  const p = clamp((t - start) / 0.22);
+  if (p > 0 && t - start < 0.3) kick(start);
+  sfx('slam', start);
+  set($(id), { opacity: p > 0 ? 1 : 0, transform: `${extra} scale(${p === 0 ? 0 : lerp(2.4, 1, ease.out(p))})` });
+}
+const flip = (id, t, at, from, to) => { // scoreboard digit flip
+  const k = t - at, el = $(id);
+  el.textContent = k < 0.09 ? from : to;
+  set($(id + 'g'), { transform: `scaleY(${k < 0 ? 1 : k < 0.09 ? 1 - k / 0.09 : k < 0.18 ? (k - 0.09) / 0.09 : 1}) scale(${k > 0.09 && k < 0.5 ? 1 + 0.25 * Math.sin(Math.PI * (k - 0.09) / 0.41) : 1})` });
+  if (k >= 0.09) sfx('slam', at + 0.09);
+};
+const BD = (x, y) => `translate(${x} ${y})`;
+const moveTo = (id, x, y) => $(id).setAttribute('transform', BD(x.toFixed(1), y.toFixed(1)));
+// the board sits at (540, 760) scale 0.85; tokens use board coords (-380..380, -600..600)
+const BOARD = (id, inner) => `<g transform="translate(540 760) scale(0.85)">${tacticsBoard(id, inner)}</g>`;
+const NET = (id) => netShot(id);
+function netGoal(id, t, a, { hit = 0.35, hx = 600, hy = 860, gold = false, from = [380, 2150] } = {}) {
+  const k = t - a, p = clamp(k / hit);
+  const b = $(id + '-ball');
+  if (!b.dataset.fill) { b.innerHTML = gold ? `<circle r="170" fill="url(#lampglow)"/>${bigBall(95, true)}` : bigBall(70); b.dataset.fill = 1; }
+  const x = lerp(from[0], hx, ease.out(p)), y = lerp(from[1], hy, ease.out(p)) - 160 * Math.sin(Math.PI * p);
+  const s = lerp(3.2, 1, ease.out(p)) * (k > hit ? 1 - 0.15 * clamp((k - hit) / 0.2) : 1);
+  b.setAttribute('transform', `translate(${(k > hit ? hx + (k - hit) * 20 : x).toFixed(1)} ${(k > hit ? hy + 380 * (k - hit) ** 2 : y).toFixed(1)}) scale(${s.toFixed(3)}) rotate(${(k * 720).toFixed(0)})`);
+  $(id + '-mesh').setAttribute('d', netMesh(t, a + hit, hx, hy));
+  if (k > hit) { kick(a + hit); F.flash(a + hit); }
+  sfx('strike', a + 0.02); sfx('goal', a + hit);
+}
+function hand(id, t, a, spin = 1) { $(id + '-hand').setAttribute('transform', `rotate(${((t - a) * 360 * spin) % 360})`); }
+
+// ================= HOOK =================
+shot('h-sealey', 0, 'blue', 'cut', `
+  ${HERO('hs0', SEALEY, { f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}
+  ${nameChip('hs0-chip', '1994', 'BARBADOS')}`,
+(t, a) => { heroLive('hs0', t, { look: Math.min(1, Math.max(0, (t - 1.2) * 2)) * 0.8 }); pop('hs0-chip', t, 0.35, 0.35); sfx('pop', 0.35); });
+
+shot('h-board1', W(0, 'own') - 0.2, 'paper', 'whipL', BOARD('tb1', `
+  ${token('tb1-a', '#1E4FBF', '#FFC726')}${chalkBall('tb1-b')}
+  <path id="tb1-path" pathLength="1" d="M0,-40 C220,40 220,420 0,600" fill="none" stroke="#FF4D5E" stroke-width="12" stroke-dasharray="1" stroke-linecap="round"/>`),
+(t, a) => { moveTo('tb1-a', 0, -100); drawOn('tb1-path', t, a + 0.1, 0.5);
+  const p = ease.inOut(clamp((t - a - 0.1) / 0.5)); const bz = [[0, -40], [220, 40], [220, 420], [0, 600]];
+  const bx = (1 - p) ** 3 * bz[0][0] + 3 * (1 - p) ** 2 * p * bz[1][0] + 3 * (1 - p) * p * p * bz[2][0] + p ** 3 * bz[3][0];
+  const by = (1 - p) ** 3 * bz[0][1] + 3 * (1 - p) ** 2 * p * bz[1][1] + 3 * (1 - p) * p * p * bz[2][1] + p ** 3 * bz[3][1];
+  moveTo('tb1-b', bx, by);
+  $('tb1-gb').setAttribute('fill', t > a + 0.6 ? '#FF4D5E' : '#FFFFFF'); if (t > a + 0.6) kick(a + 0.6); sfx('strike', a + 0.12); });
+
+shot('h-net', W(0, 'purpose') - 0.15, 'night', 'zoom', NET('n1'),
+(t, a) => netGoal('n1', t, a, { hit: 0.3 }));
+
+shot('h-win', S(1), 'gold', 'whipR', `
+  ${P('sbw', 540, 820, scoreboard('sbw'))}
+  ${P('sbw-ok', 540, 360, checkBadge(130))}`,
+(t, a) => { $('sbw-h').textContent = '4'; $('sbw-a').textContent = '2'; $('sbw-clk').textContent = 'WIN'; pop('sbw', t, a, 0.3); slam('sbw-ok', t, a + 0.35); });
+
+shot('h-q', S(2), 'purple', 'whipU', `
+  ${P('hq', 540, 760, qmark(620, '#FFFFFF'))}
+  ${P('hq-b', 540, 760, `<g id="hq-orb"><g transform="translate(330 0)">${bigBall(50)}</g></g>`)}`,
+(t, a) => { slam('hq', t, a, `rotate(${(Math.sin(t * 4) * 6).toFixed(1)}deg)`); $('hq-orb').setAttribute('transform', `rotate(${((t - a) * 220).toFixed(1)})`); });
+
+shot('h-cmt', W(2, 'comment') - 0.1, 'purple', 'dissolve', `
+  ${P('hp', 540, 740, phone([{ id: 'hc0', text: 'Extra time?', col: '#6FD3FF' }, { id: 'hc1', text: 'Bribe?', col: '#FFC726' }, { id: 'hc2', text: 'Penalties?', col: '#FF6B7A' }]), 0.95)}`,
+(t, a) => { pop('hp', t, a, 0.3); [0, 1, 2].forEach((i) => { pop(`hc${i}-in`, t, a + 0.2 + i * 0.22, 0.3); sfx('pop', a + 0.2 + i * 0.22); }); });
+
+// ================= SETUP =================
+shot('s-vs', S(3), 'night', 'wipe', `
+  ${P('vs-a', 540, 500, `<g transform="translate(-270 -180) scale(1.8)">${flag('BAR')}</g>`)}
+  ${P('vs-b', 540, 1120, `<g transform="translate(-270 -180) scale(1.8)">${flag('GRN')}</g>`)}
+  ${P('vs-x', 540, 810, `<circle r="95" fill="#FFFFFF" stroke="${HINK}" stroke-width="9"/><text y="34" text-anchor="middle" style="font:900 96px Inter,sans-serif" fill="${HINK}">VS</text>`)}`,
+(t, a) => { const w = (id, st, dx) => set($(id), { opacity: t > st ? 1 : 0, transform: `translateX(${((1 - ease.out(clamp((t - st) / 0.3))) * dx).toFixed(0)}px) rotate(${dx > 0 ? -3 : 3}deg)` });
+  w('vs-a', a + 0.05, -900); w('vs-b', W(3, 'grenada') - 0.05, 900); slam('vs-x', t, W(3, 'grenada') + 0.2); sfx('paper', a + 0.05); sfx('paper', W(3, 'grenada') - 0.05); });
+
+shot('s-cup', W(3, 'caribbean') - 0.1, 'gold', 'whipL', `
+  ${P('cup', 540, 820, trophy({ c: '#FFD23F' }), 3.2)}`,
+(t, a) => { pop('cup', t, a, 0.35, `rotate(${(Math.sin(t * 2) * 3).toFixed(1)}deg)`); sfx('reveal', a + 0.2); });
+
+shot('s-need', S(4), 'blue', 'whipR', `
+  ${HERO('hb2', BAR2, { y: 1080, s: 1.4, f: { brows: 'angry', mouth: 'flat' } })}
+  ${P('need-n', 540, 330, bigNum('+2', 300, '#6FE0FF'))}`,
+(t, a) => { heroLive('hb2', t, { seed: 0.3 }); slam('need-n', t, W(4, 'two') - 0.05); });
+
+shot('s-thru', W(4, 'anything') - 0.1, 'green', 'whipL', `
+  ${HERO('hg1', GRNP, { f: { brows: 'neutral', mouth: 'grin', eyes: 'normal' } })}
+  ${nameChip('hg1-chip', 'THE RIVALS', 'GRENADA', { col: '#5BE08F' })}`,
+(t, a) => { heroLive('hg1', t, { seed: 0.6, look: -0.5 }); pop('hg1-chip', t, a + 0.15, 0.3); });
+
+shot('s-rules', S(5), 'paper', 'zoom', `
+  ${P('rb1', 540, 780, rulebook('rb1x', { mark: '?' }), 1.05)}`,
+(t, a) => { pop('rb1', t, a, 0.35); const p = ease.inOut(clamp((t - W(5, 'strange')) / 0.4));
+  set($('rb1x-hl'), { transform: `scaleX(${p.toFixed(3)})` }); set($('rb1x-rule'), { opacity: p > 0.5 ? 1 : 0 }); sfx('pen', W(5, 'strange'), { dur: 0.4 }); sfx('paper', a); });
+
+shot('s-nodraw', S(6), 'red', 'whipD', `
+  ${P('nd-eq', 540, 760, bigNum('=', 560, '#FFFFFF'))}
+  ${P('nd-ban', 540, 760, banSign(260))}`,
+(t, a) => { pop('nd-eq', t, a, 0.25); slam('nd-ban', t, W(6, 'draws')); });
+
+shot('s-et', W(6, 'extra') - 0.1, 'night', 'whipL', `
+  ${P('sw1', 540, 800, stopwatch('sw1x'), 1.1)}`,
+(t, a) => { pop('sw1', t, a, 0.3); hand('sw1x', t, a, 1.2); $('sw1x-arc').setAttribute('d', arcPath((t - a) * 1.2)); sfx('ticks', a + 0.1, { n: 6, gap: 0.12 }); });
+
+shot('s-gold', W(6, 'golden') - 0.1, 'gold', 'zoom', `
+  ${P('gb', 540, 760, `<circle r="330" fill="url(#lampglow)"/>${bigBall(190, true)}`)}
+  ${P('gb-x2', 790, 420, bigNum('×2', 230, '#FFFFFF'))}`,
+(t, a) => { pop('gb', t, a, 0.35, `rotate(${((t - a) * 40).toFixed(1)}deg)`); slam('gb-x2', t, W(6, 'double') - 0.05, 'rotate(-8deg)'); sfx('reveal', a + 0.1); });
+
+// ================= THE MATCH =================
+const SB = (id, extra = '') => `${P(id, 540, 760, scoreboard(id))}${extra}`;
+shot('m-20', S(7), 'night', 'whipR', SB('sb1'),
+(t, a) => { pop('sb1', t, a, 0.3); $('sb1-a').textContent = '0'; $('sb1-clk').textContent = "80'";
+  flip('sb1-h', t, a + 0.3, '0', '1'); if (t > a + 0.75) flip('sb1-h', t, a + 0.75, '1', '2'); });
+
+shot('m-done', W(7, 'job') - 0.1, 'blue', 'whipL', `
+  ${HERO('hb3', BAR2, { f: { eyes: 'closed', mouth: 'smile', brows: 'neutral' } })}`,
+(t, a) => { heroLive('hb3', t, { seed: 0.2, bob: 1.6 }); });
+
+shot('m-83', S(8), 'night', 'dissolve', SB('sb2'),
+(t, a) => { $('sb2-h').textContent = '2'; $('sb2-a').textContent = '0';
+  const m = Math.min(83, 80 + Math.floor(clamp((t - a - 0.2) / 0.9) * 3)); $('sb2-clk').textContent = `${m}'`;
+  set($('sb2-cg'), { transform: `scale(${1 + 0.15 * Math.abs(Math.sin((t - a) * 9)) * (t - a < 1.1 ? 1 : 0)})` }); sfx('ticks', a + 0.2, { n: 3, gap: 0.3 }); });
+
+shot('m-grn', W(8, 'grenada') - 0.1, 'green', 'zoom', NET('n2'),
+(t, a) => netGoal('n2', t, a, { hit: 0.3, hx: 420, hy: 780, from: [760, 2150] }));
+
+shot('m-21', W(8, 'two-one') - 0.1, 'night', 'whipR', SB('sb3'),
+(t, a) => { $('sb3-h').textContent = '2'; $('sb3-clk').textContent = "83'"; flip('sb3-a', t, a + 0.1, '0', '1'); $('sb3-a').setAttribute('fill', t > a + 0.1 ? '#FF6B7A' : '#FFFFFF'); });
+
+shot('m-stuck', S(9), 'red', 'whipL', `
+  ${HERO('hb4', BAR2, { f: { brows: 'up', mouth: 'grit', eyes: 'wide' } })}
+  ${P('sweat', 700, 600, `<path d="M0,-40 C20,-10 30,10 30,26 A30,30 0 0 1 -30,26 C-30,10 -20,-10 0,-40 Z" fill="#8FD8FF" stroke="${HINK}" stroke-width="6"/>`)}`,
+(t, a) => { heroLive('hb4', t, { seed: 0.5, look: Math.sin(t * 5) * 0.8 }); const k = (t - a) % 1.2; set($('sweat'), { opacity: 1, transform: `translateY(${(k * 160).toFixed(0)}px)` }); });
+
+shot('m-maths', W(9, 'maths') - 0.15, 'paper', 'whipU', `
+  ${HERO('hs1', SEALEY, { y: 1000, s: 1.4, f: { brows: 'up', mouth: 'flat' } })}
+  ${P('mo', 540, 520, `<g id="mo-r">
+     <g transform="translate(-300 0)"><g id="mo0">${bigNum('2-2', 110, '#FFFFFF')}</g></g>
+     <g transform="translate(300 -60)"><g id="mo1">${bigNum('×2', 120, '#FFC726')}</g></g>
+     <g transform="translate(0 -260)"><g id="mo2">${bigBall(60, true)}</g></g></g>`)}`,
+(t, a) => { heroLive('hs1', t, { lookY: -1, look: 0.4 }); [0, 1, 2].forEach((i) => { pop('mo' + i, t, a + 0.1 + i * 0.12, 0.3); });
+  set($('mo-r'), { transform: `rotate(${(Math.sin(t * 1.5) * 4).toFixed(2)}deg)` }); });
+
+shot('m-chain', S(10), 'paper', 'dissolve', `
+  ${P('ch0', 540, 250, `<rect x="-200" y="-90" width="400" height="180" rx="30" fill="#0E1020" stroke="${HINK}" stroke-width="7"/><text y="50" text-anchor="middle" style="font:900 130px Inter,sans-serif" fill="#FFFFFF">2-2</text>`)}
+  ${P('ch1', 540, 560, stopwatch('sw2'), 0.42)}
+  ${P('ch2', 540, 860, `${bigBall(95, true)}<g transform="translate(190 -40)">${bigNum('×2', 120, '#FFC726')}</g>`)}
+  ${P('ch3', 540, 1150, checkBadge(110))}
+  ${[0, 1, 2].map((i) => P('cha' + i, 540, [405, 710, 1010][i], `<path d="M0,-40 L0,30 M-26,6 L0,34 L26,6" stroke="#FFFFFF" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)).join('')}`,
+(t, a) => { const ts = [a + 0.05, W(10, 'extra') - 0.05, W(10, 'golden') - 0.05, W(10, 'two') - 0.05];
+  ts.forEach((s, i) => { pop('ch' + i, t, s, 0.3); sfx('pop', s); if (i) pop('cha' + (i - 1), t, s - 0.12, 0.2); });
+  hand('sw2', t, a, 1.5); slam('ch3', t, ts[3]); });
+
+shot('m-87', S(11), 'night', 'whipR', SB('sb4'),
+(t, a) => { $('sb4-h').textContent = '2'; $('sb4-a').textContent = '1';
+  const m = Math.min(87, 83 + Math.floor(clamp((t - a) / 0.6) * 4)); $('sb4-clk').textContent = `${m}'`;
+  set($('sb4-cg'), { transform: `scale(${t - a > 0.6 ? 1 + 0.2 * Math.exp(-(t - a - 0.6) * 6) : 1})` }); sfx('ticks', a, { n: 4, gap: 0.15 }); });
+
+shot('m-sealey', W(11, 'terry') - 0.1, 'blue', 'whipL', `
+  ${HERO('hs2', SEALEY, { f: { brows: 'angry', eyes: 'narrow', mouth: 'flat' } })}
+  ${nameChip('hs2-chip', 'BARBADOS', 'TERRY SEALEY')}`,
+(t, a) => { heroLive('hs2', t, { look: 0.9 }); pop('hs2-chip', t, a + 0.12, 0.3); sfx('pop', a + 0.12); });
+
+shot('m-keeper', W(11, 'his') - 0.05, 'blue', 'whipR', `
+  ${HERO('hk', STOUTE, { f: { brows: 'neutral', mouth: 'smirk' } })}
+  ${nameChip('hk-chip', 'BARBADOS KEEPER', 'HORACE STOUTE')}`,
+(t, a) => { heroLive('hk', t, { look: -0.9, seed: 0.4 }); pop('hk-chip', t, a + 0.1, 0.3); sfx('pop', a + 0.1); });
+
+shot('m-pass', W(11, 'it') - 0.1, 'paper', 'whipU', BOARD('tb2', `${token('tb2-s', '#1E4FBF', '#FFC726')}${token('tb2-k', '#3A3F4C', '#FFC726')}${chalkBall('tb2-b')}`),
+(t, a) => { moveTo('tb2-s', -200, 330); moveTo('tb2-k', 60, 540); const k = (t - a) / 0.32, n = Math.floor(k), f = ease.inOut(k - n);
+  const A = [-160, 330], B = [60, 500]; const [p0, p1] = n % 2 ? [B, A] : [A, B];
+  moveTo('tb2-b', lerp(p0[0], p1[0], f), lerp(p0[1], p1[1], f)); for (let i = 0; i < 3; i++) sfx('pop', a + i * 0.32); });
+
+shot('m-eyes', S(12), 'blue', 'zoom', `
+  ${HERO('hs3', SEALEY, { y: 1250, s: 3.6, f: { brows: 'angry', eyes: 'narrow', mouth: 'flat' } })}`,
+(t, a) => { heroLive('hs3', t, { bob: 0.3 }); });
+
+shot('m-og', W(12, 'smashes') - 0.1, 'night', 'whipL', NET('n3'),
+(t, a) => netGoal('n3', t, a, { hit: 0.32, hx: 560, hy: 700, from: [520, 2200] }));
+
+shot('m-22', W(12, 'two-two') - 0.1, 'night', 'whipR', SB('sb5'),
+(t, a) => { $('sb5-h').textContent = '2'; $('sb5-clk').textContent = "87'"; flip('sb5-a', t, a + 0.08, '1', '2'); });
+
+// ================= RE-HOOK: BOTH NETS =================
+shot('r-crazy', S(13), 'red', 'zoom', `${P('wr', 540, 760, warnSign(1.4))}`,
+(t, a) => { slam('wr', t, a + 0.05, `rotate(${(Math.sin(t * 10) * 3).toFixed(1)}deg)`); });
+
+shot('r-grn', W(13, 'now') - 0.1, 'green', 'whipL', `
+  ${HERO('hg2', GRNP, { f: { brows: 'up', eyes: 'wide', mouth: 'open' } })}`,
+(t, a) => { heroLive('hg2', t, { lookY: -0.6, seed: 0.1 }); });
+
+const GT = [0, -600], GB = [0, 600];
+shot('r-either', W(13, 'at') - 0.15, 'paper', 'whipU', BOARD('tb3', `
+  ${token('tb3-g', '#0E8A4E', '#FCD116', 40)}
+  <path id="tb3-u" pathLength="1" d="M0,-60 L0,-560" stroke="#FF4D5E" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path id="tb3-d" pathLength="1" d="M0,60 L0,560" stroke="#FF4D5E" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path id="tb3-uh" d="M-40,-520 L0,-575 L40,-520" stroke="#FF4D5E" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="tb3-dh" d="M-40,520 L0,575 L40,520" stroke="#FF4D5E" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+(t, a) => { moveTo('tb3-g', 0, 0); drawOn('tb3-u', t, a + 0.05, 0.3); drawOn('tb3-d', t, a + 0.2, 0.3);
+  set($('tb3-uh'), { opacity: t > a + 0.33 ? 1 : 0 }); set($('tb3-dh'), { opacity: t > a + 0.48 ? 1 : 0 });
+  const blink = Math.floor((t - a) * 6) % 2 && t > a + 0.4; ['tb3-gt', 'tb3-gb'].forEach((g) => $(g).setAttribute('fill', blink ? '#FF4D5E' : '#FFFFFF')); });
+
+const R = rng(9);
+const DEF = Array.from({ length: 10 }, (_, i) => ({ top: i < 5, x: -160 + (i % 5) * 80, y0: (i < 5 ? -470 : 470) + (R() - 0.5) * 40, ph: R() * 6 }));
+const ATT = Array.from({ length: 6 }, (_, i) => ({ top: i < 3, x: -140 + (i % 3) * 140, ph: R() * 6 }));
+shot('r-both', S(14), 'paper', 'dissolve', BOARD('tb4', `
+  ${DEF.map((d, i) => token('tbd' + i, '#1E4FBF', '#FFC726', 28)).join('')}
+  ${ATT.map((d, i) => token('tba' + i, '#0E8A4E', '#FCD116', 28)).join('')}
+  ${chalkBall('tb4-b')}`),
+(t, a) => { const k = t - a, p = ease.out(clamp(k / 0.6));
+  DEF.forEach((d, i) => moveTo('tbd' + i, d.x + Math.sin(t * 6 + d.ph) * 12, lerp(0, d.y0, p) + Math.cos(t * 5 + d.ph) * 8));
+  ATT.forEach((d, i) => moveTo('tba' + i, d.x + Math.sin(t * 4 + d.ph) * 30, (d.top ? -1 : 1) * lerp(80, 300, p) + Math.sin(t * 3 + d.ph) * 20));
+  const side = Math.floor(k / 0.8) % 2 ? 1 : -1; moveTo('tb4-b', Math.sin(t * 3) * 120, side * lerp(150, 300, ((k / 0.8) % 1)));
+  ['tb4-gt', 'tb4-gb'].forEach((g) => $(g).setAttribute('fill', '#6FA8FF')); });
+
+shot('r-three', W(14, 'three') - 0.1, 'red', 'whipR', `${P('sw3', 540, 760, stopwatch('sw3x'), 1.1)}`,
+(t, a) => { pop('sw3', t, a, 0.25); const f = clamp((t - a - 0.1) / 1.0); const sec = Math.round(180 * (1 - f));
+  $('sw3x-txt').textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; $('sw3x-arc').setAttribute('d', arcPath(1 - f));
+  $('sw3x-hand').setAttribute('transform', `rotate(${(-360 * f).toFixed(1)})`); sfx('ticks', a + 0.1, { n: 8, gap: 0.12 }); });
+
+// ================= PAYOFF =================
+shot('p-thorne', S(15), 'blue', 'whipL', `
+  ${HERO('ht', THORNE, { f: { brows: 'angry', eyes: 'normal', mouth: 'grit' } })}
+  ${nameChip('ht-chip', 'BARBADOS', 'TREVOR THORNE')}`,
+(t, a) => { heroLive('ht', t, { look: 0.6, seed: 0.7 }); pop('ht-chip', t, W(15, 'trevor') - 0.05, 0.3); sfx('pop', W(15, 'trevor') - 0.05); });
+
+shot('p-golden', W(15, 'golden') - 0.35, 'gold', 'zoom', `${NET('n4')}`,
+(t, a) => netGoal('n4', t, a, { hit: 0.35, hx: 640, hy: 760, gold: true, from: [300, 2200] }), { push: 0.04 });
+
+shot('p-42', W(15, 'four-two') - 0.1, 'gold', 'whipR', SB('sb6', P('sb6-x', 870, 470, bigNum('×2', 150, '#FFC726'))),
+(t, a) => { $('sb6-a').textContent = '2'; $('sb6-clk').textContent = 'ET'; flip('sb6-h', t, a + 0.08, '2', '4'); slam('sb6-x', t, a + 0.25, 'rotate(-10deg)'); });
+
+shot('p-coach', S(16), 'green', 'whipL', `
+  ${HERO('hc', COACH, { f: { brows: 'angry', eyes: 'narrow', mouth: 'shout' } })}
+  ${nameChip('hc-chip', 'GRENADA COACH', 'JAMES CLARKSON', { col: '#5BE08F' })}`,
+(t, a) => { heroLive('hc', t, { seed: 0.9, bob: 2.2 }); pop('hc-chip', t, a + 0.15, 0.3); sfx('pop', a + 0.15);
+  if (t > W(16, 'cheated')) kick(W(16, 'cheated')); });
+
+shot('p-mad', W(16, 'whoever') - 0.1, 'red', 'whipU', `
+  ${P('rb2', 540, 800, rulebook('rb2x'), 1.0)}
+  ${P('mad0', 230, 340, qmark(220, '#FFC726'))}${P('mad1', 850, 380, bigNum('!', 260, '#FF6B7A'))}`,
+(t, a) => { set($('rb2'), { transform: `rotate(${(Math.sin(t * 14) * 4).toFixed(2)}deg) scale(${(1 + 0.03 * Math.sin(t * 20)).toFixed(3)})` });
+  set($('rb2x-hl'), { transform: 'scaleX(1)' }); pop('mad0', t, a + 0.2, 0.3, `rotate(${(Math.sin(t * 6) * 15).toFixed(1)}deg)`); pop('mad1', t, a + 0.45, 0.3, `rotate(${(Math.sin(t * 7) * 12).toFixed(1)}deg)`); });
+
+shot('p-fifa', S(17), 'paper', 'whipL', `
+  ${P('gvb', 380, 1060, block())}${P('gv', 470, 760, gavel())}
+  ${P('fifa-ok', 760, 480, `${checkBadge(150)}<g transform="translate(-60 140) scale(0.4)">${flag('BAR')}</g>`)}`,
+(t, a) => { const hit = W(17, 'cleared') + 0.1, k = t - hit;
+  const ang = k < 0 ? lerp(-40, 0, ease.in(clamp((t - a) / (hit - a)))) : -8 * Math.exp(-k * 8) * Math.cos(k * 30);
+  set($('gv'), { transform: `rotate(${ang.toFixed(1)}deg)` }); if (k > 0) kick(hit); sfx('hit', hit); slam('fifa-ok', t, hit + 0.1); });
+
+shot('p-scrap', W(17, 'rule') - 0.1, 'red', 'whipR', `
+  ${P('rb3', 540, 780, rulebook('rb3x'), 1.0)}${P('rb3-x', 540, 780, crossBadge(210))}`,
+(t, a) => { set($('rb3x-hl'), { transform: 'scaleX(1)' }); set($('rb3'), { transform: `rotate(${(-6 * ease.out(clamp((t - a - 0.3) / 0.3))).toFixed(1)}deg)` }); slam('rb3-x', t, W(17, 'scrapped') - 0.05); });
+
+// ================= CTA =================
+shot('c-split', S(18), 'purple', 'wipe', `
+  <clipPath id="cs-top"><rect width="1080" height="955"/></clipPath><clipPath id="cs-bot"><rect y="965" width="1080" height="955"/></clipPath>
+  <g clip-path="url(#cs-top)"><rect width="1080" height="960" fill="#1E4FBF" opacity="0.55"/>${HERO('hs4', SEALEY, { y: 590, s: 1.05, x: 400, f: { brows: 'neutral', mouth: 'smirk', eyes: 'narrow' } })}
+    ${P('cs-bulb', 840, 330, bulb(), 0.9)}</g>
+  <g clip-path="url(#cs-bot)"><rect y="960" width="1080" height="960" fill="#0E8A4E" opacity="0.55"/>${HERO('hc2', COACH, { y: 1660, s: 1.05, x: 700, f: { brows: 'angry', mouth: 'shout', eyes: 'narrow' } })}
+    ${P('cs-ban', 240, 1300, crossBadge(130))}</g>
+  <rect y="952" width="1080" height="16" fill="#FFF6D8" style="filter:drop-shadow(0 0 16px #FFE6A0)"/>`,
+(t, a) => { heroLive('hs4', t, { look: 0.7 }); heroLive('hc2', t, { seed: 0.5, bob: 1.5 }); slam('cs-bulb', t, W(18, 'genius') - 0.05); slam('cs-ban', t, W(18, 'cheating') - 0.05); });
+
+shot('c-drop', W(18, 'tell') - 0.1, 'purple', 'whipD', `
+  ${P('dp', 540, 700, phone([{ id: 'dc0', text: 'Genius', col: '#FFC726' }, { id: 'dc1', text: 'Cheating', col: '#FF6B7A' }, { id: 'dc2', text: 'Both', col: '#6FD3FF' }]), 0.95)}
+  ${P('dp-a', 540, 1250, `<path d="M-60,-80 L60,-80 L60,0 L110,0 L0,110 L-110,0 L-60,0 Z" fill="#FFC726" stroke="${HINK}" stroke-width="7" stroke-linejoin="round"/>`)}`,
+(t, a) => { pop('dp', t, a, 0.3); [0, 1, 2].forEach((i) => { pop(`dc${i}-in`, t, a + 0.15 + i * 0.2, 0.3); sfx('pop', a + 0.15 + i * 0.2); });
+  pop('dp-a', t, a + 0.3, 0.3, `translateY(${(Math.abs(Math.sin(t * 6)) * 30).toFixed(1)}px)`); });
+
+// ---------- mount ----------
+SH.sort((x, y) => x.at - y.at);
+const SCORE = [['intro', 0], ['build', S(5)], ['drop', S(7)], ['tension', S(9)], ['build', S(11)], ['stop', S(13)], ['tension', W(13, 'now')],
+  ['drop', S(15)], ['outro', S(17)], ['end', TL.duration]];
+F = flow($('svg'), SH);
+const KC = { y: '#FFD84A', n: '#5FD8FF', r: '#FF5468', g: '#FFB52E' };
+const caption = makeCaptions2($('captions'), TL, { colors: {
+  barbados: KC.y, grenada: KC.y, "grenada's": KC.y, terry: KC.y, sealey: KC.y, trevor: KC.y, thorne: KC.y, fifa: KC.y, caribbean: KC.g, cup: KC.g,
+  nineteen: KC.n, 'ninety four': KC.n, two: KC.n, 'two nil': KC.n, seven: KC.n, 'two one': KC.n, 'eighty seventh': KC.n, 'two two': KC.n, one: KC.n, three: KC.n, 'four two': KC.n, double: KC.n,
+  own: KC.r, strange: KC.r, no: KC.r, draws: KC.r, "couldn't": KC.r, crazy: KC.r, either: KC.r, both: KC.r, cheated: KC.r, madhouse: KC.r, scrapped: KC.r, cheating: KC.r, smashes: KC.r,
+  golden: KC.g, won: KC.g, game: KC.g, genius: KC.g, maths: KC.g, cleared: KC.g,
+} });
+
+window.renderFrame = (t) => {
+  F.frame(t);
+  SCORE.forEach(([part, at]) => sfx('section', at, { part }));
+  caption(t);
+};
+window.collectCues = () => collectCues(window.renderFrame, TL.duration, 30);
+window.SHOTS = SH.map((s) => [s.id, +s.at.toFixed(2)]);
+window.READY = document.fonts.ready.then(() => window.renderFrame(0));
+</script>
+</body>
+</html>

@@ -6,6 +6,10 @@ tags: [lessons]
 > Claude: read this before every video. Add a dated bullet whenever something breaks, the user gives feedback, or a trick works. Keep it short; promote repeated lessons into the [[Explainer style guide]] or [[Script formula]].
 
 ## Engine / technical
+- 2026-12-15: espeak (inside Kokoro) says "Grenada" like the Spanish city. Check any place name with `Tokenizer().phonemize()`, and add respellings to `PRONOUNCE` in `voice_kokoro.py` (captions are unaffected).
+- 2026-12-15: Whisper heard "in either net" as "ethernet". Avoid phrases that blur into one word, and always transcribe the voice.
+- 2026-12-15: FLOW engine: every shot must be a full card (its own background), or whips slide content over a fixed background and look cheap. Keep `filter`/`clip-path` resets per frame inside `flow.js`.
+- 2026-12-15: Emoji don't render in headless Chromium (no emoji font). Keep them out of on-screen text.
 - 2026-12-15: `study.py` found "1 shot" in a 63 s video that changes picture every ~1.8 s, because whips and dissolves don't trip scene detection. It now also writes `seconds.jpg` (1 frame/s). Always look at that sheet.
 - 2026-12-13: **CSS transforms replace SVG `transform` attributes.** Put position on a parent `<g transform="translate()">` and animate (pop/scale) the inner group. `svg * { transform-box: fill-box; transform-origin: center }` makes scaling pivot on the element itself.
 - 2026-12-13: **SVG arrowheads (markers) ignore stroke dashes**, so they appear at the tip before the line is drawn. `drawOn()` now hides `marker-end` until 92% drawn.
@@ -39,6 +43,8 @@ tags: [lessons]
 - 2026-12-14: SVG `<image>` inside `display:none` shots may not load before the frame is shot. Inline logos as data URIs and `decode()` them before `READY`.
 
 ## Visual / editorial
+- 2026-12-15: hero2d busts: the eyes need ≥ 20 px of gap at the nose. Narrow/angry lash lines that meet look like glasses.
+- 2026-12-15: Gold props on a gold background vanish. Give them a glow and more size, or change the card's theme.
 - 2026-12-15: Studied @anxme_v1bes (381K/day, flat 2D). **It has no hard cuts at all.** It uses whip-pans, match cuts and dissolves with a constant slow push-in, about one beat every 1.8 s. Our flash + hard cut looks cheaper. See [[anxme-7718900279323790631]].
 - 2026-12-15: The same video tells the story with **one hero prop**, a number code that keeps changing, and **one recurring diagram**, six heads orbiting a "?". Viewers learn each once and then read it instantly, so text stays minimal.
 - 2026-12-15: Colour the background by **storyline**, not by shot: teal = fight, purple = villain, amber grid paper = memory/decoding, red = danger.

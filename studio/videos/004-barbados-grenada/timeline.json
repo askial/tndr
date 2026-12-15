@@ -1,0 +1,1043 @@
+{
+ "duration": 61.46,
+ "voice": "kokoro:am_fenrir@1.1",
+ "sentences": [
+  {
+   "text": "In nineteen ninety-four, Barbados scored in their own net on purpose.",
+   "start": 0.25,
+   "end": 3.998
+  },
+  {
+   "text": "And it won them the game.",
+   "start": 4.098,
+   "end": 5.129
+  },
+  {
+   "text": "Can you guess why? Comment it before I tell you.",
+   "start": 5.229,
+   "end": 7.445
+  },
+  {
+   "text": "Barbados played Grenada for a place in the Caribbean Cup.",
+   "start": 7.545,
+   "end": 10.737
+  },
+  {
+   "text": "Barbados had to win by two goals. Anything less, and Grenada went through.",
+   "start": 10.837,
+   "end": 15.134
+  },
+  {
+   "text": "But the organisers had added a strange rule.",
+   "start": 15.233,
+   "end": 17.447
+  },
+  {
+   "text": "No draws. Extra time, and a golden goal that counted double.",
+   "start": 17.547,
+   "end": 20.898
+  },
+  {
+   "text": "Barbados went two-nil up. Job done.",
+   "start": 20.998,
+   "end": 23.218
+  },
+  {
+   "text": "Then, with seven minutes left, Grenada scored. Two-one.",
+   "start": 23.318,
+   "end": 26.184
+  },
+  {
+   "text": "Barbados couldn't find another goal. So they did the maths.",
+   "start": 26.284,
+   "end": 29.247
+  },
+  {
+   "text": "A draw means extra time. And a golden goal is worth two.",
+   "start": 29.346,
+   "end": 32.692
+  },
+  {
+   "text": "Eighty-seventh minute. Terry Sealey and his keeper pass it between them.",
+   "start": 32.792,
+   "end": 36.395
+  },
+  {
+   "text": "Then Sealey smashes it into his own net. Two-two.",
+   "start": 36.495,
+   "end": 39.142
+  },
+  {
+   "text": "But here's the crazy part. Now Grenada needed one goal. At either end.",
+   "start": 39.242,
+   "end": 43.421
+  },
+  {
+   "text": "So Barbados had to defend both goals at once. For three whole minutes.",
+   "start": 43.521,
+   "end": 47.632
+  },
+  {
+   "text": "In extra time, Trevor Thorne scored the golden goal. Four-two.",
+   "start": 47.732,
+   "end": 51.311
+  },
+  {
+   "text": "Grenada's coach said he felt cheated. Whoever made these rules belonged in a madhouse.",
+   "start": 51.411,
+   "end": 56.335
+  },
+  {
+   "text": "FIFA cleared Barbados. The rule was scrapped.",
+   "start": 56.435,
+   "end": 58.759
+  },
+  {
+   "text": "Genius or cheating? Tell me below.",
+   "start": 58.859,
+   "end": 60.757
+  }
+ ],
+ "words": [
+  {
+   "word": "In",
+   "start": 0.25,
+   "end": 0.411
+  },
+  {
+   "word": "nineteen",
+   "start": 0.411,
+   "end": 0.893
+  },
+  {
+   "word": "ninety-four,",
+   "start": 0.893,
+   "end": 1.589
+  },
+  {
+   "word": "Barbados",
+   "start": 1.589,
+   "end": 2.071
+  },
+  {
+   "word": "scored",
+   "start": 2.071,
+   "end": 2.445
+  },
+  {
+   "word": "in",
+   "start": 2.445,
+   "end": 2.606
+  },
+  {
+   "word": "their",
+   "start": 2.606,
+   "end": 2.927
+  },
+  {
+   "word": "own",
+   "start": 2.927,
+   "end": 3.141
+  },
+  {
+   "word": "net",
+   "start": 3.141,
+   "end": 3.356
+  },
+  {
+   "word": "on",
+   "start": 3.356,
+   "end": 3.516
+  },
+  {
+   "word": "purpose.",
+   "start": 3.516,
+   "end": 3.998
+  },
+  {
+   "word": "And",
+   "start": 4.098,
+   "end": 4.158
+  },
+  {
+   "word": "it",
+   "start": 4.158,
+   "end": 4.238
+  },
+  {
+   "word": "won",
+   "start": 4.238,
+   "end": 4.358
+  },
+  {
+   "word": "them",
+   "start": 4.358,
+   "end": 4.498
+  },
+  {
+   "word": "the",
+   "start": 4.498,
+   "end": 4.618
+  },
+  {
+   "word": "game.",
+   "start": 4.618,
+   "end": 4.838
+  },
+  {
+   "word": "Can",
+   "start": 5.229,
+   "end": 5.329
+  },
+  {
+   "word": "you",
+   "start": 5.329,
+   "end": 5.409
+  },
+  {
+   "word": "guess",
+   "start": 5.409,
+   "end": 5.589
+  },
+  {
+   "word": "why?",
+   "start": 5.589,
+   "end": 5.889
+  },
+  {
+   "word": "Comment",
+   "start": 6.129,
+   "end": 6.369
+  },
+  {
+   "word": "it",
+   "start": 6.369,
+   "end": 6.509
+  },
+  {
+   "word": "before",
+   "start": 6.509,
+   "end": 6.669
+  },
+  {
+   "word": "I",
+   "start": 6.669,
+   "end": 6.849
+  },
+  {
+   "word": "tell",
+   "start": 6.849,
+   "end": 7.049
+  },
+  {
+   "word": "you.",
+   "start": 7.049,
+   "end": 7.269
+  },
+  {
+   "word": "Barbados",
+   "start": 7.545,
+   "end": 7.985
+  },
+  {
+   "word": "played",
+   "start": 7.985,
+   "end": 8.305
+  },
+  {
+   "word": "Grenada",
+   "start": 8.305,
+   "end": 8.785
+  },
+  {
+   "word": "for",
+   "start": 8.785,
+   "end": 9.065
+  },
+  {
+   "word": "a",
+   "start": 9.065,
+   "end": 9.165
+  },
+  {
+   "word": "place",
+   "start": 9.165,
+   "end": 9.445
+  },
+  {
+   "word": "in",
+   "start": 9.445,
+   "end": 9.685
+  },
+  {
+   "word": "the",
+   "start": 9.685,
+   "end": 9.785
+  },
+  {
+   "word": "Caribbean",
+   "start": 9.785,
+   "end": 10.105
+  },
+  {
+   "word": "Cup.",
+   "start": 10.105,
+   "end": 10.505
+  },
+  {
+   "word": "Barbados",
+   "start": 10.837,
+   "end": 11.277
+  },
+  {
+   "word": "had",
+   "start": 11.277,
+   "end": 11.537
+  },
+  {
+   "word": "to",
+   "start": 11.537,
+   "end": 11.697
+  },
+  {
+   "word": "win",
+   "start": 11.697,
+   "end": 11.857
+  },
+  {
+   "word": "by",
+   "start": 11.857,
+   "end": 12.057
+  },
+  {
+   "word": "two",
+   "start": 12.057,
+   "end": 12.297
+  },
+  {
+   "word": "goals.",
+   "start": 12.297,
+   "end": 12.657
+  },
+  {
+   "word": "Anything",
+   "start": 13.037,
+   "end": 13.257
+  },
+  {
+   "word": "less,",
+   "start": 13.257,
+   "end": 13.657
+  },
+  {
+   "word": "and",
+   "start": 13.657,
+   "end": 13.937
+  },
+  {
+   "word": "Grenada",
+   "start": 13.937,
+   "end": 14.317
+  },
+  {
+   "word": "went",
+   "start": 14.317,
+   "end": 14.597
+  },
+  {
+   "word": "through.",
+   "start": 14.597,
+   "end": 14.857
+  },
+  {
+   "word": "But",
+   "start": 15.234,
+   "end": 15.294
+  },
+  {
+   "word": "the",
+   "start": 15.294,
+   "end": 15.394
+  },
+  {
+   "word": "organisers",
+   "start": 15.394,
+   "end": 15.773
+  },
+  {
+   "word": "had",
+   "start": 15.773,
+   "end": 16.214
+  },
+  {
+   "word": "added",
+   "start": 16.214,
+   "end": 16.454
+  },
+  {
+   "word": "a",
+   "start": 16.454,
+   "end": 16.594
+  },
+  {
+   "word": "strange",
+   "start": 16.594,
+   "end": 16.834
+  },
+  {
+   "word": "rule.",
+   "start": 16.834,
+   "end": 17.214
+  },
+  {
+   "word": "No",
+   "start": 17.547,
+   "end": 17.647
+  },
+  {
+   "word": "draws.",
+   "start": 17.647,
+   "end": 17.907
+  },
+  {
+   "word": "Extra",
+   "start": 18.287,
+   "end": 18.387
+  },
+  {
+   "word": "time,",
+   "start": 18.387,
+   "end": 18.947
+  },
+  {
+   "word": "and",
+   "start": 18.947,
+   "end": 19.127
+  },
+  {
+   "word": "a",
+   "start": 19.127,
+   "end": 19.227
+  },
+  {
+   "word": "golden",
+   "start": 19.227,
+   "end": 19.427
+  },
+  {
+   "word": "goal",
+   "start": 19.427,
+   "end": 19.767
+  },
+  {
+   "word": "that",
+   "start": 19.767,
+   "end": 20.027
+  },
+  {
+   "word": "counted",
+   "start": 20.027,
+   "end": 20.307
+  },
+  {
+   "word": "double.",
+   "start": 20.307,
+   "end": 20.627
+  },
+  {
+   "word": "Barbados",
+   "start": 20.998,
+   "end": 21.553
+  },
+  {
+   "word": "went",
+   "start": 21.553,
+   "end": 21.861
+  },
+  {
+   "word": "two-nil",
+   "start": 21.861,
+   "end": 22.355
+  },
+  {
+   "word": "up.",
+   "start": 22.355,
+   "end": 22.601
+  },
+  {
+   "word": "Job",
+   "start": 22.601,
+   "end": 22.848
+  },
+  {
+   "word": "done.",
+   "start": 22.848,
+   "end": 23.218
+  },
+  {
+   "word": "Then,",
+   "start": 23.318,
+   "end": 23.625
+  },
+  {
+   "word": "with",
+   "start": 23.625,
+   "end": 23.881
+  },
+  {
+   "word": "seven",
+   "start": 23.881,
+   "end": 24.188
+  },
+  {
+   "word": "minutes",
+   "start": 24.188,
+   "end": 24.598
+  },
+  {
+   "word": "left,",
+   "start": 24.598,
+   "end": 24.905
+  },
+  {
+   "word": "Grenada",
+   "start": 24.905,
+   "end": 25.314
+  },
+  {
+   "word": "scored.",
+   "start": 25.314,
+   "end": 25.724
+  },
+  {
+   "word": "Two-one.",
+   "start": 25.724,
+   "end": 26.184
+  },
+  {
+   "word": "Barbados",
+   "start": 26.284,
+   "end": 26.664
+  },
+  {
+   "word": "couldn't",
+   "start": 26.664,
+   "end": 27.064
+  },
+  {
+   "word": "find",
+   "start": 27.064,
+   "end": 27.264
+  },
+  {
+   "word": "another",
+   "start": 27.264,
+   "end": 27.544
+  },
+  {
+   "word": "goal.",
+   "start": 27.544,
+   "end": 27.884
+  },
+  {
+   "word": "So",
+   "start": 28.164,
+   "end": 28.244
+  },
+  {
+   "word": "they",
+   "start": 28.244,
+   "end": 28.364
+  },
+  {
+   "word": "did",
+   "start": 28.364,
+   "end": 28.564
+  },
+  {
+   "word": "the",
+   "start": 28.564,
+   "end": 28.684
+  },
+  {
+   "word": "maths.",
+   "start": 28.684,
+   "end": 28.884
+  },
+  {
+   "word": "A",
+   "start": 29.346,
+   "end": 29.464
+  },
+  {
+   "word": "draw",
+   "start": 29.464,
+   "end": 29.757
+  },
+  {
+   "word": "means",
+   "start": 29.757,
+   "end": 30.109
+  },
+  {
+   "word": "extra",
+   "start": 30.109,
+   "end": 30.462
+  },
+  {
+   "word": "time.",
+   "start": 30.462,
+   "end": 30.814
+  },
+  {
+   "word": "And",
+   "start": 30.814,
+   "end": 31.048
+  },
+  {
+   "word": "a",
+   "start": 31.048,
+   "end": 31.166
+  },
+  {
+   "word": "golden",
+   "start": 31.166,
+   "end": 31.577
+  },
+  {
+   "word": "goal",
+   "start": 31.577,
+   "end": 31.87
+  },
+  {
+   "word": "is",
+   "start": 31.87,
+   "end": 32.046
+  },
+  {
+   "word": "worth",
+   "start": 32.046,
+   "end": 32.398
+  },
+  {
+   "word": "two.",
+   "start": 32.398,
+   "end": 32.692
+  },
+  {
+   "word": "Eighty-seventh",
+   "start": 32.792,
+   "end": 33.492
+  },
+  {
+   "word": "minute.",
+   "start": 33.492,
+   "end": 33.692
+  },
+  {
+   "word": "Terry",
+   "start": 33.992,
+   "end": 34.172
+  },
+  {
+   "word": "Sealey",
+   "start": 34.172,
+   "end": 34.632
+  },
+  {
+   "word": "and",
+   "start": 34.632,
+   "end": 34.812
+  },
+  {
+   "word": "his",
+   "start": 34.812,
+   "end": 34.912
+  },
+  {
+   "word": "keeper",
+   "start": 34.912,
+   "end": 35.132
+  },
+  {
+   "word": "pass",
+   "start": 35.132,
+   "end": 35.552
+  },
+  {
+   "word": "it",
+   "start": 35.552,
+   "end": 35.712
+  },
+  {
+   "word": "between",
+   "start": 35.712,
+   "end": 35.972
+  },
+  {
+   "word": "them.",
+   "start": 35.972,
+   "end": 36.212
+  },
+  {
+   "word": "Then",
+   "start": 36.495,
+   "end": 36.759
+  },
+  {
+   "word": "Sealey",
+   "start": 36.759,
+   "end": 37.13
+  },
+  {
+   "word": "smashes",
+   "start": 37.13,
+   "end": 37.553
+  },
+  {
+   "word": "it",
+   "start": 37.553,
+   "end": 37.712
+  },
+  {
+   "word": "into",
+   "start": 37.712,
+   "end": 37.977
+  },
+  {
+   "word": "his",
+   "start": 37.977,
+   "end": 38.189
+  },
+  {
+   "word": "own",
+   "start": 38.189,
+   "end": 38.401
+  },
+  {
+   "word": "net.",
+   "start": 38.401,
+   "end": 38.665
+  },
+  {
+   "word": "Two-two.",
+   "start": 38.665,
+   "end": 39.142
+  },
+  {
+   "word": "But",
+   "start": 39.242,
+   "end": 39.322
+  },
+  {
+   "word": "here's",
+   "start": 39.322,
+   "end": 39.602
+  },
+  {
+   "word": "the",
+   "start": 39.602,
+   "end": 39.722
+  },
+  {
+   "word": "crazy",
+   "start": 39.722,
+   "end": 39.902
+  },
+  {
+   "word": "part.",
+   "start": 39.902,
+   "end": 40.442
+  },
+  {
+   "word": "Now",
+   "start": 40.822,
+   "end": 40.962
+  },
+  {
+   "word": "Grenada",
+   "start": 40.962,
+   "end": 41.462
+  },
+  {
+   "word": "needed",
+   "start": 41.462,
+   "end": 41.802
+  },
+  {
+   "word": "one",
+   "start": 41.802,
+   "end": 42.082
+  },
+  {
+   "word": "goal.",
+   "start": 42.082,
+   "end": 42.322
+  },
+  {
+   "word": "At",
+   "start": 42.322,
+   "end": 42.642
+  },
+  {
+   "word": "either",
+   "start": 42.642,
+   "end": 42.882
+  },
+  {
+   "word": "end.",
+   "start": 42.882,
+   "end": 43.162
+  },
+  {
+   "word": "So",
+   "start": 43.521,
+   "end": 43.621
+  },
+  {
+   "word": "Barbados",
+   "start": 43.621,
+   "end": 44.141
+  },
+  {
+   "word": "had",
+   "start": 44.141,
+   "end": 44.441
+  },
+  {
+   "word": "to",
+   "start": 44.441,
+   "end": 44.601
+  },
+  {
+   "word": "defend",
+   "start": 44.601,
+   "end": 44.861
+  },
+  {
+   "word": "both",
+   "start": 44.861,
+   "end": 45.241
+  },
+  {
+   "word": "goals",
+   "start": 45.241,
+   "end": 45.521
+  },
+  {
+   "word": "at",
+   "start": 45.521,
+   "end": 45.801
+  },
+  {
+   "word": "once.",
+   "start": 45.801,
+   "end": 46.041
+  },
+  {
+   "word": "For",
+   "start": 46.041,
+   "end": 46.521
+  },
+  {
+   "word": "three",
+   "start": 46.521,
+   "end": 46.721
+  },
+  {
+   "word": "whole",
+   "start": 46.721,
+   "end": 46.981
+  },
+  {
+   "word": "minutes.",
+   "start": 46.981,
+   "end": 47.281
+  },
+  {
+   "word": "In",
+   "start": 47.732,
+   "end": 47.902
+  },
+  {
+   "word": "extra",
+   "start": 47.902,
+   "end": 48.243
+  },
+  {
+   "word": "time,",
+   "start": 48.243,
+   "end": 48.584
+  },
+  {
+   "word": "Trevor",
+   "start": 48.584,
+   "end": 48.982
+  },
+  {
+   "word": "Thorne",
+   "start": 48.982,
+   "end": 49.379
+  },
+  {
+   "word": "scored",
+   "start": 49.379,
+   "end": 49.777
+  },
+  {
+   "word": "the",
+   "start": 49.777,
+   "end": 50.004
+  },
+  {
+   "word": "golden",
+   "start": 50.004,
+   "end": 50.402
+  },
+  {
+   "word": "goal.",
+   "start": 50.402,
+   "end": 50.743
+  },
+  {
+   "word": "Four-two.",
+   "start": 50.743,
+   "end": 51.311
+  },
+  {
+   "word": "Grenada's",
+   "start": 51.411,
+   "end": 51.931
+  },
+  {
+   "word": "coach",
+   "start": 51.931,
+   "end": 52.151
+  },
+  {
+   "word": "said",
+   "start": 52.151,
+   "end": 52.531
+  },
+  {
+   "word": "he",
+   "start": 52.531,
+   "end": 52.651
+  },
+  {
+   "word": "felt",
+   "start": 52.651,
+   "end": 52.851
+  },
+  {
+   "word": "cheated.",
+   "start": 52.851,
+   "end": 53.251
+  },
+  {
+   "word": "Whoever",
+   "start": 53.671,
+   "end": 53.811
+  },
+  {
+   "word": "made",
+   "start": 53.811,
+   "end": 54.211
+  },
+  {
+   "word": "these",
+   "start": 54.211,
+   "end": 54.431
+  },
+  {
+   "word": "rules",
+   "start": 54.431,
+   "end": 54.731
+  },
+  {
+   "word": "belonged",
+   "start": 54.731,
+   "end": 55.211
+  },
+  {
+   "word": "in",
+   "start": 55.211,
+   "end": 55.511
+  },
+  {
+   "word": "a",
+   "start": 55.511,
+   "end": 55.591
+  },
+  {
+   "word": "madhouse.",
+   "start": 55.591,
+   "end": 55.991
+  },
+  {
+   "word": "FIFA",
+   "start": 56.435,
+   "end": 56.595
+  },
+  {
+   "word": "cleared",
+   "start": 56.595,
+   "end": 56.895
+  },
+  {
+   "word": "Barbados.",
+   "start": 56.895,
+   "end": 57.435
+  },
+  {
+   "word": "The",
+   "start": 57.775,
+   "end": 57.815
+  },
+  {
+   "word": "rule",
+   "start": 57.815,
+   "end": 57.995
+  },
+  {
+   "word": "was",
+   "start": 57.995,
+   "end": 58.195
+  },
+  {
+   "word": "scrapped.",
+   "start": 58.195,
+   "end": 58.435
+  },
+  {
+   "word": "Genius",
+   "start": 58.859,
+   "end": 59.099
+  },
+  {
+   "word": "or",
+   "start": 59.099,
+   "end": 59.359
+  },
+  {
+   "word": "cheating?",
+   "start": 59.359,
+   "end": 59.619
+  },
+  {
+   "word": "Tell",
+   "start": 59.999,
+   "end": 60.099
+  },
+  {
+   "word": "me",
+   "start": 60.099,
+   "end": 60.219
+  },
+  {
+   "word": "below.",
+   "start": 60.219,
+   "end": 60.479
+  }
+ ]
+}

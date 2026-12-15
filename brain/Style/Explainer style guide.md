@@ -17,7 +17,8 @@ Code: `studio/engine/football2d.js` · example `studio/videos/002-haaland-36/`
 - **Every cut:** 7 % punch-in (background half as much) + shake on slams and goals.
 - **Player intros = CASE FILE** (user favourite, 2026-12-14): big name on top, manila folder with a paper-clipped polaroid (bust), typed CLUB / SEASON / GAMES, crest top-right, red rubber stamp with the key stat (e.g. "34 GOALS"). Mystery player = silhouette photo that flashes to the face. Sepia photo for family/past. Then cut to the player's match moment. ~0.8–1.8 s; raise `cps` so typing finishes inside short shots.
 - **Sound:** every visible action makes a sound (`sfx()` in the scene); the music has a drop on the reveal and a stop on the twist. Pipeline step 6.
-- **Learned from @anxme_v1bes (2026-12-15), apply from video 004:**
+- **FLOW style = house style from 004 on** (user: "replicate their style… for our niche"). Build with `engine/flow.js` + `hero2d.js` + `props2d.js`; template: `videos/004-barbados-grenada/scene.html`. Use `shot(id, at, theme, tr, html, anim)`, choose `tr` from whipL/R/U/D (default), zoom (impacts and goals), dissolve (same prop, time moving on), wipe (versus or split). The old `football2d` busts/figures are still fine inside cards.
+- **Learned from @anxme_v1bes (2026-12-15), applied in 004:**
   - **Transitions:** whip-pan (horizontal blur, ~0.1 s) or match cut (same shape in the same place, e.g. ball → trophy, eye → eye) instead of hard cuts. Every shot has a slow push-in.
   - **Name chip:** a small coloured role pill ("THE KEEPER") over the name in a dark rounded box, top centre. Use it for side characters; the case file is for the main one.
   - **Caption keyword colours:** yellow = player/club, cyan = number, red = loss/danger, gold = trophy/record.

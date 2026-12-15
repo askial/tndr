@@ -33,3 +33,6 @@ svg { display: block; }
 }
 #captions .w { display: inline-block; margin: 0 0.24em; }
 #captions .w.on { color: var(--yellow); }
+/* captions v2 (flow style): 1-2 words, soft shadow, keyword colour set inline as --kc */
+#captions.v2 { top: 1350px; -webkit-text-stroke: 0; font-size: 72px; letter-spacing: 0; text-shadow: 0 5px 0 rgba(10,8,20,0.55), 0 0 22px rgba(0,0,0,0.65), 0 0 4px rgba(0,0,0,0.8); }
+#captions .w2 { display: inline-block; margin: 0 0.2em; transform-origin: 50% 70%; }

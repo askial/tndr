@@ -22,6 +22,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("video_dir", type=Path)
 ap.add_argument("--bpm", type=float, default=120)
 ap.add_argument("--seed", type=int, default=3)
+ap.add_argument("--flavor", default="", help="steelpan: Caribbean steel-pan arpeggios + melody (island stories)")
 a = ap.parse_args()
 
 SR = 44100
@@ -101,6 +102,16 @@ def chant(m, sec, voices=10, g=1.0, vowel=(430, 820)):
     y = bp(out, vowel[0] * 0.7, vowel[0] * 1.3) + 0.7 * bp(out, vowel[1] * 0.75, vowel[1] * 1.25) + 0.15 * lp(out, 2500)
     return y / voices * adsr(L, 0.05, 0.09) * g
 
+def steelpan(m, sec=0.5, g=1.0):
+    """steel pan: bright fundamental + octave + twelfth that die fast, with a soft mallet tick."""
+    u = T(sec); f = midi(m)
+    x = (np.sin(2 * np.pi * f * u) * np.exp(-u * 5) + 0.55 * np.sin(2 * np.pi * 2.005 * f * u) * np.exp(-u * 9)
+         + 0.22 * np.sin(2 * np.pi * 3.01 * f * u) * np.exp(-u * 14) + 0.08 * np.sin(2 * np.pi * 4.2 * f * u) * np.exp(-u * 30))
+    x[:int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))
+    return x * g
+def shaker(g=1.0): return hp(noise(0.05), 5000) * np.exp(-T(0.05) * 70) * g
+PAN_RHY = (0, 3, 4, 6)  # calypso/soca syncopation on the eighth grid
+
 # A minor: Am - F - C - G (one chord per bar)
 CHORDS = [(45, [57, 60, 64]), (41, [57, 60, 65]), (48, [55, 60, 64]), (43, [55, 59, 62])]
 # original chant (eighth-note grid, None = hold), two bars per phrase
@@ -129,6 +140,7 @@ def render_section(buf, start, end, kind):
             if s == 4: add(buf, clap(0.5), t)
             add(buf, hat(0.22 if s % 2 else 0.12), t)
             if s in (0, 3, 6): add(buf, bass(root, STEP * 1.6, 0.2), t)
+            if a.flavor == "steelpan" and s in PAN_RHY: add(buf, steelpan(ch[(s + b) % 3] + 12, 0.45), t, 0.2)
         elif kind == "build":  # four-on-the-floor + snare roll that speeds up
             if s % 2 == 0: add(buf, kick(0.35 + 0.25 * p), t)
             add(buf, bass(root, STEP * 0.9, 0.2), t)
@@ -143,6 +155,11 @@ def render_section(buf, start, end, kind):
             add(buf, bass(root, STEP * 0.95, pump), t)
             if kind == "drop" and s in (0, 3, 6): add(buf, stab(ch), t, 0.33)
             m = MEL[(b // 2) % 2][(b % 2) * 8 + s]
+            if a.flavor == "steelpan":  # island version: pans play the tune, shaker drives
+                add(buf, shaker(0.25 if s % 2 else 0.12), t); add(buf, shaker(0.1), t + STEP / 2)
+                if s in PAN_RHY: add(buf, steelpan(ch[(b + s) % 3] + 12, 0.45), t, 0.22)
+                if m is not None: add(buf, steelpan(m, 0.6), t, 0.4)
+                continue
             if m is not None:  # hold until the next note
                 k = 1
                 row = MEL[(b // 2) % 2]; idx = (b % 2) * 8 + s

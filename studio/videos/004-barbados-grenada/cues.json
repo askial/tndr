@@ -1,0 +1,448 @@
+[
+ {
+  "type": "section",
+  "at": 0,
+  "part": "intro"
+ },
+ {
+  "type": "pop",
+  "at": 0.35
+ },
+ {
+  "type": "cut",
+  "at": 2.727
+ },
+ {
+  "type": "strike",
+  "at": 2.847
+ },
+ {
+  "type": "cut",
+  "at": 3.366
+ },
+ {
+  "type": "strike",
+  "at": 3.386
+ },
+ {
+  "type": "goal",
+  "at": 3.666
+ },
+ {
+  "type": "cut",
+  "at": 4.098
+ },
+ {
+  "type": "slam",
+  "at": 4.448
+ },
+ {
+  "type": "cut",
+  "at": 5.229
+ },
+ {
+  "type": "slam",
+  "at": 5.229
+ },
+ {
+  "type": "cut",
+  "at": 6.029
+ },
+ {
+  "type": "pop",
+  "at": 6.229
+ },
+ {
+  "type": "pop",
+  "at": 6.449
+ },
+ {
+  "type": "pop",
+  "at": 6.669
+ },
+ {
+  "type": "cut",
+  "at": 7.545
+ },
+ {
+  "type": "paper",
+  "at": 7.595
+ },
+ {
+  "type": "paper",
+  "at": 8.255
+ },
+ {
+  "type": "slam",
+  "at": 8.505
+ },
+ {
+  "type": "cut",
+  "at": 9.685
+ },
+ {
+  "type": "reveal",
+  "at": 9.885
+ },
+ {
+  "type": "cut",
+  "at": 10.837
+ },
+ {
+  "type": "slam",
+  "at": 12.007
+ },
+ {
+  "type": "cut",
+  "at": 12.937
+ },
+ {
+  "type": "section",
+  "at": 15.233,
+  "part": "build"
+ },
+ {
+  "type": "cut",
+  "at": 15.233
+ },
+ {
+  "type": "paper",
+  "at": 15.233
+ },
+ {
+  "type": "pen",
+  "at": 16.594,
+  "dur": 0.4
+ },
+ {
+  "type": "cut",
+  "at": 17.547
+ },
+ {
+  "type": "slam",
+  "at": 17.647
+ },
+ {
+  "type": "cut",
+  "at": 18.187
+ },
+ {
+  "type": "ticks",
+  "at": 18.287,
+  "n": 6,
+  "gap": 0.12
+ },
+ {
+  "type": "cut",
+  "at": 19.127
+ },
+ {
+  "type": "reveal",
+  "at": 19.227
+ },
+ {
+  "type": "slam",
+  "at": 20.257
+ },
+ {
+  "type": "section",
+  "at": 20.998,
+  "part": "drop"
+ },
+ {
+  "type": "cut",
+  "at": 20.998
+ },
+ {
+  "type": "slam",
+  "at": 21.388
+ },
+ {
+  "type": "slam",
+  "at": 21.838
+ },
+ {
+  "type": "cut",
+  "at": 22.501
+ },
+ {
+  "type": "cut",
+  "at": 23.318
+ },
+ {
+  "type": "ticks",
+  "at": 23.518,
+  "n": 3,
+  "gap": 0.3
+ },
+ {
+  "type": "cut",
+  "at": 24.805
+ },
+ {
+  "type": "strike",
+  "at": 24.825
+ },
+ {
+  "type": "goal",
+  "at": 25.105
+ },
+ {
+  "type": "cut",
+  "at": 25.624
+ },
+ {
+  "type": "slam",
+  "at": 25.814
+ },
+ {
+  "type": "section",
+  "at": 26.284,
+  "part": "tension"
+ },
+ {
+  "type": "cut",
+  "at": 26.284
+ },
+ {
+  "type": "cut",
+  "at": 28.534
+ },
+ {
+  "type": "cut",
+  "at": 29.346
+ },
+ {
+  "type": "pop",
+  "at": 29.396
+ },
+ {
+  "type": "pop",
+  "at": 30.059
+ },
+ {
+  "type": "pop",
+  "at": 31.116
+ },
+ {
+  "type": "pop",
+  "at": 32.348
+ },
+ {
+  "type": "slam",
+  "at": 32.348
+ },
+ {
+  "type": "section",
+  "at": 32.792,
+  "part": "build"
+ },
+ {
+  "type": "cut",
+  "at": 32.792
+ },
+ {
+  "type": "ticks",
+  "at": 32.792,
+  "n": 4,
+  "gap": 0.15
+ },
+ {
+  "type": "cut",
+  "at": 33.892
+ },
+ {
+  "type": "pop",
+  "at": 34.012
+ },
+ {
+  "type": "cut",
+  "at": 34.762
+ },
+ {
+  "type": "pop",
+  "at": 34.862
+ },
+ {
+  "type": "cut",
+  "at": 35.452
+ },
+ {
+  "type": "pop",
+  "at": 35.452
+ },
+ {
+  "type": "pop",
+  "at": 35.772
+ },
+ {
+  "type": "pop",
+  "at": 36.092
+ },
+ {
+  "type": "cut",
+  "at": 36.495
+ },
+ {
+  "type": "cut",
+  "at": 37.03
+ },
+ {
+  "type": "strike",
+  "at": 37.05
+ },
+ {
+  "type": "goal",
+  "at": 37.35
+ },
+ {
+  "type": "cut",
+  "at": 38.565
+ },
+ {
+  "type": "slam",
+  "at": 38.735
+ },
+ {
+  "type": "section",
+  "at": 39.242,
+  "part": "stop"
+ },
+ {
+  "type": "cut",
+  "at": 39.242
+ },
+ {
+  "type": "slam",
+  "at": 39.292
+ },
+ {
+  "type": "cut",
+  "at": 40.722
+ },
+ {
+  "type": "section",
+  "at": 40.822,
+  "part": "tension"
+ },
+ {
+  "type": "cut",
+  "at": 42.172
+ },
+ {
+  "type": "cut",
+  "at": 43.521
+ },
+ {
+  "type": "cut",
+  "at": 46.421
+ },
+ {
+  "type": "ticks",
+  "at": 46.521,
+  "n": 8,
+  "gap": 0.12
+ },
+ {
+  "type": "section",
+  "at": 47.732,
+  "part": "drop"
+ },
+ {
+  "type": "cut",
+  "at": 47.732
+ },
+ {
+  "type": "pop",
+  "at": 48.534
+ },
+ {
+  "type": "cut",
+  "at": 49.654
+ },
+ {
+  "type": "strike",
+  "at": 49.674
+ },
+ {
+  "type": "goal",
+  "at": 50.004
+ },
+ {
+  "type": "cut",
+  "at": 50.643
+ },
+ {
+  "type": "slam",
+  "at": 50.813
+ },
+ {
+  "type": "slam",
+  "at": 50.893
+ },
+ {
+  "type": "cut",
+  "at": 51.411
+ },
+ {
+  "type": "pop",
+  "at": 51.561
+ },
+ {
+  "type": "cut",
+  "at": 53.571
+ },
+ {
+  "type": "section",
+  "at": 56.435,
+  "part": "outro"
+ },
+ {
+  "type": "cut",
+  "at": 56.435
+ },
+ {
+  "type": "hit",
+  "at": 56.695
+ },
+ {
+  "type": "slam",
+  "at": 56.795
+ },
+ {
+  "type": "cut",
+  "at": 57.715
+ },
+ {
+  "type": "slam",
+  "at": 58.145
+ },
+ {
+  "type": "slam",
+  "at": 58.809
+ },
+ {
+  "type": "cut",
+  "at": 58.859
+ },
+ {
+  "type": "slam",
+  "at": 59.309
+ },
+ {
+  "type": "cut",
+  "at": 59.899
+ },
+ {
+  "type": "pop",
+  "at": 60.049
+ },
+ {
+  "type": "pop",
+  "at": 60.249
+ },
+ {
+  "type": "pop",
+  "at": 60.449
+ }
+]

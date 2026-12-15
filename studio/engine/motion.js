@@ -129,6 +129,42 @@ export function makeCaptions(container, timeline, { wordsPerChunk = 3 } = {}) {
   };
 }
 
+// Captions v2 (style from @anxme_v1bes, 2026-12-15): 1-2 words at a time, upcoming word dimmed,
+// spoken word pops; keywords coloured by MEANING. colors: { word(lowercase, no punctuation): '#hex' }
+export function makeCaptions2(container, timeline, { wordsPerChunk = 2, colors = {} } = {}) {
+  const words = timeline.words || [];
+  const sentenceOf = (w) => (timeline.sentences || []).findIndex((s) => w.start >= s.start - 0.05 && w.start < s.end + 0.05);
+  const chunks = [];
+  let cur = [];
+  const flush = () => { if (cur.length) chunks.push({ start: cur[0].start, end: cur[cur.length - 1].end, words: cur }); cur = []; };
+  for (const w of words) {
+    // never straddle a sentence, and break after a word that ends a clause
+    if (cur.length && (cur.length >= wordsPerChunk || sentenceOf(w) !== sentenceOf(cur[0]) || /[.,?!]$/.test(cur[cur.length - 1].word))) flush();
+    cur.push(w);
+  }
+  flush();
+  const key = (w) => captionText(w).toLowerCase();
+  let shown = null;
+  return function render(t) {
+    const c = chunks.find((c, i) => t >= c.start - 0.05 && t < (chunks[i + 1]?.start ?? c.end + 0.5) - 0.05);
+    if (c !== shown) {
+      container.innerHTML = c ? c.words.map((w) => `<span class="w2" style="--kc:${colors[key(w.word)] || '#FFFFFF'}">${captionText(w.word)}</span>`).join(' ') : '';
+      shown = c;
+    }
+    if (!c) return;
+    const spans = container.querySelectorAll('.w2');
+    c.words.forEach((w, i) => {
+      const p = clamp((t - w.start + 0.03) / 0.14);
+      spans[i].style.color = p > 0 ? 'var(--kc)' : '#FFFFFF';
+      spans[i].style.opacity = (0.38 + 0.62 * p).toFixed(2);
+      spans[i].style.transform = `scale(${(0.92 + 0.08 * ease.back(p)).toFixed(3)})`;
+    });
+    const p = clamp((t - c.start + 0.05) / 0.12);
+    container.style.transform = `translateY(${((1 - ease.out(p)) * 14).toFixed(1)}px)`;
+    container.style.opacity = p;
+  };
+}
+
 // look up the start time of the Nth sentence — lets scenes sync to the voiceover
 export const at = (timeline, i) => timeline.sentences[i]?.start ?? 0;
 export const until = (timeline, i) => timeline.sentences[i]?.end ?? timeline.duration;

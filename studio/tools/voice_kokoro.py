@@ -50,8 +50,14 @@ def lang(v):
     return "en-gb" if v.startswith("b") else "en-us"
 
 
+# words the phonemizer gets wrong -> respellings it says right (captions still come from the script/whisper)
+PRONOUNCE = {"Grenada": "Grenaida"}  # espeak says gren-AH-da (the Spanish city); the island is gruh-NAY-da
+
+
 def say_text(text):
     # numbers read better spelled out, but we keep the script's own wording; just tidy symbols
+    for w, r in PRONOUNCE.items():
+        text = re.sub(rf"\b{w}\b", r, text)
     return text.replace("&", "and").replace("%", " percent")
 
 
