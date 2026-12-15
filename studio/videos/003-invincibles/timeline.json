@@ -1,0 +1,1098 @@
+{
+ "duration": 64.07,
+ "voice": "kokoro:am_fenrir@1.1",
+ "sentences": [
+  {
+   "text": "Arsenal's Invincibles weren't the first team to go a whole season unbeaten.",
+   "start": 0.25,
+   "end": 4.33
+  },
+  {
+   "text": "Another club did it over a hundred years earlier.",
+   "start": 4.43,
+   "end": 6.837
+  },
+  {
+   "text": "Can you guess who? Comment it before I tell you.",
+   "start": 6.937,
+   "end": 9.081
+  },
+  {
+   "text": "In two thousand and two, Ars\u00e8ne Wenger said it could be done.",
+   "start": 9.181,
+   "end": 12.319
+  },
+  {
+   "text": "It sounded crazy. Even great teams lose about one game in twenty.",
+   "start": 12.419,
+   "end": 16.384
+  },
+  {
+   "text": "Sounds tiny. But you have to dodge it thirty-eight times in a row.",
+   "start": 16.484,
+   "end": 20.003
+  },
+  {
+   "text": "Multiply it out, and the chance of zero defeats is about one in seven.",
+   "start": 20.103,
+   "end": 24.187
+  },
+  {
+   "text": "Even Man City's hundred-point team lost twice.",
+   "start": 24.287,
+   "end": 26.842
+  },
+  {
+   "text": "Then came Arsenal.",
+   "start": 26.942,
+   "end": 27.897
+  },
+  {
+   "text": "Thirty-eight games. Twenty-six wins. Twelve draws. Zero defeats.",
+   "start": 27.997,
+   "end": 31.77
+  },
+  {
+   "text": "Thierry Henry scored thirty league goals.",
+   "start": 31.87,
+   "end": 33.757
+  },
+  {
+   "text": "But here's the crazy part. It nearly ended in September.",
+   "start": 33.857,
+   "end": 36.924
+  },
+  {
+   "text": "Old Trafford. Nil-nil. Stoppage time. Penalty to United.",
+   "start": 37.024,
+   "end": 40.397
+  },
+  {
+   "text": "Van Nistelrooy hit the crossbar.",
+   "start": 40.497,
+   "end": 42.094
+  },
+  {
+   "text": "On the last day, they were losing to Leicester at half-time.",
+   "start": 42.194,
+   "end": 44.87
+  },
+  {
+   "text": "Henry, then Vieira. Two-one. Invincible.",
+   "start": 44.97,
+   "end": 47.275
+  },
+  {
+   "text": "The league even made them a golden trophy.",
+   "start": 47.375,
+   "end": 49.391
+  },
+  {
+   "text": "So who did it first? Preston North End.",
+   "start": 49.491,
+   "end": 51.559
+  },
+  {
+   "text": "The first ever Football League season, eighteen eighty-eight. Twenty-two games, no defeats.",
+   "start": 51.659,
+   "end": 56.679
+  },
+  {
+   "text": "Then they won the FA Cup without conceding a goal.",
+   "start": 56.779,
+   "end": 59.292
+  },
+  {
+   "text": "Two teams in a hundred and thirty years. Who's next? Drop your pick below.",
+   "start": 59.392,
+   "end": 63.369
+  }
+ ],
+ "words": [
+  {
+   "word": "Arsenal's",
+   "start": 0.25,
+   "end": 0.77
+  },
+  {
+   "word": "Invincibles",
+   "start": 0.77,
+   "end": 1.29
+  },
+  {
+   "word": "weren't",
+   "start": 1.29,
+   "end": 1.67
+  },
+  {
+   "word": "the",
+   "start": 1.67,
+   "end": 1.75
+  },
+  {
+   "word": "first",
+   "start": 1.75,
+   "end": 1.93
+  },
+  {
+   "word": "team",
+   "start": 1.93,
+   "end": 2.25
+  },
+  {
+   "word": "to",
+   "start": 2.25,
+   "end": 2.47
+  },
+  {
+   "word": "go",
+   "start": 2.47,
+   "end": 2.61
+  },
+  {
+   "word": "a",
+   "start": 2.61,
+   "end": 2.75
+  },
+  {
+   "word": "whole",
+   "start": 2.75,
+   "end": 2.95
+  },
+  {
+   "word": "season",
+   "start": 2.95,
+   "end": 3.39
+  },
+  {
+   "word": "unbeaten.",
+   "start": 3.39,
+   "end": 3.87
+  },
+  {
+   "word": "Another",
+   "start": 4.43,
+   "end": 4.815
+  },
+  {
+   "word": "club",
+   "start": 4.815,
+   "end": 5.056
+  },
+  {
+   "word": "did",
+   "start": 5.056,
+   "end": 5.248
+  },
+  {
+   "word": "it",
+   "start": 5.248,
+   "end": 5.393
+  },
+  {
+   "word": "over",
+   "start": 5.393,
+   "end": 5.633
+  },
+  {
+   "word": "a",
+   "start": 5.633,
+   "end": 5.73
+  },
+  {
+   "word": "hundred",
+   "start": 5.73,
+   "end": 6.115
+  },
+  {
+   "word": "years",
+   "start": 6.115,
+   "end": 6.403
+  },
+  {
+   "word": "earlier.",
+   "start": 6.403,
+   "end": 6.837
+  },
+  {
+   "word": "Can",
+   "start": 6.937,
+   "end": 7.037
+  },
+  {
+   "word": "you",
+   "start": 7.037,
+   "end": 7.117
+  },
+  {
+   "word": "guess",
+   "start": 7.117,
+   "end": 7.317
+  },
+  {
+   "word": "who?",
+   "start": 7.317,
+   "end": 7.537
+  },
+  {
+   "word": "Comment",
+   "start": 7.757,
+   "end": 8.017
+  },
+  {
+   "word": "it",
+   "start": 8.017,
+   "end": 8.137
+  },
+  {
+   "word": "before",
+   "start": 8.137,
+   "end": 8.317
+  },
+  {
+   "word": "I",
+   "start": 8.317,
+   "end": 8.477
+  },
+  {
+   "word": "tell",
+   "start": 8.477,
+   "end": 8.677
+  },
+  {
+   "word": "you.",
+   "start": 8.677,
+   "end": 8.917
+  },
+  {
+   "word": "In",
+   "start": 9.181,
+   "end": 9.333
+  },
+  {
+   "word": "two",
+   "start": 9.333,
+   "end": 9.535
+  },
+  {
+   "word": "thousand",
+   "start": 9.535,
+   "end": 9.991
+  },
+  {
+   "word": "and",
+   "start": 9.991,
+   "end": 10.193
+  },
+  {
+   "word": "two,",
+   "start": 10.193,
+   "end": 10.447
+  },
+  {
+   "word": "Ars\u00e8ne",
+   "start": 10.447,
+   "end": 10.801
+  },
+  {
+   "word": "Wenger",
+   "start": 10.801,
+   "end": 11.155
+  },
+  {
+   "word": "said",
+   "start": 11.155,
+   "end": 11.408
+  },
+  {
+   "word": "it",
+   "start": 11.408,
+   "end": 11.56
+  },
+  {
+   "word": "could",
+   "start": 11.56,
+   "end": 11.864
+  },
+  {
+   "word": "be",
+   "start": 11.864,
+   "end": 12.016
+  },
+  {
+   "word": "done.",
+   "start": 12.016,
+   "end": 12.319
+  },
+  {
+   "word": "It",
+   "start": 12.419,
+   "end": 12.499
+  },
+  {
+   "word": "sounded",
+   "start": 12.499,
+   "end": 12.719
+  },
+  {
+   "word": "crazy.",
+   "start": 12.719,
+   "end": 13.139
+  },
+  {
+   "word": "Even",
+   "start": 13.639,
+   "end": 13.859
+  },
+  {
+   "word": "great",
+   "start": 13.859,
+   "end": 14.119
+  },
+  {
+   "word": "teams",
+   "start": 14.119,
+   "end": 14.459
+  },
+  {
+   "word": "lose",
+   "start": 14.459,
+   "end": 14.859
+  },
+  {
+   "word": "about",
+   "start": 14.859,
+   "end": 15.139
+  },
+  {
+   "word": "one",
+   "start": 15.139,
+   "end": 15.399
+  },
+  {
+   "word": "game",
+   "start": 15.399,
+   "end": 15.659
+  },
+  {
+   "word": "in",
+   "start": 15.659,
+   "end": 15.819
+  },
+  {
+   "word": "twenty.",
+   "start": 15.819,
+   "end": 16.079
+  },
+  {
+   "word": "Sounds",
+   "start": 16.484,
+   "end": 16.664
+  },
+  {
+   "word": "tiny.",
+   "start": 16.664,
+   "end": 17.024
+  },
+  {
+   "word": "But",
+   "start": 17.404,
+   "end": 17.464
+  },
+  {
+   "word": "you",
+   "start": 17.464,
+   "end": 17.584
+  },
+  {
+   "word": "have",
+   "start": 17.584,
+   "end": 17.764
+  },
+  {
+   "word": "to",
+   "start": 17.764,
+   "end": 17.924
+  },
+  {
+   "word": "dodge",
+   "start": 17.924,
+   "end": 18.184
+  },
+  {
+   "word": "it",
+   "start": 18.184,
+   "end": 18.384
+  },
+  {
+   "word": "thirty-eight",
+   "start": 18.384,
+   "end": 18.784
+  },
+  {
+   "word": "times",
+   "start": 18.784,
+   "end": 19.244
+  },
+  {
+   "word": "in",
+   "start": 19.244,
+   "end": 19.484
+  },
+  {
+   "word": "a",
+   "start": 19.484,
+   "end": 19.544
+  },
+  {
+   "word": "row.",
+   "start": 19.544,
+   "end": 19.704
+  },
+  {
+   "word": "Multiply",
+   "start": 20.103,
+   "end": 20.603
+  },
+  {
+   "word": "it",
+   "start": 20.603,
+   "end": 20.763
+  },
+  {
+   "word": "out,",
+   "start": 20.763,
+   "end": 20.943
+  },
+  {
+   "word": "and",
+   "start": 20.943,
+   "end": 21.243
+  },
+  {
+   "word": "the",
+   "start": 21.243,
+   "end": 21.343
+  },
+  {
+   "word": "chance",
+   "start": 21.343,
+   "end": 21.543
+  },
+  {
+   "word": "of",
+   "start": 21.543,
+   "end": 21.863
+  },
+  {
+   "word": "zero",
+   "start": 21.863,
+   "end": 22.163
+  },
+  {
+   "word": "defeats",
+   "start": 22.163,
+   "end": 22.543
+  },
+  {
+   "word": "is",
+   "start": 22.543,
+   "end": 22.943
+  },
+  {
+   "word": "about",
+   "start": 22.943,
+   "end": 23.123
+  },
+  {
+   "word": "one",
+   "start": 23.123,
+   "end": 23.463
+  },
+  {
+   "word": "in",
+   "start": 23.463,
+   "end": 23.603
+  },
+  {
+   "word": "seven.",
+   "start": 23.603,
+   "end": 23.943
+  },
+  {
+   "word": "Even",
+   "start": 24.287,
+   "end": 24.559
+  },
+  {
+   "word": "Man",
+   "start": 24.559,
+   "end": 24.777
+  },
+  {
+   "word": "City's",
+   "start": 24.777,
+   "end": 25.157
+  },
+  {
+   "word": "hundred-point",
+   "start": 25.157,
+   "end": 25.918
+  },
+  {
+   "word": "team",
+   "start": 25.918,
+   "end": 26.19
+  },
+  {
+   "word": "lost",
+   "start": 26.19,
+   "end": 26.462
+  },
+  {
+   "word": "twice.",
+   "start": 26.462,
+   "end": 26.842
+  },
+  {
+   "word": "Then",
+   "start": 26.942,
+   "end": 27.082
+  },
+  {
+   "word": "came",
+   "start": 27.082,
+   "end": 27.222
+  },
+  {
+   "word": "Arsenal.",
+   "start": 27.222,
+   "end": 27.622
+  },
+  {
+   "word": "Thirty-eight",
+   "start": 27.997,
+   "end": 28.317
+  },
+  {
+   "word": "games.",
+   "start": 28.317,
+   "end": 28.617
+  },
+  {
+   "word": "Twenty-six",
+   "start": 28.897,
+   "end": 29.257
+  },
+  {
+   "word": "wins.",
+   "start": 29.257,
+   "end": 29.597
+  },
+  {
+   "word": "Twelve",
+   "start": 29.957,
+   "end": 30.157
+  },
+  {
+   "word": "draws.",
+   "start": 30.157,
+   "end": 30.417
+  },
+  {
+   "word": "Zero",
+   "start": 30.757,
+   "end": 31.037
+  },
+  {
+   "word": "defeats.",
+   "start": 31.037,
+   "end": 31.377
+  },
+  {
+   "word": "Thierry",
+   "start": 31.87,
+   "end": 32.09
+  },
+  {
+   "word": "Henry",
+   "start": 32.09,
+   "end": 32.29
+  },
+  {
+   "word": "scored",
+   "start": 32.29,
+   "end": 32.59
+  },
+  {
+   "word": "thirty",
+   "start": 32.59,
+   "end": 32.91
+  },
+  {
+   "word": "league",
+   "start": 32.91,
+   "end": 33.17
+  },
+  {
+   "word": "goals.",
+   "start": 33.17,
+   "end": 33.47
+  },
+  {
+   "word": "But",
+   "start": 33.857,
+   "end": 33.937
+  },
+  {
+   "word": "here's",
+   "start": 33.937,
+   "end": 34.217
+  },
+  {
+   "word": "the",
+   "start": 34.217,
+   "end": 34.317
+  },
+  {
+   "word": "crazy",
+   "start": 34.317,
+   "end": 34.457
+  },
+  {
+   "word": "part.",
+   "start": 34.457,
+   "end": 34.957
+  },
+  {
+   "word": "It",
+   "start": 35.257,
+   "end": 35.357
+  },
+  {
+   "word": "nearly",
+   "start": 35.357,
+   "end": 35.537
+  },
+  {
+   "word": "ended",
+   "start": 35.537,
+   "end": 35.937
+  },
+  {
+   "word": "in",
+   "start": 35.937,
+   "end": 36.177
+  },
+  {
+   "word": "September.",
+   "start": 36.177,
+   "end": 36.477
+  },
+  {
+   "word": "Old",
+   "start": 37.024,
+   "end": 37.124
+  },
+  {
+   "word": "Trafford.",
+   "start": 37.124,
+   "end": 37.484
+  },
+  {
+   "word": "Nil-nil.",
+   "start": 37.784,
+   "end": 38.124
+  },
+  {
+   "word": "Stoppage",
+   "start": 38.304,
+   "end": 38.704
+  },
+  {
+   "word": "time.",
+   "start": 38.704,
+   "end": 38.984
+  },
+  {
+   "word": "Penalty",
+   "start": 38.984,
+   "end": 39.424
+  },
+  {
+   "word": "to",
+   "start": 39.424,
+   "end": 39.784
+  },
+  {
+   "word": "United.",
+   "start": 39.784,
+   "end": 40.004
+  },
+  {
+   "word": "Van",
+   "start": 40.497,
+   "end": 40.69
+  },
+  {
+   "word": "Nistelrooy",
+   "start": 40.69,
+   "end": 41.223
+  },
+  {
+   "word": "hit",
+   "start": 41.223,
+   "end": 41.416
+  },
+  {
+   "word": "the",
+   "start": 41.416,
+   "end": 41.61
+  },
+  {
+   "word": "crossbar.",
+   "start": 41.61,
+   "end": 42.094
+  },
+  {
+   "word": "On",
+   "start": 42.194,
+   "end": 42.294
+  },
+  {
+   "word": "the",
+   "start": 42.294,
+   "end": 42.374
+  },
+  {
+   "word": "last",
+   "start": 42.374,
+   "end": 42.554
+  },
+  {
+   "word": "day,",
+   "start": 42.554,
+   "end": 42.854
+  },
+  {
+   "word": "they",
+   "start": 42.974,
+   "end": 43.054
+  },
+  {
+   "word": "were",
+   "start": 43.054,
+   "end": 43.154
+  },
+  {
+   "word": "losing",
+   "start": 43.154,
+   "end": 43.414
+  },
+  {
+   "word": "to",
+   "start": 43.414,
+   "end": 43.634
+  },
+  {
+   "word": "Leicester",
+   "start": 43.634,
+   "end": 43.834
+  },
+  {
+   "word": "at",
+   "start": 43.834,
+   "end": 44.134
+  },
+  {
+   "word": "half-time.",
+   "start": 44.134,
+   "end": 44.414
+  },
+  {
+   "word": "Henry,",
+   "start": 44.97,
+   "end": 45.363
+  },
+  {
+   "word": "then",
+   "start": 45.363,
+   "end": 45.644
+  },
+  {
+   "word": "Vieira.",
+   "start": 45.644,
+   "end": 46.094
+  },
+  {
+   "word": "Two-one.",
+   "start": 46.094,
+   "end": 46.6
+  },
+  {
+   "word": "Invincible.",
+   "start": 46.6,
+   "end": 47.275
+  },
+  {
+   "word": "The",
+   "start": 47.375,
+   "end": 47.563
+  },
+  {
+   "word": "league",
+   "start": 47.563,
+   "end": 47.891
+  },
+  {
+   "word": "even",
+   "start": 47.891,
+   "end": 48.125
+  },
+  {
+   "word": "made",
+   "start": 48.125,
+   "end": 48.359
+  },
+  {
+   "word": "them",
+   "start": 48.359,
+   "end": 48.594
+  },
+  {
+   "word": "a",
+   "start": 48.594,
+   "end": 48.688
+  },
+  {
+   "word": "golden",
+   "start": 48.688,
+   "end": 49.016
+  },
+  {
+   "word": "trophy.",
+   "start": 49.016,
+   "end": 49.391
+  },
+  {
+   "word": "So",
+   "start": 49.491,
+   "end": 49.646
+  },
+  {
+   "word": "who",
+   "start": 49.646,
+   "end": 49.853
+  },
+  {
+   "word": "did",
+   "start": 49.853,
+   "end": 50.059
+  },
+  {
+   "word": "it",
+   "start": 50.059,
+   "end": 50.215
+  },
+  {
+   "word": "first?",
+   "start": 50.215,
+   "end": 50.577
+  },
+  {
+   "word": "Preston",
+   "start": 50.577,
+   "end": 50.99
+  },
+  {
+   "word": "North",
+   "start": 50.99,
+   "end": 51.301
+  },
+  {
+   "word": "End.",
+   "start": 51.301,
+   "end": 51.559
+  },
+  {
+   "word": "The",
+   "start": 51.659,
+   "end": 51.719
+  },
+  {
+   "word": "first",
+   "start": 51.719,
+   "end": 51.939
+  },
+  {
+   "word": "ever",
+   "start": 51.939,
+   "end": 52.199
+  },
+  {
+   "word": "Football",
+   "start": 52.199,
+   "end": 52.539
+  },
+  {
+   "word": "League",
+   "start": 52.539,
+   "end": 52.919
+  },
+  {
+   "word": "season,",
+   "start": 52.919,
+   "end": 53.339
+  },
+  {
+   "word": "eighteen",
+   "start": 53.619,
+   "end": 53.879
+  },
+  {
+   "word": "eighty-eight.",
+   "start": 53.879,
+   "end": 54.439
+  },
+  {
+   "word": "Twenty-two",
+   "start": 54.759,
+   "end": 55.099
+  },
+  {
+   "word": "games,",
+   "start": 55.099,
+   "end": 55.539
+  },
+  {
+   "word": "no",
+   "start": 55.539,
+   "end": 55.879
+  },
+  {
+   "word": "defeats.",
+   "start": 55.879,
+   "end": 56.219
+  },
+  {
+   "word": "Then",
+   "start": 56.779,
+   "end": 56.899
+  },
+  {
+   "word": "they",
+   "start": 56.899,
+   "end": 56.979
+  },
+  {
+   "word": "won",
+   "start": 56.979,
+   "end": 57.139
+  },
+  {
+   "word": "the",
+   "start": 57.139,
+   "end": 57.299
+  },
+  {
+   "word": "FA",
+   "start": 57.299,
+   "end": 57.459
+  },
+  {
+   "word": "Cup",
+   "start": 57.459,
+   "end": 57.879
+  },
+  {
+   "word": "without",
+   "start": 57.879,
+   "end": 58.199
+  },
+  {
+   "word": "conceding",
+   "start": 58.199,
+   "end": 58.799
+  },
+  {
+   "word": "a",
+   "start": 58.799,
+   "end": 58.859
+  },
+  {
+   "word": "goal.",
+   "start": 58.859,
+   "end": 59.019
+  },
+  {
+   "word": "Two",
+   "start": 59.392,
+   "end": 59.604
+  },
+  {
+   "word": "teams",
+   "start": 59.604,
+   "end": 59.922
+  },
+  {
+   "word": "in",
+   "start": 59.922,
+   "end": 60.081
+  },
+  {
+   "word": "a",
+   "start": 60.081,
+   "end": 60.187
+  },
+  {
+   "word": "hundred",
+   "start": 60.187,
+   "end": 60.611
+  },
+  {
+   "word": "and",
+   "start": 60.611,
+   "end": 60.824
+  },
+  {
+   "word": "thirty",
+   "start": 60.824,
+   "end": 61.195
+  },
+  {
+   "word": "years.",
+   "start": 61.195,
+   "end": 61.566
+  },
+  {
+   "word": "Who's",
+   "start": 61.566,
+   "end": 61.884
+  },
+  {
+   "word": "next?",
+   "start": 61.884,
+   "end": 62.202
+  },
+  {
+   "word": "Drop",
+   "start": 62.202,
+   "end": 62.467
+  },
+  {
+   "word": "your",
+   "start": 62.467,
+   "end": 62.733
+  },
+  {
+   "word": "pick",
+   "start": 62.733,
+   "end": 62.998
+  },
+  {
+   "word": "below.",
+   "start": 62.998,
+   "end": 63.369
+  }
+ ]
+}

@@ -30,7 +30,7 @@ The memory of our explainer-video studio. Claude reads this at the start of ever
 |---|-------|--------|-----|
 | 000 | 3D character test (clay + low-poly) | Style test | [[000 Character test]] |
 | 002 | Haaland 36 (football) | **v5**: clean captions, softer beat, clear hook, player likeness (v4: case files, logos, score; 45 shots): `showcase/002-haaland-36.mp4` · v1 kept as `-v1` | [[002 Haaland 36]] |
-| 003 | Not the first Invincibles (football, hidden angle) | **script v1**, fact-checked | [[003 Not the first Invincibles]] |
+| 003 | Not the first Invincibles (football, hidden angle) | **v1**: 41 shots, 4K vertical, maths teaching beat: `showcase/003-invincibles-4k.mp4` | [[003 Not the first Invincibles]] |
 | 001 | Why is the sky blue? | Draft v1, flat 2D (no voice yet) | [[001 Why is the sky blue]] |
 
 ## How the loop works

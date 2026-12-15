@@ -47,6 +47,7 @@ tags: [lessons]
 - 2026-12-13: Long text in end cards overflows at 110 px. ~96 px max for 16-character lines inside a 940 px card.
 
 ## From user feedback
+- 2026-12-15: **Our topics were too obvious** (even Haaland 36). New bar: every video teaches something most fans don't know (history, maths, psychology, rule design). Keep a known hook, but make the payoff hidden. 003 does this: "Arsenal weren't the first Invincibles" plus the maths of why unbeaten is rare.
 - 2026-12-15: **Deliver in 4K vertical (2160×3840).** Our frames are vector, so re-render with `--scale 2` (true device-pixel rendering) and never upscale a 1080p file. Fixed in the engine: `--scale` used to only resize 1080p frames in FFmpeg.
 - 2026-12-14: **Captions: no punctuation, slightly smaller.** `captionText()` in `engine/motion.js` strips everything but letters, digits and apostrophes (hyphens become spaces). Font is 70 px now (was 84). Widen the word gap when the active word pops, or words merge ("COMPETITIONSNO").
 - 2026-12-14: **The bass/kick beat was too repetitive and loud.** Kick and bass are now about half as loud in every section, with a high-pass at 55 Hz, and back-to-back slam booms are softened. The music must sit under the voice, not pump over it.
@@ -62,3 +63,6 @@ tags: [lessons]
 - 2026-12-14: **Niche decided: football facts/stories/quizzes in flat 2D** (anime-lore explainer style). Basketball maybe later. Low-poly 3D parked.
 - 2026-12-14: Facts channel: check every stat and keep comparisons fair (the user's "better than Messi" hook didn't hold up as worded, because Messi never played in the PL).
 - 2026-12-13: User wants a **bank of viral videos** to study and remake (format, not copies). See [[_Video Bank]].
+- 2026-12-15: The Wikipedia API (`api.php`) hit 429 again. Skip it: build the upload URL directly, `upload.wikimedia.org/wikipedia/en/{md5[0]}/{md5[:2]}/{File_name.svg}` (club crests live on `en`, not `commons`). All four crests came back first try.
+- 2026-12-15: A first voiceover from a 23-line script came out at 75.8 s. Budget ~170 words for 62 s at speed 1.1, and cut whole lines rather than squeezing the pace.
+- 2026-12-15: Don't set CSS `transform` on an SVG `<g>` that already has a transform attribute (the CSS replaces it and the element jumps to the origin). Shake with `kick()` instead.

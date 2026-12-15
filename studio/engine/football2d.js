@@ -148,11 +148,13 @@ export function bust(o = {}) {
       <circle cx="-55" cy="-508" r="3.5" fill="#FFF"/><circle cx="65" cy="-508" r="3.5" fill="#FFF"/>
     </g>
     <path d="M-8,-470 L-22,-410 L8,-405" class="ol-thin" fill="none"/>
+    ${o.glasses ? `<g fill="rgba(255,255,255,0.18)" stroke="${INK}" stroke-width="9"><rect x="-108" y="-545" width="100" height="72" rx="22"/><rect x="12" y="-545" width="100" height="72" rx="22"/><path d="M-8,-515 C0,-525 4,-525 12,-515" fill="none"/></g>` : ''}
     <path d="M-38,-362 C-12,-352 14,-352 38,-362" class="ol-thin" fill="none"/>
     ${o.beard === 'full' ? `
       <path d="M-147,-500 C-150,-380 -100,-285 0,-278 C100,-285 150,-380 147,-500 L128,-500 C122,-430 95,-395 55,-398 C30,-410 -30,-410 -55,-398 C-95,-395 -122,-430 -128,-500 Z" fill="${hairC}" class="ol-thin"/>
       <path d="M-62,-388 C-35,-408 35,-408 62,-388 C40,-372 -40,-372 -62,-388 Z" fill="${hairC}"/>
       <ellipse cx="0" cy="-356" rx="30" ry="10" fill="#8C4A3C"/>`
+    : o.beard === 'tache' ? `<path d="M-70,-372 C-50,-402 -10,-398 0,-386 C10,-398 50,-402 70,-372 C88,-350 100,-372 96,-390 C104,-360 84,-340 62,-358 C40,-376 -40,-376 -62,-358 C-84,-340 -104,-360 -96,-390 C-100,-372 -88,-350 -70,-372 Z" fill="${hairC}" class="ol-thin"/>`
     : o.beard === 'stubble' ? `<path d="M-130,-430 C-110,-330 -40,-300 0,-298 C40,-300 110,-330 130,-430 C90,-370 50,-350 0,-350 C-50,-350 -90,-370 -130,-430 Z" fill="${hairC}" opacity="0.3"/>`
     : o.beard ? `<path d="M-120,-420 C-100,-330 -40,-300 0,-298 C40,-300 100,-330 120,-420 C90,-360 50,-345 0,-345 C-50,-345 -90,-360 -120,-420 Z" fill="${hairC}" opacity="0.55"/>` : ''}
     ${label}
@@ -237,6 +239,7 @@ export function figure(o = {}) {
     none: '',
   }[o.hair || 'short'];
   const beard = o.beard === 'full' ? `<path d="M-14,4 C-10,44 34,46 42,14 L40,8 C30,22 10,24 -6,8 Z" fill="${hairC}" class="ol-thin"/>`
+    : o.beard === 'tache' ? `<path d="M2,14 C10,8 24,8 34,14 C26,20 10,20 2,14 Z" fill="${hairC}" class="ol-thin"/>`
     : o.beard ? `<path d="M-6,16 C4,40 30,40 36,18 C28,26 10,26 -6,16 Z" fill="${hairC}" opacity="${o.beard === 'stubble' ? 0.35 : 0.8}"/>` : '';
   return `
   <g id="${id}">

@@ -1,6 +1,6 @@
 ---
 tags: [video, football]
-status: script
+status: v1 rendered
 format: 9:16 short
 length: ~62 s target
 folder: studio/videos/003-invincibles
@@ -61,8 +61,14 @@ Notes for the voice: write "nil-nil" and "two-one" as words; "2003–04" as "two
 
 **Avoid:** calling Preston "the Invincibles" as a fact (not on the source page); "Golden Boot" (unconfirmed by the source we read; just say 30 league goals).
 
-## Shots
-(after the voiceover: ~40 shots, two visuals per line)
+## v1 (2026-12-15): first render, 4K vertical
+- Voice: Kokoro am_fenrir 1.1×, gap 0.1 → 64.1 s after two trims (75.8 → 65.7 → 64.1). Cut lines: Chelsea 95 pts, the brawl/fines line, and a shorter Wenger line + CTA. Whisper matches the script (it writes "1888" as "18.88" and hears "Preston" as "pressed in": ASR quirks, the voice is clear).
+- **41 shots**, about 1.6 s each, cut on spoken words. Hook: Invincibles stage → "NOT THE FIRST" stamp → 38-game season grid → calendar rolling 2004→1888 (burst turns sepia) → sepia team photo "?" → guess who → comments.
+- **Teaching beat (new for us):** Wenger case file (new engine features: `glasses`, and `beard: 'tache'` for the Victorians) → 20 balls, one turns red ("1 in 20") → "5%" shrinks → 38 squares fill with a counter → chalkboard 0.95 × 0.95… = 0.95³⁸ ≈ 0.14 → pie dial, 1 of 7 slices gold → City W32 D4 L2 with the L glowing.
+- Arsenal: crest slam → 38 / 26 / 12 / 0 barrage → Henry case file. Twist: crazy part → 21 Sept 2003 calendar → Old Trafford scoreboard 0–0, clock 90' → 90+4' → penalty → Van Nistelrooy hits the bar (CLANG + new `clank` sfx) → last day 15 May → HT 0–1 Leicester → Henry, Vieira goals → INVINCIBLE → golden trophy.
+- Answer: who was first? → Preston case file (silhouette → flash → moustached 1888 player, sepia) → First ever Football League, 1888 → 22 games, 0 defeats → FA Cup lift → 0 goals conceded. CTA: two trophies + empty "?" plinth → who's next → comments.
+- Crests: Arsenal, Man Utd, Leicester, Preston (Wikipedia, direct upload paths), plus City and the PL badge.
+- Review fixes: calendar year overlapped its header; the 1888 shot was empty for 2 s before the number (now title + crest first); chalk font fell back to serif (now Inter); "FOOTBALL LGE" line replaced; "THE CRAZY PART" landed late; CLANG covered the player.
 
 ## User feedback
 -
