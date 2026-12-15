@@ -24,3 +24,19 @@ tags: [ideas, football]
 | 15 | **"Case file" quiz series:** a redacted case file, clues typed one by one, "comment who it is", reveal at the end | Quiz series (user favourite look) | per video |
 
 Your example ("a Premier League player who had a season better than Messi") becomes #11, done fairly with per-90 numbers so the comments can't tear it apart.
+
+## Hidden football: the educational angle (user direction 2026-12-15)
+User: "A lot of these are obvious. Even our Haaland video." New bar: **teach something most fans don't know.** Each idea pairs a football story with a real lesson (science, maths, history, psychology). 🔎 = verify before scripting.
+
+| # | Hook | What it teaches | Facts |
+|---|---|---|---|
+| H1 | Barbados vs Grenada (1994): a team scored in its **own net on purpose**, and the other team then defended **both** goals | Rule design and incentives (golden goal counted double) | 🔎 |
+| H2 | Born in September? You're far more likely to become a pro footballer in England | Relative age effect: academies pick the oldest kids in each school year | 🔎 find the academy study |
+| H3 | Goalkeepers should stand still for penalties, but almost never do | Action bias (the Bar-Eli study of keepers) + game theory | 🔎 |
+| H4 | Before shootouts, a coin toss sent Italy to the Euro 1968 final | How tie-breakers were invented | 🔎 |
+| H5 | The black-and-white football was designed for black-and-white TV (Telstar, 1970) | Geometry: 12 pentagons + 20 hexagons | 🔎 |
+| H6 | Matches had no nets or penalties: why they were invented (1890–91) | Rule history (McCrum's penalty, Brodie's nets) | 🔎 |
+| H7 | Empty stadiums during COVID showed how much crowds sway referees | Home advantage as a natural experiment | 🔎 |
+| H8 | Roberto Carlos's "impossible" free kick was physics, not luck | Magnus effect / spinning-ball spiral (2010 paper) | 🔎 |
+| H9 | "Soccer" is a British word | Etymology: "association" → "assoc" → soccer | 🔎 |
+| H10 | The 149–0 match: why a team scored 149 own goals | A protest against a referee (Madagascar, 2002) | 🔎 |
