@@ -6,6 +6,7 @@ tags: [lessons]
 > Claude: read this before every video. Add a dated bullet whenever something breaks, the user gives feedback, or a trick works. Keep it short; promote repeated lessons into the [[Explainer style guide]] or [[Script formula]].
 
 ## Engine / technical
+- 2026-12-15: GitHub refuses files over 100 MB. The 004 4K render at CRF 18 was 148 MB, so showcase copies are re-encoded at `-b:v 10500k -preset slow` (~80 MB for 62 s, no visible loss). FLOW 4K renders run at ~1.3 fps (~23 min) because of the whip blur filters and grain.
 - 2026-12-15: espeak (inside Kokoro) says "Grenada" like the Spanish city. Check any place name with `Tokenizer().phonemize()`, and add respellings to `PRONOUNCE` in `voice_kokoro.py` (captions are unaffected).
 - 2026-12-15: Whisper heard "in either net" as "ethernet". Avoid phrases that blur into one word, and always transcribe the voice.
 - 2026-12-15: FLOW engine: every shot must be a full card (its own background), or whips slide content over a fixed background and look cheap. Keep `filter`/`clip-path` resets per frame inside `flow.js`.
