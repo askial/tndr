@@ -130,7 +130,8 @@ shot('s-vs', S(3), 'night', 'wipe', `
   w('vs-a', a + 0.05, -900); w('vs-b', W(3, 'grenada') - 0.05, 900); slam('vs-x', t, W(3, 'grenada') + 0.2); sfx('paper', a + 0.05); sfx('paper', W(3, 'grenada') - 0.05); });
 
 shot('s-cup', W(3, 'caribbean') - 0.1, 'gold', 'whipL', `
-  ${P('cup', 540, 820, trophy({ c: '#FFD23F' }), 3.2)}`,
+  <circle cx="540" cy="800" r="420" fill="url(#lampglow)"/>
+  ${P('cup', 540, 1180, trophy({ c: '#FFD23F' }), 2.6)}`,
 (t, a) => { pop('cup', t, a, 0.35, `rotate(${(Math.sin(t * 2) * 3).toFixed(1)}deg)`); sfx('reveal', a + 0.2); });
 
 shot('s-need', S(4), 'blue', 'whipR', `

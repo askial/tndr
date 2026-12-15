@@ -44,6 +44,7 @@ tags: [lessons]
 - 2026-12-14: SVG `<image>` inside `display:none` shots may not load before the frame is shot. Inline logos as data URIs and `decode()` them before `READY`.
 
 ## Visual / editorial
+- 2026-12-15 (user feedback on 004): the Caribbean Cup trophy went off the top of the screen. `trophy()` is drawn upwards from its **base** (y 0 to −300), so place it by the base: at scale s the top is at y − 300·s. Check props' origins before scaling them up.
 - 2026-12-15: hero2d busts: the eyes need ≥ 20 px of gap at the nose. Narrow/angry lash lines that meet look like glasses.
 - 2026-12-15: Gold props on a gold background vanish. Give them a glow and more size, or change the card's theme.
 - 2026-12-15: Studied @anxme_v1bes (381K/day, flat 2D). **It has no hard cuts at all.** It uses whip-pans, match cuts and dissolves with a constant slow push-in, about one beat every 1.8 s. Our flash + hard cut looks cheaper. See [[anxme-7718900279323790631]].
