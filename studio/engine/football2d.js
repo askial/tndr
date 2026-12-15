@@ -338,6 +338,35 @@ export function netPath(t, hitT, { w = 220, h = 320 } = {}) {
 }
 
 // Awards stage: deep purple, spotlights, floor, confetti layer (#<id>-confetti).
+// Dressing room: tiled wall, five lockers with hanging home shirts, wooden bench, floor. A relevant setting
+// for "who is it?" moments, case files and team talks (user feedback 2026-12-15: backgrounds must fit the story).
+export function roomBg({ id = 'room', shirt = '#DB0007', sleeve = '#FFFFFF', nums = [4, 8, 10, 14, 7] } = {}) {
+  const tile = Array.from({ length: 12 }, (_, i) => `<line x1="${i * 90}" x2="${i * 90}" y1="0" y2="250" stroke="#2A3550" stroke-width="3"/>`).join('')
+    + Array.from({ length: 3 }, (_, i) => `<line x1="0" x2="1080" y1="${i * 90}" y2="${i * 90}" stroke="#2A3550" stroke-width="3"/>`).join('');
+  const lockers = nums.map((n, i) => { const x = 108 + i * 216;
+    return `<g transform="translate(${x} 0)">
+      <rect x="-100" y="250" width="200" height="930" fill="#2E3B55" stroke="${INK}" stroke-width="8"/>
+      <rect x="-82" y="290" width="164" height="860" fill="#1E2840"/>
+      <rect x="-50" y="262" width="100" height="20" rx="4" fill="#C9CFDA"/>
+      <rect x="-4" y="320" width="8" height="40" fill="#8C96A8"/>
+      <g transform="translate(0 470)">
+        <path d="M-75,-90 L-30,-110 C-15,-95 15,-95 30,-110 L75,-90 L102,-40 L66,-22 L62,100 L-62,100 L-66,-22 L-102,-40 Z" fill="${shirt}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M75,-90 L102,-40 L66,-22 Z M-75,-90 L-102,-40 L-66,-22 Z" fill="${sleeve}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+        <text y="40" text-anchor="middle" style="font:900 64px Inter" fill="#FFF">${n}</text></g>
+      <rect x="-60" y="700" width="120" height="70" rx="10" fill="#3A4868"/></g>`; }).join('');
+  return `<g id="${id}">
+    <rect width="1080" height="1920" fill="#1B2438"/>${tile}
+    ${lockers}
+    <rect y="1180" width="1080" height="740" fill="#4A3A2C"/>
+    ${Array.from({ length: 9 }, (_, i) => `<line x1="0" x2="1080" y1="${1250 + i * 80}" y2="${1250 + i * 80}" stroke="#3A2C20" stroke-width="5"/>`).join('')}
+    <rect x="-20" y="1150" width="1120" height="56" rx="10" fill="#B07A45" stroke="${INK}" stroke-width="8"/>
+    <rect x="80" y="1206" width="30" height="110" fill="#7A532E"/><rect x="970" y="1206" width="30" height="110" fill="#7A532E"/>
+    <defs><radialGradient id="${id}-lt" cx="0.5" cy="0" r="0.9"><stop offset="0" stop-color="#FFF6D8" stop-opacity="0.35"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}-v" cx="0.5" cy="0.45" r="0.75"><stop offset="0.5" stop-opacity="0"/><stop offset="1" stop-opacity="0.55"/></radialGradient></defs>
+    <rect width="1080" height="1920" fill="url(#${id}-lt)"/><rect width="1080" height="1920" fill="url(#${id}-v)"/>
+  </g>`;
+}
+
 export function stageBg({ id = 'stage' } = {}) {
   return `
   <defs>

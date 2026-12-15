@@ -47,6 +47,10 @@ tags: [lessons]
 - 2026-12-13: Long text in end cards overflows at 110 px. ~96 px max for 16-character lines inside a 940 px card.
 
 ## From user feedback
+- 2026-12-15: **Less text on screen.** Captions already carry the words, and fast cuts leave no time to read. Use icons and symbols (ban sign, "?", warning sign, a single number) instead of titles and stamps with sentences. Max one short word or number per shot besides captions; case files are the exception.
+- 2026-12-15: **Backgrounds must fit the story** (stadium, pitch, dressing room, tunnel…). The purple stage and comic ray-bursts read as random. `roomBg()` added to the engine.
+- 2026-12-15: **Team line-ups = a lineup sheet** (headshots in formation with name tags), like real matchday graphics, not side-on figures.
+- 2026-12-15: Big counters/years in plain weight (Inter 800, no thick outline) when the digits change fast; the outlined display style makes rolling digits overlap.
 - 2026-12-15: **Our topics were too obvious** (even Haaland 36). New bar: every video teaches something most fans don't know (history, maths, psychology, rule design). Keep a known hook, but make the payoff hidden. 003 does this: "Arsenal weren't the first Invincibles" plus the maths of why unbeaten is rare.
 - 2026-12-15: **Deliver in 4K vertical (2160×3840).** Our frames are vector, so re-render with `--scale 2` (true device-pixel rendering) and never upscale a 1080p file. Fixed in the engine: `--scale` used to only resize 1080p frames in FFmpeg.
 - 2026-12-14: **Captions: no punctuation, slightly smaller.** `captionText()` in `engine/motion.js` strips everything but letters, digits and apostrophes (hyphens become spaces). Font is 70 px now (was 84). Widen the word gap when the active word pops, or words merge ("COMPETITIONSNO").

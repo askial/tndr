@@ -61,7 +61,9 @@ Code lives in `studio/engine/style.css` and `studio/engine/motion.js`. If this n
 - 3 words per chunk, never crossing a sentence boundary.
 - **No punctuation** (`captionText()` strips it) and 70 px font (user feedback 2026-12-14).
 - **Likeness:** every real player gets their signature hair, beard and brows from their era (bust + figure styles in `football2d.js`). Generic heads are not acceptable.
-- **Team stories open on the team** (user feedback 2026-12-15): the XI in formation on a pitch with name tags, then a squad moment (trophy lift). Show the people before the numbers.
+- **On-screen text budget:** captions carry the words. Other text ≤ 1 short word or number per shot (case files excepted). Prefer symbols: ban sign, ?, !, arrows, crests.
+- **Settings must be relevant:** stadium, pitch, dressing room (`roomBg`), tunnel. No random purple stage or comic burst behind facts.
+- **Team stories open on the team** (user feedback 2026-12-15): a lineup sheet (headshots in formation with name tags), then a squad moment (trophy lift on the pitch). Show the people before the numbers.
 - **Hook audio:** no SFX on top of the hook's words; whistles and hits go in voice gaps.
 - Sit at y ≈ 1430 to 1600: inside the safe zone (bottom ~300 px and right edge get covered by TikTok/Shorts UI).
 
