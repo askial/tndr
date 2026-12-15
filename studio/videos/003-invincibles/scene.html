@@ -316,9 +316,9 @@ shot('s-vgoal', W(15, 'vieira') - 0.1, ['pitch'], `
 shot('s-invincible', W(15, 'invincible') - 0.1, ['stage'], `
   ${P('iv-c', 540, 300, logo(L.arsenal, 200))}
   ${P('iv-t', 540, 600, bigText('INVINCIBLE', { size: 170, fill: C.gold }))}
-  ${P('iv-r', 540, 840, chip('W26 · D12 · L0', { w: 700, col: C.white, size: 72 }))}
+  ${P('iv-r', 540, 780, chip('W26 · D12 · L0', { w: 700, col: C.white, size: 72 }))}
   ${FIG('ki', HENRY)}`,
-(t, a) => { slam('iv-t', t, a + 0.02); pop('iv-c', t, a, 0.25); pop('iv-r', t, a + 0.25, 0.3); const s = 1.3; place('ki', 540, 1320 - 150 * s, s); posePlayer('ki', POSES.celebrate(t * 3));
+(t, a) => { slam('iv-t', t, a + 0.02); pop('iv-c', t, a, 0.25); pop('iv-r', t, a + 0.25, 0.3); const s = 1.05; place('ki', 540, 1330 - 150 * s, s); posePlayer('ki', POSES.celebrate(t * 3));
   $('stage-beams').setAttribute('transform', `translate(${Math.sin(t * 2) * 200} 0)`); }, { confetti: true });
 
 shot('s-gold', S(16), ['stage'], `
