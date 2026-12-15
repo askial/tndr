@@ -3,6 +3,8 @@
 The memory of our explainer-video studio. Claude reads this at the start of every session and writes back what it learns. You add reference videos and feedback. Over time this is how the videos get better.
 
 ## 🎯 Current direction (2026-12-14)
+**Channel: Case File FC (@casefilefc: free on TikTok on 2026-12-15, Instagram unchecked). Profile picture: `showcase/brand/avatar.png`.**
+
 **Football facts, stories & quizzes in flat 2D vector style** (like the viral anime-lore explainers). See [[Niche - Football facts]] · ideas [[Football idea backlog]] · first script [[002 Haaland 36]]
 
 ## Start here
@@ -28,6 +30,7 @@ The memory of our explainer-video studio. Claude reads this at the start of ever
 |---|-------|--------|-----|
 | 000 | 3D character test (clay + low-poly) | Style test | [[000 Character test]] |
 | 002 | Haaland 36 (football) | **v5**: clean captions, softer beat, clear hook, player likeness (v4: case files, logos, score; 45 shots): `showcase/002-haaland-36.mp4` · v1 kept as `-v1` | [[002 Haaland 36]] |
+| 003 | Not the first Invincibles (football, hidden angle) | **script v1**, fact-checked | [[003 Not the first Invincibles]] |
 | 001 | Why is the sky blue? | Draft v1, flat 2D (no voice yet) | [[001 Why is the sky blue]] |
 
 ## How the loop works

@@ -12,7 +12,7 @@ tags: [ideas, football]
 | 3 | Vardy scored in 11 Premier League games in a row (a record) | Record story | 🔎 |
 | 4 | Mané's hat-trick in under 3 minutes (2:56, vs Aston Villa, 2015) | Did you know | 🔎 |
 | 5 | Shane Long's 7.69-second goal, the fastest in Premier League history | Did you know | 🔎 |
-| 6 | Arsenal's Invincibles: 38 games, 0 defeats (2003–04) | How it happened | 🔎 |
+| 6 | Arsenal's Invincibles, reframed: **not the first** (Preston 1888–89) + the maths of why unbeaten is so hard | Hidden football | ✅ scripted: [[003 Not the first Invincibles]] |
 | 7 | Messi's 91 goals in one calendar year (2012) | Record story | 🔎 |
 | 8 | Derby County's 11-point season, the worst ever in the Premier League (2007–08) | Did you know | 🔎 |
 | 9 | Man City's 100-point season (2017–18) | Record story | 🔎 |
@@ -30,7 +30,7 @@ User: "A lot of these are obvious. Even our Haaland video." New bar: **teach som
 
 | # | Hook | What it teaches | Facts |
 |---|---|---|---|
-| H1 | Barbados vs Grenada (1994): a team scored in its **own net on purpose**, and the other team then defended **both** goals | Rule design and incentives (golden goal counted double) | 🔎 |
+| H1 | Barbados vs Grenada (1994): a team scored in its **own net on purpose**, and the other team then defended **both** goals | Rule design and incentives (golden goal counted double) | ✅ 2026-12-15: 27 Jan 1994; Barbados needed to win by 2; 2–0 → Grenada 2–1 (83') → Terry Sealey's deliberate own goal (87', passing with GK Horace Stoute) → Barbados defend both nets → Trevor Thorne's golden goal = 4–2. Coach James Clarkson: "I feel cheated… a candidate for a madhouse." FIFA cleared Barbados; the rule was scrapped; Barbados went out in the finals group. Sources: [Wikipedia](https://en.wikipedia.org/wiki/Barbados_4%E2%80%932_Grenada), [Planet Football](https://www.planetfootball.com/nostalgia/when-barbados-grenada-both-tried-to-score-deliberate-own-goals). Sources disagree on: who scored the 83' goal; whether the both-nets phase lasted 3 or 5 min |
 | H2 | Born in September? You're far more likely to become a pro footballer in England | Relative age effect: academies pick the oldest kids in each school year | 🔎 find the academy study |
 | H3 | Goalkeepers should stand still for penalties, but almost never do | Action bias (the Bar-Eli study of keepers) + game theory | 🔎 |
 | H4 | Before shootouts, a coin toss sent Italy to the Euro 1968 final | How tie-breakers were invented | 🔎 |
