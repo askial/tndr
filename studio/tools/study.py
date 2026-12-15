@@ -6,6 +6,7 @@
 
 For each video it writes into brain/Bank/<slug>/:
     shots.jpg   one frame from every shot (what happens, in order)
+    seconds.jpg one frame per second (catches whip-pans and dissolves that cut detection misses)
     hook.jpg    6 frames from the first 3 seconds (how it grabs you)
     stats.json  duration, shots, cuts per 10 s, words per second, % silence
     transcript  word-timed transcript (if faster-whisper is installed)
@@ -104,6 +105,9 @@ for vid in a.videos:
     for i in range(6):
         f = tmp / f"h{i}.jpg"; frame(vid, min(dur - 0.05, 0.1 + i * 0.55), f, w=300); hk.append(f)
     tile(hk, out / "hook.jpg", cols=6)
+    # every second: cut detection misses whip-pans, match cuts and dissolves, so always keep a timeline
+    run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(vid), "-vf",
+         f"fps=1,scale=216:-2,tile=8x{max(1, -(-int(dur) // 8))}:padding=4:color=white", "-frames:v", "1", str(out / "seconds.jpg")])
 
     tr = None if a.no_transcript or not info["has_audio"] else transcribe(vid)
     words = sum(len(s["words"]) for s in tr) if tr else 0
@@ -151,6 +155,9 @@ studied: false
 
 ## Every shot
 ![[{slug}/shots.jpg]]
+
+## Every second
+![[{slug}/seconds.jpg]]
 
 ## Transcript
 {'![[' + slug + '/transcript.md]]' if tr else '*(none: install faster-whisper)*'}

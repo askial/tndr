@@ -6,6 +6,7 @@ tags: [lessons]
 > Claude: read this before every video. Add a dated bullet whenever something breaks, the user gives feedback, or a trick works. Keep it short; promote repeated lessons into the [[Explainer style guide]] or [[Script formula]].
 
 ## Engine / technical
+- 2026-12-15: `study.py` found "1 shot" in a 63 s video that changes picture every ~1.8 s, because whips and dissolves don't trip scene detection. It now also writes `seconds.jpg` (1 frame/s). Always look at that sheet.
 - 2026-12-13: **CSS transforms replace SVG `transform` attributes.** Put position on a parent `<g transform="translate()">` and animate (pop/scale) the inner group. `svg * { transform-box: fill-box; transform-origin: center }` makes scaling pivot on the element itself.
 - 2026-12-13: **SVG arrowheads (markers) ignore stroke dashes**, so they appear at the tip before the line is drawn. `drawOn()` now hides `marker-end` until 92% drawn.
 - 2026-12-13: Inline-block caption spans swallow spaces. Use margin between words.
@@ -38,6 +39,9 @@ tags: [lessons]
 - 2026-12-14: SVG `<image>` inside `display:none` shots may not load before the frame is shot. Inline logos as data URIs and `decode()` them before `READY`.
 
 ## Visual / editorial
+- 2026-12-15: Studied @anxme_v1bes (381K/day, flat 2D). **It has no hard cuts at all.** It uses whip-pans, match cuts and dissolves with a constant slow push-in, about one beat every 1.8 s. Our flash + hard cut looks cheaper. See [[anxme-7718900279323790631]].
+- 2026-12-15: The same video tells the story with **one hero prop**, a number code that keeps changing, and **one recurring diagram**, six heads orbiting a "?". Viewers learn each once and then read it instantly, so text stays minimal.
+- 2026-12-15: Colour the background by **storyline**, not by shot: teal = fight, purple = villain, amber grid paper = memory/decoding, red = danger.
 - 2026-12-14: Side-view rig: kick with the FRONT leg (the back leg hides behind the body); celebrate with arms in a V (uF 125 / uB −125, elbows nearly straight), or the arms cover the face.
 - 2026-12-14: Held trophies add ~0.6 of the figure's height above the head. On the stage use figure scale ≤ 1.7 with titles above y 260.
 - 2026-12-14: Dark backgrounds: silhouettes need a rim-light glow (drop-shadow) or they vanish. Keep big numbers off the character's head; the top 0 to 700 px is the stats zone when a bust is on screen.

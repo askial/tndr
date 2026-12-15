@@ -17,6 +17,14 @@ Code: `studio/engine/football2d.js` · example `studio/videos/002-haaland-36/`
 - **Every cut:** 7 % punch-in (background half as much) + shake on slams and goals.
 - **Player intros = CASE FILE** (user favourite, 2026-12-14): big name on top, manila folder with a paper-clipped polaroid (bust), typed CLUB / SEASON / GAMES, crest top-right, red rubber stamp with the key stat (e.g. "34 GOALS"). Mystery player = silhouette photo that flashes to the face. Sepia photo for family/past. Then cut to the player's match moment. ~0.8–1.8 s; raise `cps` so typing finishes inside short shots.
 - **Sound:** every visible action makes a sound (`sfx()` in the scene); the music has a drop on the reveal and a stop on the twist. Pipeline step 6.
+- **Learned from @anxme_v1bes (2026-12-15), apply from video 004:**
+  - **Transitions:** whip-pan (horizontal blur, ~0.1 s) or match cut (same shape in the same place, e.g. ball → trophy, eye → eye) instead of hard cuts. Every shot has a slow push-in.
+  - **Name chip:** a small coloured role pill ("THE KEEPER") over the name in a dark rounded box, top centre. Use it for side characters; the case file is for the main one.
+  - **Caption keyword colours:** yellow = player/club, cyan = number, red = loss/danger, gold = trophy/record.
+  - **One recurring diagram per video** that comes back and changes. **One hero prop** that carries the story.
+  - Busts fill the frame (head ≥ 60% of the width) in close-ups.
+  - Background colour follows the storyline.
+  - End on a twin-callback line.
 - Scene pattern: `shot(id, W(sentence, 'word'), [bg, colour], markup, anim)`; see `videos/002-haaland-36/scene.html`.
 
 
