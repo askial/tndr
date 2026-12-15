@@ -47,6 +47,7 @@ tags: [lessons]
 - 2026-12-13: Long text in end cards overflows at 110 px. ~96 px max for 16-character lines inside a 940 px card.
 
 ## From user feedback
+- 2026-12-15: **Deliver in 4K vertical (2160×3840).** Our frames are vector, so re-render with `--scale 2` (true device-pixel rendering) and never upscale a 1080p file. Fixed in the engine: `--scale` used to only resize 1080p frames in FFmpeg.
 - 2026-12-14: **Captions: no punctuation, slightly smaller.** `captionText()` in `engine/motion.js` strips everything but letters, digits and apostrophes (hyphens become spaces). Font is 70 px now (was 84). Widen the word gap when the active word pops, or words merge ("COMPETITIONSNO").
 - 2026-12-14: **The bass/kick beat was too repetitive and loud.** Kick and bass are now about half as loud in every section, with a high-pass at 55 Hz, and back-to-back slam booms are softened. The music must sit under the voice, not pump over it.
 - 2026-12-14: **Nothing may cover the hook.** The kick-off whistle was louder than the first words. SFX that compete with speech go in a real voice gap (found from `timeline.json`), e.g. right after the hook question. Check the hook with whisper on the final mix every time.

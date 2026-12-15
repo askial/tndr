@@ -61,20 +61,21 @@ try {
   if (!fs.existsSync(fallback)) throw e;
   browser = await chromium.launch({ executablePath: fallback, args: [...launchArgs, '--headless', '--no-sandbox'] });
 }
-const page = await browser.newPage();
+// --scale N draws frames at N device pixels per CSS pixel (true hi-res, e.g. 2 = 2160x3840 4K vertical)
+const scale = opt('scale', 1);
+const page = await browser.newPage({ deviceScaleFactor: scale });
 page.on('pageerror', (e) => console.error('[scene error]', e.message));
 page.on('console', (m) => m.type() === 'error' && console.error('[scene console]', m.text()));
 await page.goto(url);
 await page.waitForFunction(() => window.VIDEO && window.renderFrame && window.READY);
 await page.evaluate(() => window.READY);
 const V = await page.evaluate(() => window.VIDEO);
-const scale = opt('scale', 1);
 await page.setViewportSize({ width: V.width, height: V.height });
 const fps = opt('fps', V.fps);
 const t0 = opt('from', 0), t1 = opt('to', V.duration);
 const shoot = async (t) => {
   await page.evaluate((t) => window.renderFrame(t), t);
-  return page.screenshot({ type: 'jpeg', quality: 92, scale: 'css', clip: { x: 0, y: 0, width: V.width, height: V.height } });
+  return page.screenshot({ type: 'jpeg', quality: 92, scale: scale === 1 ? 'css' : 'device', clip: { x: 0, y: 0, width: V.width, height: V.height } });
 };
 
 // run ffmpeg; returns a promise with .proc attached (so frames can be piped to stdin)
@@ -118,7 +119,7 @@ if (args.includes('--remix')) {
   const silent = path.join(outDir, `.${name}-video.mp4`);
   const outW = Math.round((V.width * scale) / 2) * 2, outH = Math.round((V.height * scale) / 2) * 2;
   const done = ff(['-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-    '-vf', `scale=${outW}:${outH}`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', silent]);
+    '-vf', `scale=${outW}:${outH}`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', ...(scale > 1 ? ['-profile:v', 'high', '-level', '5.1'] : []), silent]);
   const enc = done.proc;
   const n = Math.round((t1 - t0) * fps);
   const started = Date.now();

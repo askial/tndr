@@ -71,4 +71,4 @@ Code lives in `studio/engine/style.css` and `studio/engine/motion.js`. If this n
 - Thin progress bar at the very top.
 
 ## Format
-- 1080×1920, 30 fps, H.264, AAC. 30 to 45 s.
+- 9:16 vertical, 30 fps, H.264 (High), AAC. Work at 1080×1920; **deliver in 4K, 2160×3840** (`--scale 2`) for TikTok and Reels (user request 2026-12-15).
