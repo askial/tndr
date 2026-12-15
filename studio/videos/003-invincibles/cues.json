@@ -1,25 +1,69 @@
 [
  {
-  "type": "applause",
-  "at": 0,
-  "end": 1.6
- },
- {
   "type": "section",
   "at": 0,
   "part": "intro"
  },
  {
-  "type": "slam",
+  "type": "pop",
+  "at": 0.1
+ },
+ {
+  "type": "pop",
   "at": 0.15
  },
  {
-  "type": "cut",
-  "at": 1.6
+  "type": "pop",
+  "at": 0.2
+ },
+ {
+  "type": "pop",
+  "at": 0.25
+ },
+ {
+  "type": "pop",
+  "at": 0.3
+ },
+ {
+  "type": "pop",
+  "at": 0.35
+ },
+ {
+  "type": "pop",
+  "at": 0.4
+ },
+ {
+  "type": "pop",
+  "at": 0.45
+ },
+ {
+  "type": "pop",
+  "at": 0.5
+ },
+ {
+  "type": "pop",
+  "at": 0.55
+ },
+ {
+  "type": "pop",
+  "at": 0.6
  },
  {
   "type": "slam",
-  "at": 1.85
+  "at": 0.72
+ },
+ {
+  "type": "cut",
+  "at": 1.24
+ },
+ {
+  "type": "applause",
+  "at": 1.24,
+  "end": 2.65
+ },
+ {
+  "type": "slam",
+  "at": 1.7
  },
  {
   "type": "cut",

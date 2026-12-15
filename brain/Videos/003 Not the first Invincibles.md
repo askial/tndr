@@ -71,4 +71,4 @@ Notes for the voice: write "nil-nil" and "two-one" as words; "2003–04" as "two
 - Review fixes: calendar year overlapped its header; the 1888 shot was empty for 2 s before the number (now title + crest first); chalk font fell back to serif (now Inter); "FOOTBALL LGE" line replaced; "THE CRAZY PART" landed late; CLANG covered the player.
 
 ## User feedback
--
+- 2026-12-15: "In the hook show the squad as a formation on a pitch then transition to them lifting the trophy." → v2 hook: perspective pitch with the 2003/04 XI in a 4-4-2 and name tags (Lehmann; Lauren, Touré, Campbell, Cole; Ljungberg, Vieira, Gilberto, Pires; Bergkamp, Henry). They pop in one by one, then run together into the camera → cut, with a white flash, to the whole squad celebrating on the stage while captain Vieira lifts the trophy. "NOT THE FIRST" stamps over the lift on "first".
