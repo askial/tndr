@@ -59,6 +59,7 @@ tags: [lessons]
 - 2026-12-13: Long text in end cards overflows at 110 px. ~96 px max for 16-character lines inside a 940 px card.
 
 ## From user feedback
+- 2026-12-16: **Hook opener: about 1.2 s, then straight to the action.** The 004 hook held the player bust for 2.7 s before the own goal; cut to the key visual on the first key noun ("Barbados"). The hook face looks **straight at the camera and smiles** (look 0, grin), not a side glance or smirk.
 - 2026-12-15: **Less text on screen.** Captions already carry the words, and fast cuts leave no time to read. Use icons and symbols (ban sign, "?", warning sign, a single number) instead of titles and stamps with sentences. Max one short word or number per shot besides captions; case files are the exception.
 - 2026-12-15: **Backgrounds must fit the story** (stadium, pitch, dressing room, tunnel…). The purple stage and comic ray-bursts read as random. `roomBg()` added to the engine.
 - 2026-12-15: **Team line-ups = a lineup sheet** (headshots in formation with name tags), like real matchday graphics, not side-on figures.

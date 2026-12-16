@@ -90,11 +90,11 @@ function hand(id, t, a, spin = 1) { $(id + '-hand').setAttribute('transform', `r
 
 // ================= HOOK =================
 shot('h-sealey', 0, 'blue', 'cut', `
-  ${HERO('hs0', SEALEY, { f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}
+  ${HERO('hs0', SEALEY, { f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}
   ${nameChip('hs0-chip', '1994', 'BARBADOS')}`,
-(t, a) => { heroLive('hs0', t, { look: Math.min(1, Math.max(0, (t - 1.2) * 2)) * 0.8 }); pop('hs0-chip', t, 0.35, 0.35); sfx('pop', 0.35); });
+(t, a) => { heroLive('hs0', t, { look: 0, lookY: 0 }); pop('hs0-chip', t, 0.2, 0.3); sfx('pop', 0.2); });
 
-shot('h-board1', W(0, 'own') - 0.2, 'paper', 'whipL', BOARD('tb1', `
+shot('h-board1', W(0, 'barbados') - 0.2, 'paper', 'whipL', BOARD('tb1', `
   ${token('tb1-a', '#1E4FBF', '#FFC726')}${chalkBall('tb1-b')}
   <path id="tb1-path" pathLength="1" d="M0,-40 C220,40 220,420 0,600" fill="none" stroke="#FF4D5E" stroke-width="12" stroke-dasharray="1" stroke-linecap="round"/>`),
 (t, a) => { moveTo('tb1-a', 0, -100); drawOn('tb1-path', t, a + 0.1, 0.5);
@@ -104,7 +104,7 @@ shot('h-board1', W(0, 'own') - 0.2, 'paper', 'whipL', BOARD('tb1', `
   moveTo('tb1-b', bx, by);
   $('tb1-gb').setAttribute('fill', t > a + 0.6 ? '#FF4D5E' : '#FFFFFF'); if (t > a + 0.6) kick(a + 0.6); sfx('strike', a + 0.12); });
 
-shot('h-net', W(0, 'purpose') - 0.15, 'night', 'zoom', NET('n1'),
+shot('h-net', W(0, 'own') - 0.15, 'night', 'zoom', NET('n1'),
 (t, a) => netGoal('n1', t, a, { hit: 0.3 }));
 
 shot('h-win', S(1), 'gold', 'whipR', `

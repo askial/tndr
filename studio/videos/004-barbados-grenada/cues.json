@@ -6,27 +6,27 @@
  },
  {
   "type": "pop",
-  "at": 0.35
+  "at": 0.2
  },
  {
   "type": "cut",
-  "at": 2.727
+  "at": 1.389
  },
  {
   "type": "strike",
-  "at": 2.847
+  "at": 1.509
  },
  {
   "type": "cut",
-  "at": 3.366
+  "at": 2.777
  },
  {
   "type": "strike",
-  "at": 3.386
+  "at": 2.797
  },
  {
   "type": "goal",
-  "at": 3.666
+  "at": 3.077
  },
  {
   "type": "cut",

@@ -51,4 +51,5 @@ folder: studio/videos/004-barbados-grenada
 ## Feedback
 - Render: 2160×3840, 61.5 s, −15.8 LUFS, hook transcribes word for word. 4K at ~1.3 fps (blur filters on whips + grain), so it takes ~23 min.
 - 2026-12-15 user: "the Caribbean Cup shot has the trophy off the screen". Fixed: trophy placed by its base (y 1180, scale 2.6) with a glow behind it, then re-rendered.
+- 2026-12-16 user: hook visual too slow, so cut to the own-goal ball sooner; the man in the hook should look at the camera and smile. Fixed: the bust now lasts 0–1.4 s (cut on "Barbados"), the board own goal runs 1.4–2.8 s, the net shot from "own". Sealey: eyes normal, brows neutral, grin, look 0.
 - (waiting for the user)
