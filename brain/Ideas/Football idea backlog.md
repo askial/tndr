@@ -40,3 +40,18 @@ User: "A lot of these are obvious. Even our Haaland video." New bar: **teach som
 | H8 | Roberto Carlos's "impossible" free kick was physics, not luck | Magnus effect / spinning-ball spiral (2010 paper) | 🔎 |
 | H9 | "Soccer" is a British word | Etymology: "association" → "assoc" → soccer | 🔎 |
 | H10 | The 149–0 match: why a team scored 149 own goals | A protest against a referee (Madagascar, 2002) | 🔎 |
+
+## Money scandals (user direction 2026-12-16)
+User: "I want our storylines to be more exciting. Things that people watch are usually money related. Let's talk about football scandals." Bar: **money at the centre, a clear villain or scheme, a twist, and most fans haven't heard it.** Legal rule: only state what courts or official bodies found; anyone acquitted is described as acquitted. 🔎 = verify before scripting.
+
+| # | Hook | Why it hits | Facts |
+|---|---|---|---|
+| M1 | A betting gang tried to switch off the Premier League's floodlights to win millions (1997–99) | Heist movie, Asian betting syndicate, real arrests | 🔎 |
+| M2 | Bahrain played Togo's national team. It wasn't Togo's national team (2010) | Fake squad, bettors, unbelievable | 🔎 |
+| M3 | Marseille bribed a rival and the cash was dug up in a garden (1993) | Champions League winners stripped of their title, owner jailed | 🔎 |
+| M4 | Arsenal's title-winning manager sacked for a £425,000 "bung" (George Graham, 1995) | Brown envelopes, a famous club, a ban | 🔎 |
+| M5 | A German referee fixed matches for a gambling gang (Hoyzer, 2005) | The ref is the villain, a World Cup at home months away | 🔎 |
+| M6 | The man who fixed football friendlies around the world (Perumal) | Fake friendlies, bought referees, an international manhunt | 🔎 |
+| M7 | Leeds United "lived the dream", leasing goldfish for the office, then crashed (2000s) | Big money to ruin, funny details | 🔎 |
+| M8 | 1915: Man United and Liverpool players fixed a match and bet on 2–0 | 110 years old, two giant clubs | 🔎 |
+| M9 | Carlos Kaiser: a pro career without ever really playing | Con man, comedy | 🔎 |
