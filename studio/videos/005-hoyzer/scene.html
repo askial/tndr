@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+<style id="fcss"></style>
+<style> html, body { background: #0A1020; } </style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<div id="captions" class="v2"></div>
+</div>
+
+<script type="module">
+// 005 The referee who sold matches (Robert Hoyzer, 2004-05). Facts + sources: brain/Videos/005.
+// FLOW style. Hero prop: the scoreboard (0-2 -> 4-2). Recurring diagram: the money loop (gang -> referee -> match -> gang).
+import { clamp, lerp, ease, rng, set, pop, drawOn, makeCaptions2, loadTimeline, sfx, collectCues } from '../../engine/motion.js';
+import { footballCss, trophy, phone } from '../../engine/football2d.js';
+import { hero, heroCss, heroLive, HINK } from '../../engine/hero2d.js';
+import { flow, nameChip } from '../../engine/flow.js';
+import { scoreboard, tacticsBoard, chalkBall, bigBall, banSign, checkBadge, crossBadge, qmark, bigNum, star,
+  banknote, cashStack, envelope, betSlip, plasmaTV, refCard, whistle, prisonBars, chessKing, magnifier, moneyLoop } from '../../engine/props2d.js';
+
+document.getElementById('fcss').textContent = footballCss + heroCss;
+const TL = await loadTimeline();
+const S = (i) => TL.sentences[i].start;
+const N = (i) => TL.sentences[i + 1]?.start ?? TL.duration;
+const W = (i, w) => {
+  const inS = TL.words.filter((x) => x.start >= S(i) - 0.05 && x.start < N(i));
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const hit = inS.find((x) => norm(x.word) === w) || inS.find((x) => norm(x.word).includes(w));
+  if (!hit) console.warn('cue not found', i, w);
+  return hit ? hit.start : S(i);
+};
+const $ = (id) => document.getElementById(id);
+// real club crests (user decision 2026-12-14), inlined as data URIs
+const L = {};
+await Promise.all(['hsv', 'paderborn'].map(async (k) => {
+  const r = await fetch(`../../assets/logos/${k}.svg`).catch(() => null);
+  if (!r || !r.ok) return;
+  L[k] = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(await r.text())));
+  const im = new Image(); im.src = L[k]; await im.decode().catch(() => {});
+}));
+window.VIDEO = { width: 1080, height: 1920, fps: 30, duration: TL.duration };
+
+// crest in a box of size s centred at 0,0 (Paderborn falls back to a stylised blue/black shield)
+const crest = (k, s = 126) => L[k] ? `<image href="${L[k]}" x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid meet"/>`
+  : `<g transform="scale(${s / 126})"><path d="M-54,-60 L54,-60 L54,0 C54,36 26,56 0,66 C-26,56 -54,36 -54,0 Z" fill="#0057A8" stroke="${HINK}" stroke-width="6"/>
+     <path d="M0,-60 L54,-60 L54,0 C54,36 26,56 0,66 Z" fill="#111"/><path d="M-54,-60 L54,-60 L54,0 C54,36 26,56 0,66 C-26,56 -54,36 -54,0 Z" fill="none" stroke="#FFF" stroke-width="5" transform="scale(0.86)"/>
+     <text y="14" text-anchor="middle" style="font:900 34px Inter,sans-serif" fill="#FFF">07</text></g>`;
+const box = (k) => `<g transform="translate(63 63)">${crest(k)}</g>`;
+
+// ---------- cast (stylised; no source photos used) ----------
+const REF_KIT = { c1: '#17171D', c2: '#EDEDED', type: 'ref' };
+const HOY = { hair: 'spiky', hairColor: '#A77E48', skin: '#F0C7A2', eyeColor: '#4A6A8A', kit: REF_KIT};
+const SUIT = (tie) => ({ c1: '#24242C', c2: tie, type: 'suit' });
+const ANTE = { hair: 'slick', hairColor: '#17120E', skin: '#E0B08A', beard: 'stubble', eyeColor: '#3A2A1C', kit: SUIT('#B0182C') };
+const MILAN = { hair: 'crop', hairColor: '#221A14', skin: '#DDAA84', beard: 'goatee', eyeColor: '#3A2A1C', kit: SUIT('#6B4BD8') };
+const FILIP = { hair: 'recede', hairColor: '#221A14', skin: '#E4B892', eyeColor: '#3A2A1C', kit: SUIT('#D8A21E') };
+const MPENZA = { hair: 'crop', skin: '#4A2E20', eyeColor: '#2A1A10', kit: { c1: '#F4F4F4', c2: '#0A3F8F' }, badge: `<g transform="translate(-10 -30)">${crest('hsv', 70)}</g>` };
+const PADP = { hair: 'fade', hairColor: '#2A1E14', skin: '#E9BE98', eyeColor: '#3A2A1C', kit: { c1: '#1C5CB8', c2: '#111' }, badge: `<g transform="translate(-10 -30)">${crest('paderborn', 70)}</g>` };
+const REFS = [
+  { hair: 'crop', hairColor: '#5A4030', skin: '#EFC6A2', kit: REF_KIT },
+  { hair: 'recede', hairColor: '#7A6A5A', skin: '#E8BC98', kit: REF_KIT, beard: 'stubble' },
+  { hair: 'fade', hairColor: '#2A1E14', skin: '#F2CCAA', kit: REF_KIT },
+  { hair: 'bald', skin: '#E6B892', kit: REF_KIT, beard: 'goatee', hairColor: '#6A5040' },
+];
+
+const P = (id, x, y, inner, s = 1) => `<g transform="translate(${x} ${y})${s !== 1 ? ` scale(${s})` : ''}"><g id="${id}">${inner}</g></g>`;
+const HERO = (id, look, o = {}) => `<g transform="translate(${o.x ?? 540} ${o.y ?? 930}) scale(${o.s ?? 1.55})">${hero({ id, ...look, ...o.f })}</g>`;
+const SH = [];
+const shot = (id, at, theme, tr, html, anim, opts = {}) => SH.push({ id, at, theme, tr, html, anim, ...opts });
+
+let F;
+const kick = (at) => F.kick(at);
+function slam(id, t, start, extra = '') {
+  const p = clamp((t - start) / 0.22);
+  if (p > 0 && t - start < 0.3) kick(start);
+  sfx('slam', start);
+  set($(id), { opacity: p > 0 ? 1 : 0, transform: `${extra} scale(${p === 0 ? 0 : lerp(2.4, 1, ease.out(p))})` });
+}
+const flip = (id, t, at, from, to) => {
+  const k = t - at, el = $(id);
+  el.textContent = k < 0.09 ? from : to;
+  set($(id + 'g'), { transform: `scaleY(${k < 0 ? 1 : k < 0.09 ? 1 - k / 0.09 : k < 0.18 ? (k - 0.09) / 0.09 : 1}) scale(${k > 0.09 && k < 0.5 ? 1 + 0.25 * Math.sin(Math.PI * (k - 0.09) / 0.41) : 1})` });
+  if (k >= 0.09) sfx('slam', at + 0.09);
+};
+// roll a scoreboard digit through a list of values, one every `gap` seconds from `at`
+const roll = (id, t, at, vals, gap = 0.12) => { const i = clamp(Math.floor((t - at) / gap), 0, vals.length - 1); $(id).textContent = t < at ? vals[0] : vals[i];
+  vals.forEach((_, j) => j && sfx('ticks', at + j * gap, { n: 1, gap: 0.1 })); };
+const SB = (id, extra = '') => `${P(id + 'w', 540, 820, scoreboard(id, { home: 'PAD', away: 'HSV', lh: box('paderborn'), la: box('hsv') }))}${extra}`;
+const moveTo = (id, x, y) => $(id).setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+const BOARD = (id, inner) => `<g transform="translate(540 760) scale(0.85)">${tacticsBoard(id, inner)}</g>`;
+// referee's arm holding something up from the bottom of the frame
+const ARM = (id, held) => P(id, 540, 1100, `<path d="M-90,900 L-70,120 C-70,60 70,60 70,120 L90,900 Z" fill="#17171D" stroke="${HINK}" stroke-width="7"/>
+  <path d="M-72,150 L72,150" stroke="#EDEDED" stroke-width="10"/>
+  <g transform="translate(0 -230) scale(1.35)">${held}</g><ellipse cx="0" cy="40" rx="86" ry="74" fill="#F0C7A2" stroke="${HINK}" stroke-width="7"/>
+  <path d="M-60,10 C-30,0 30,0 60,10" stroke="${HINK}" stroke-width="5" fill="none" opacity="0.5"/>`);
+const LOOP = (id) => P(id + 'w', 540, 800, moneyLoop(id, [
+  `<g transform="translate(0 120) scale(0.55)">${chessKing()}</g>`,
+  `<g transform="scale(0.55)">${whistle()}</g>`,
+  `<g>${bigBall(70)}</g>`,
+]));
+// rain of banknotes over a card (seeded, pure function of t)
+const RN = rng(5); const NOTES = Array.from({ length: 14 }, () => ({ x: RN() * 1080, d: RN() * 0.8, r: (RN() - 0.5) * 80, v: 900 + RN() * 500, s: 0.5 + RN() * 0.35 }));
+const RAIN = (id) => NOTES.map((n, i) => `<g id="${id}${i}" transform="translate(-999 -999)"><g transform="scale(${n.s.toFixed(2)})">${banknote('500')}</g></g>`).join('');
+const rain = (id, t, a) => NOTES.forEach((n, i) => { const k = t - a - n.d; $(id + i).setAttribute('transform', k < 0 ? 'translate(-999 -999)' : `translate(${(n.x + Math.sin(k * 3 + i) * 60).toFixed(1)} ${(-150 + k * n.v).toFixed(1)}) rotate(${(n.r + k * 90 * (i % 2 ? 1 : -1)).toFixed(1)})`); });
+
+// ================= HOOK =================
+shot('h-ref', 0, 'blue', 'cut', `
+  ${HERO('hh0', HOY, { f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}
+  ${nameChip('hh0-chip', '2004', 'THE REFEREE')}`,
+(t, a) => { heroLive('hh0', t, { look: 0, lookY: 0 }); pop('hh0-chip', t, 0.2, 0.3); sfx('pop', 0.2); });
+
+shot('h-sb', W(0, 'four') - 0.1, 'night', 'whipL', SB('sb0'),
+(t, a) => { $('sb0-h').textContent = '0'; $('sb0-a').textContent = '2'; $('sb0-clk').textContent = 'LIVE'; pop('sb0w', t, a, 0.3); });
+
+shot('h-red', W(0, 'referee') - 0.1, 'red', 'whipR', ARM('arm0', refCard()),
+(t, a) => { set($('arm0'), { transform: `translateY(${(lerp(700, 0, ease.out(clamp((t - a) / 0.25)))).toFixed(1)}px) rotate(${(Math.sin((t - a) * 9) * 3).toFixed(1)}deg)` });
+  if (t > a + 0.25) kick(a + 0.25); sfx('whistle', a + 0.05); });
+
+shot('h-42', W(0, 'into') - 0.1, 'night', 'zoom', SB('sb1'),
+(t, a) => { $('sb1-a').textContent = '2'; $('sb1-clk').textContent = 'FT'; roll('sb1-h', t, W(0, 'four-two') - 0.36, ['0', '1', '2', '3']);
+  flip('sb1-h', t, W(0, 'four-two') + 0.02, '3', '4'); });
+
+shot('h-gang', S(1), 'purple', 'whipR', `
+  ${HERO('hg1', MILAN, { x: 230, y: 1060, s: 0.95, f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}
+  ${HERO('hg2', FILIP, { x: 850, y: 1060, s: 0.95, f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}
+  ${HERO('hg0', ANTE, { x: 540, y: 980, s: 1.2, f: { eyes: 'narrow', brows: 'angry', mouth: 'grin' } })}`,
+(t, a) => { heroLive('hg0', t, { seed: 0.2 }); heroLive('hg1', t, { seed: 0.5, look: 0.5 }); heroLive('hg2', t, { seed: 0.8, look: -0.5 }); });
+
+shot('h-cash', W(1, 'millions') - 0.12, 'gold', 'zoom', `${P('hc', 540, 1000, cashStack(9), 1.4)}${RAIN('hcn')}`,
+(t, a) => { slam('hc', t, a + 0.05); rain('hcn', t, a); sfx('cash', a + 0.1); });
+
+shot('h-q', S(2), 'purple', 'whipU', `
+  ${P('hq', 540, 760, qmark(620, '#FFFFFF'))}
+  ${P('hq-b', 540, 760, `<g id="hq-orb"><g transform="translate(330 0) scale(0.5)">${whistle()}</g></g>`)}`,
+(t, a) => { slam('hq', t, a, `rotate(${(Math.sin(t * 4) * 6).toFixed(1)}deg)`); $('hq-orb').setAttribute('transform', `rotate(${((t - a) * 220).toFixed(1)})`); });
+
+shot('h-cmt', W(2, 'comment') - 0.1, 'purple', 'dissolve', `
+  ${P('hp', 540, 740, phone([{ id: 'hc0', text: 'Bribed?', col: '#6FD3FF' }, { id: 'hc1', text: 'Fake ref?', col: '#FFC726' }, { id: 'hc2', text: 'Betting?', col: '#FF6B7A' }]), 0.95)}`,
+(t, a) => { pop('hp', t, a, 0.3); [0, 1, 2].forEach((i) => { pop(`hc${i}-in`, t, a + 0.2 + i * 0.22, 0.3); sfx('pop', a + 0.2 + i * 0.22); }); });
+
+// ================= SETUP =================
+shot('s-hoy', S(3), 'blue', 'whipL', `
+  ${HERO('hh1', HOY, { f: { eyes: 'normal', brows: 'neutral', mouth: 'smile' } })}
+  ${nameChip('hh1-chip', 'THE REFEREE', 'ROBERT HOYZER')}`,
+(t, a) => { heroLive('hh1', t, { look: 0.2, seed: 0.3 }); pop('hh1-chip', t, W(3, 'robert') - 0.05, 0.3); sfx('pop', W(3, 'robert') - 0.05); });
+
+shot('s-24', W(3, 'twenty-four') - 0.1, 'blue', 'whipR', `
+  ${HERO('hh2', HOY, { x: 360, y: 1120, s: 1.15, f: { eyes: 'normal', brows: 'up', mouth: 'smile' } })}
+  ${P('n24', 790, 560, bigNum('24', 380, '#5FD8FF'))}`,
+(t, a) => { heroLive('hh2', t, { look: 0.8, lookY: -0.6, seed: 0.6 }); slam('n24', t, a + 0.08, 'rotate(-6deg)'); });
+
+const STEP_X = [-260, 0, 260], STEP_H = [180, 380, 580];
+shot('s-rise', W(3, 'rising') - 0.1, 'night', 'whipU', `
+  <g transform="translate(540 1300)">${STEP_X.map((x, i) => `<rect x="${x - 120}" y="${-STEP_H[i]}" width="240" height="${STEP_H[i]}" rx="18" fill="${['#2E7DD8', '#3A92F0', '#FFC726'][i]}" stroke="${HINK}" stroke-width="7"/>`).join('')}
+    <g id="rise-w" transform="translate(-260 -280)"><g transform="scale(0.6)">${whistle()}</g></g>
+    <path id="rise-ar" pathLength="1" d="M-380,-120 L-120,-330 L120,-500 L330,-760" fill="none" stroke="#5FD8FF" stroke-width="18" stroke-linecap="round" stroke-dasharray="1"/></g>`,
+(t, a) => { const k = t - a; const i = clamp(Math.floor(k / 0.28), 0, 2), f = (k / 0.28) % 1;
+  const x0 = STEP_X[Math.max(0, i - 1)], x1 = STEP_X[i], y0 = -STEP_H[Math.max(0, i - 1)] - 100, y1 = -STEP_H[i] - 100;
+  const ff = i === 0 ? 1 : (k > 0.84 ? 1 : ease.out(f));
+  $('rise-w').setAttribute('transform', `translate(${lerp(x0, x1, ff).toFixed(1)} ${(lerp(y0, y1, ff) - Math.sin(Math.PI * ff) * 120).toFixed(1)})`);
+  drawOn('rise-ar', t, a + 0.1, 0.7); [1, 2].forEach((j) => sfx('pop', a + j * 0.28)); });
+
+// Café King: a night street with a neon sign
+shot('s-cafe', S(4), 'purple', 'whipL', `
+  <rect x="0" y="1260" width="1080" height="660" fill="#0E0A1E"/>
+  <rect x="140" y="560" width="800" height="720" rx="12" fill="#1C1636" stroke="${HINK}" stroke-width="8"/>
+  <rect x="200" y="840" width="300" height="420" rx="10" fill="#FFCF6A" opacity="0.85" stroke="${HINK}" stroke-width="7"/>
+  <rect x="580" y="840" width="300" height="300" rx="10" fill="#FFCF6A" opacity="0.7" stroke="${HINK}" stroke-width="7"/>
+  <path d="M580,990 L880,990 M730,840 L730,1140" stroke="${HINK}" stroke-width="7"/>
+  <g transform="translate(540 690)"><g id="cafe-sign"><rect x="-330" y="-90" width="660" height="180" rx="40" fill="#120C26" stroke="#FF5AD8" stroke-width="10" style="filter:drop-shadow(0 0 18px #FF5AD8)"/>
+    <text y="34" text-anchor="middle" style="font:900 96px Inter,sans-serif;letter-spacing:6px;filter:drop-shadow(0 0 14px #FF9AF0)" fill="#FFE6FA">CAFÉ KING</text></g></g>`,
+(t, a) => { const on = (t - a) < 0.25 ? (Math.floor((t - a) * 30) % 3 ? 1 : 0.2) : 1; set($('cafe-sign'), { opacity: on }); });
+
+shot('s-king', W(4, 'king') - 0.1, 'purple', 'zoom', `
+  <circle cx="540" cy="820" r="420" fill="url(#lampglow)"/>${P('kp', 540, 1140, chessKing(), 1.6)}
+  <g opacity="0.85">${[[200, 520, -20], [880, 600, 15], [220, 1250, 10], [860, 1300, -12]].map(([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r})"><g id="kc${i}">${banknote('500')}</g></g>`).join('')}</g>`,
+(t, a) => { slam('kp', t, a + 0.05, `rotate(${(Math.sin(t * 3) * 3).toFixed(1)}deg)`); [0, 1, 2, 3].forEach((i) => pop('kc' + i, t, a + 0.2 + i * 0.08, 0.25)); });
+
+shot('s-bros', W(4, 'three') - 0.1, 'purple', 'whipR', `
+  ${HERO('hb1', MILAN, { x: 220, y: 1080, s: 1.0, f: { eyes: 'narrow', brows: 'neutral', mouth: 'smirk' } })}
+  ${HERO('hb2', FILIP, { x: 860, y: 1080, s: 1.0, f: { eyes: 'normal', brows: 'neutral', mouth: 'flat' } })}
+  ${HERO('hb0', ANTE, { x: 540, y: 1000, s: 1.25, f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}
+  ${nameChip('hb-chip', 'THE GANG', 'ŠAPINA BROTHERS', { col: '#C9A8FF' })}`,
+(t, a) => { heroLive('hb0', t, { seed: 0.1 }); heroLive('hb1', t, { seed: 0.4, look: 0.6 }); heroLive('hb2', t, { seed: 0.7, look: -0.6 });
+  pop('hb-chip', t, a + 0.15, 0.3); sfx('pop', a + 0.15); });
+
+shot('s-bets', S(5), 'gold', 'whipD', `
+  ${P('bs', 540, 820, betSlip('bsx', ['HOME WIN', 'STAKE', '']), 1.2)}
+  ${P('bsc', 820, 1330, cashStack(5), 0.8)}`,
+(t, a) => { pop('bs', t, a, 0.3, `rotate(${(-4 + Math.sin(t * 2) * 2).toFixed(1)}deg)`);
+  const st = 1 + Math.round(5 * ease.inOut(clamp((t - W(5, 'big')) / 0.5)));
+  $('bsx-l1').textContent = `STAKE ${'€'.repeat(st)}`; $('bsx-win').textContent = ''; slam('bsc', t, W(5, 'big')); sfx('paper', a); });
+
+shot('s-loop', W(5, 'games') - 0.1, 'night', 'dissolve', LOOP('ml0'),
+(t, a) => { pop('ml0w', t, a, 0.3); [0, 1, 2].forEach((i) => pop(`ml0-n${i}`, t, a + i * 0.12, 0.3));
+  drawOn('ml0-a0', t, W(5, 'hoyzer'), 0.45); drawOn('ml0-a1', t, W(5, 'refereeing'), 0.45); $('ml0-a2').style.opacity = 0;
+  sfx('pop', W(5, 'hoyzer')); sfx('pop', W(5, 'refereeing')); });
+
+// ================= THE MATCH =================
+shot('m-date', S(6), 'night', 'whipL', `
+  ${P('cal', 540, 820, `<rect x="-300" y="-330" width="600" height="660" rx="40" fill="#FFF8EC" stroke="${HINK}" stroke-width="8"/>
+    <rect x="-300" y="-330" width="600" height="190" rx="40" fill="#E8293B" stroke="${HINK}" stroke-width="8"/><rect x="-292" y="-200" width="584" height="60" fill="#E8293B"/>
+    <text y="-200" text-anchor="middle" style="font:900 110px Inter,sans-serif" fill="#FFF">AUG</text>
+    <text y="160" text-anchor="middle" style="font:900 230px Inter,sans-serif" fill="${HINK}">2004</text>`)}`,
+(t, a) => { pop('cal', t, a, 0.3, `rotate(${(Math.sin(t * 2) * 2).toFixed(1)}deg)`); sfx('paper', a); });
+
+shot('m-cup', W(6, 'german') - 0.1, 'gold', 'zoom', `<circle cx="540" cy="820" r="420" fill="url(#lampglow)"/>${P('cup', 540, 1180, trophy({ c: '#E9EDF3' }), 2.5)}`,
+(t, a) => { pop('cup', t, a, 0.3, `rotate(${(Math.sin(t * 3) * 3).toFixed(1)}deg)`); });
+
+shot('m-vs', W(6, 'little') - 0.1, 'green', 'wipe', `
+  <rect width="1080" height="1920" fill="#0B2A5A" opacity="0.35"/>
+  ${P('vs-p', 230, 520, crest('paderborn', 200))}${P('vs-h', 600, 940, crest('hsv', 620))}
+  ${P('vs-t', 230, 760, bigNum('VS', 120, '#FFC726'))}`,
+(t, a) => { pop('vs-p', t, a + 0.05, 0.3); slam('vs-h', t, W(6, 'giants') - 0.05); pop('vs-t', t, a + 0.25, 0.3); });
+
+shot('m-sb', S(7), 'night', 'whipR', SB('sb2'),
+(t, a) => { $('sb2-h').textContent = '0'; $('sb2-clk').textContent = 'LIVE'; pop('sb2w', t, a, 0.25);
+  roll('sb2-a', t, W(7, 'two-nil') - 0.2, ['0', '1']); flip('sb2-a', t, W(7, 'two-nil') - 0.02, '1', '2'); });
+
+shot('m-work', W(7, 'hoyzer') - 0.1, 'red', 'whipL', `
+  ${HERO('hh3', HOY, { f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}
+  ${P('mw-w', 850, 560, whistle(), 0.9)}`,
+(t, a) => { heroLive('hh3', t, { look: -0.7, seed: 0.2 }); slam('mw-w', t, W(7, 'work') - 0.05, `rotate(${(Math.sin(t * 8) * 8).toFixed(1)}deg)`); sfx('whistle', W(7, 'work') + 0.3); });
+
+shot('m-pen', S(8), 'green', 'zoom', BOARD('tb1', `${chalkBall('tb1-b')}
+  <circle id="tb1-r" cx="0" cy="470" r="40" fill="none" stroke="#FFC726" stroke-width="10"/><circle cx="0" cy="470" r="10" fill="#FFF"/>
+  <path id="tb1-p" pathLength="1" d="M0,0 C140,120 120,360 0,470" fill="none" stroke="#FFC726" stroke-width="12" stroke-linecap="round" stroke-dasharray="1"/>`),
+(t, a) => { drawOn('tb1-p', t, a + 0.05, 0.4); const p = ease.inOut(clamp((t - a - 0.05) / 0.4));
+  moveTo('tb1-b', lerp(0, 0, p) + Math.sin(Math.PI * p) * 100, lerp(0, 470, p));
+  const k = t - a - 0.5; $('tb1-r').setAttribute('r', k > 0 ? (40 + (k % 0.5) * 300).toFixed(1) : 0); $('tb1-r').style.opacity = k > 0 ? 1 - (k % 0.5) * 2 : 0;
+  sfx('whistle', a + 0.02); });
+
+shot('m-dive', W(8, 'obvious') - 0.1, 'green', 'whipR', `
+  <rect y="1380" width="1080" height="540" fill="#2E8B4A"/><path d="M0,1460 L1080,1460" stroke="rgba(255,255,255,0.6)" stroke-width="10"/>
+  ${[0, 1, 2].map((i) => `<path id="dv-l${i}" d="M${40 + i * 30},${980 + i * 90} L${260 + i * 30},${980 + i * 90}" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.7"/>`).join('')}
+  <g id="dv-w" transform="translate(-999 0)"><g transform="rotate(78) scale(0.8)">${hero({ id: 'hd', ...PADP, eyes: 'closed', brows: 'up', mouth: 'open' })}</g></g>
+  ${P('dv-s', 760, 700, star(80, '#FFD23F'))}`,
+(t, a) => { const k = t - a, p = ease.out(clamp(k / 0.45));
+  $('dv-w').setAttribute('transform', `translate(${lerp(-300, 560, p).toFixed(1)} ${(lerp(900, 1180, p) - Math.sin(Math.PI * p) * 220).toFixed(1)})`);
+  [0, 1, 2].forEach((i) => $('dv-l' + i).style.opacity = k < 0.5 ? 0.7 : 0); if (k > 0.45) kick(a + 0.45); sfx('fall', a);
+  pop('dv-s', t, a + 0.5, 0.25, `rotate(${((t - a) * 200).toFixed(0)}deg)`); });
+
+shot('m-red', S(9), 'red', 'zoom', ARM('arm1', refCard()),
+(t, a) => { set($('arm1'), { transform: `translateY(${(lerp(700, 0, ease.out(clamp((t - a) / 0.25)))).toFixed(1)}px) rotate(${(Math.sin((t - a) * 9) * 3).toFixed(1)}deg)` });
+  if (t > a + 0.25) kick(a + 0.25); sfx('whistle', a + 0.05); });
+
+shot('m-mpenza', W(9, 'star') - 0.1, 'blue', 'whipL', `
+  ${HERO('hm', MPENZA, { f: { eyes: 'wide', brows: 'up', mouth: 'open' } })}
+  ${nameChip('hm-chip', 'HAMBURG', 'ÉMILE MPENZA', { col: '#6FD3FF' })}
+  ${P('hm-c', 860, 520, refCard(), 0.7)}`,
+(t, a) => { heroLive('hm', t, { seed: 0.4, bob: 2 }); pop('hm-chip', t, a + 0.1, 0.3); sfx('pop', a + 0.1); slam('hm-c', t, a + 0.35, 'rotate(14deg)'); });
+
+shot('m-pen2', S(10), 'green', 'whipU', `
+  ${P('p2a', 330, 820, bigBall(150))}${P('p2b', 750, 820, bigBall(150))}
+  ${P('p2n', 540, 1180, bigNum('×2', 220, '#FFC726'))}`,
+(t, a) => { pop('p2a', t, a, 0.25); slam('p2b', t, W(10, 'penalty') - 0.05); pop('p2n', t, W(10, 'penalty') + 0.15, 0.25); sfx('whistle', a + 0.05); });
+
+shot('m-42', S(11), 'night', 'dissolve', SB('sb3'),
+(t, a) => { $('sb3-a').textContent = '2'; $('sb3-clk').textContent = 'FT'; roll('sb3-h', t, W(11, 'four-two') - 0.45, ['0', '1', '2', '3']);
+  flip('sb3-h', t, W(11, 'four-two') + 0.02, '3', '4'); });
+
+shot('m-out', W(11, 'hamburg') - 0.1, 'red', 'whipD', `${P('out-c', 540, 820, crest('hsv', 640))}${P('out-x', 540, 820, crossBadge(220))}`,
+(t, a) => { const k = t - W(11, 'knocked'); if (k > 0) set($('out-c'), { opacity: 1, transform: `translateY(${(k * k * 1400).toFixed(1)}px) rotate(${(k * 40).toFixed(1)}deg)` }); else pop('out-c', t, a, 0.25); slam('out-x', t, W(11, 'knocked') - 0.08); sfx('fall', W(11, 'knocked')); });
+
+// ================= THE MONEY =================
+shot('c-env', S(12), 'gold', 'whipL', `${P('env', 540, 860, envelope('envx'), 1.5)}`,
+(t, a) => { pop('env', t, a, 0.3); const f = ease.out(clamp((t - a - 0.25) / 0.3));
+  set($('envx-flap'), { transform: `scaleY(${lerp(1, -1, f).toFixed(3)})`, transformOrigin: '50% 0%' });
+  set($('envx-cash'), { transform: `translateY(${lerp(0, -170, ease.out(clamp((t - a - 0.45) / 0.35))).toFixed(1)}px)` }); sfx('paper', a + 0.25); });
+
+shot('c-67', W(12, 'sixty-seven') - 0.1, 'gold', 'zoom', `${RAIN('c6n')}${P('c67', 540, 820, `<text id="c67t" y="70" text-anchor="middle" style="font:900 210px Inter,sans-serif;paint-order:stroke;stroke:${HINK};stroke-width:12px;stroke-linejoin:round" fill="#FFFFFF">€0</text>`)}`,
+(t, a) => { rain('c6n', t, a); pop('c67', t, a, 0.25); const v = Math.round(67 * ease.out(clamp((t - a) / 0.7)));
+  $('c67t').textContent = `€${v},000`; if (t > a + 0.7) kick(a + 0.7); sfx('cash', a + 0.7); });
+
+shot('c-tv', W(12, 'plasma') - 0.1, 'blue', 'whipR', `
+  ${P('tv', 540, 820, plasmaTV('tvx'), 1.1)}
+  ${P('tv-bow', 540, 560, `<path d="M0,0 C-120,-110 -200,-20 -140,40 C-90,70 -30,30 0,0 C30,30 90,70 140,40 C200,-20 120,-110 0,0 Z" fill="#E8293B" stroke="${HINK}" stroke-width="7"/><circle r="34" fill="#C01A2C" stroke="${HINK}" stroke-width="7"/>`)}`,
+(t, a) => { pop('tv', t, a, 0.3); slam('tv-bow', t, a + 0.3); $('tvx-screen').style.filter = `hue-rotate(${((t - a) * 120).toFixed(0)}deg)`; });
+
+shot('c-loop', S(13), 'night', 'dissolve', `${LOOP('ml1')}${P('ml1-m', 540, 830, `<text id="ml1-t" y="40" text-anchor="middle" style="font:900 120px Inter,sans-serif" fill="#7FE08B">€0</text>`)}`,
+(t, a) => { pop('ml1w', t, a, 0.25); ['ml1-a0', 'ml1-a1'].forEach((x) => { const e = $(x); e.style.strokeDasharray = '1'; e.style.strokeDashoffset = '0'; });
+  drawOn('ml1-a2', t, W(13, 'bookmakers') - 0.1, 0.5); const v = lerp(0, 1.9, ease.out(clamp((t - W(13, 'two') + 0.3) / 0.5)));
+  $('ml1-t').textContent = v < 0.05 ? '€0' : `€${v.toFixed(1)}M`; sfx('pop', W(13, 'bookmakers')); });
+
+shot('c-2m', W(13, 'million') - 0.15, 'gold', 'zoom', `
+  ${P('c2s0', 300, 1280, cashStack(8), 0.9)}${P('c2s1', 780, 1300, cashStack(10), 0.9)}${P('c2s2', 540, 1420, cashStack(6), 1.0)}
+  ${P('c2n', 540, 620, bigNum('€2M', 300, '#7FE08B'))}`,
+(t, a) => { [0, 1, 2].forEach((i) => pop('c2s' + i, t, a + i * 0.06, 0.25)); slam('c2n', t, a + 0.15, 'rotate(-4deg)'); sfx('cash', a + 0.2); });
+
+// ================= THE TWIST =================
+shot('r-crazy', S(14), 'red', 'whipU', `${HERO('hh4', HOY, { f: { eyes: 'wide', brows: 'up', mouth: 'open' } })}`,
+(t, a) => { heroLive('hh4', t, { look: 0.9, seed: 0.9, bob: 2 }); if (t > W(14, 'crazy')) kick(W(14, 'crazy')); });
+
+shot('r-four', W(14, 'four') - 0.1, 'paper', 'whipL', `
+  ${REFS.map((r, i) => HERO('rf' + i, r, { x: 150 + i * 260, y: 1000 + (i % 2) * 60, s: 0.72, f: { eyes: 'narrow', brows: 'angry', mouth: 'flat' } })).join('')}
+  ${P('rf-n', 540, 480, bigNum('4', 300, '#FFC726'))}`,
+(t, a) => { REFS.forEach((_, i) => { heroLive('rf' + i, t, { look: 0.9, seed: i * 0.3 }); pop('rf' + i, t, a + i * 0.08, 0.25); }); slam('rf-n', t, a + 0.05); });
+
+shot('r-sniff', W(14, 'smelled') - 0.1, 'paper', 'zoom', `
+  ${P('sn-e', 540, 900, envelope('snx'), 1.3)}${P('sn-m', 540, 880, magnifier(200))}`,
+(t, a) => { const k = t - a; set($('sn-m'), { transform: `translate(${(Math.sin(k * 5) * 160).toFixed(1)}px, ${(Math.cos(k * 4) * 60 - 60).toFixed(1)}px)` }); set($('snx-cash'), { transform: 'translateY(-120px)' }); });
+
+shot('r-report', W(14, 'reported') - 0.1, 'paper', 'whipR', `
+  ${P('rp', 540, 860, `<rect x="-380" y="-420" width="760" height="860" rx="20" fill="#E9C98E" stroke="${HINK}" stroke-width="8"/><rect x="-380" y="-470" width="300" height="80" rx="18" fill="#E9C98E" stroke="${HINK}" stroke-width="8"/>
+    <rect x="-300" y="-330" width="380" height="440" rx="6" fill="#FFF" stroke="${HINK}" stroke-width="6" transform="rotate(-4)"/>
+    <g transform="translate(-110 -80) rotate(-4) scale(0.48)">${hero({ id: 'rph', ...HOY, eyes: 'narrow', brows: 'neutral', mouth: 'flat' })}</g>
+    ${[0, 1, 2, 3].map((i) => `<path d="M140,${-250 + i * 80} L${300 - (i % 2) * 60},${-250 + i * 80}" stroke="rgba(40,30,20,0.5)" stroke-width="14" stroke-linecap="round"/>`).join('')}
+    <ellipse id="rp-ring" pathLength="1" cx="-110" cy="-110" rx="240" ry="280" fill="none" stroke="#E8293B" stroke-width="16" stroke-dasharray="1" transform="rotate(-6 -110 -110)"/>`)}`,
+(t, a) => { pop('rp', t, a, 0.25); drawOn('rp-ring', t, a + 0.15, 0.4); sfx('pen', a + 0.15, { dur: 0.4 }); });
+
+shot('r-confess', S(15), 'blue', 'whipD', `${HERO('hh5', HOY, { f: { eyes: 'closed', brows: 'up', mouth: 'frown' } })}`,
+(t, a) => { heroLive('hh5', t, { seed: 0.1, bob: 0.5 }); set($('hh5-head'), { transform: `translateY(${(lerp(0, 30, ease.out(clamp((t - a) / 0.6)))).toFixed(1)}px) rotate(-4deg)` }); });
+
+shot('r-jail', W(15, 'two') - 0.1, 'night', 'zoom', `
+  ${HERO('hh6', HOY, { f: { eyes: 'normal', brows: 'up', mouth: 'frown' } })}
+  <g id="jb-w">${prisonBars('jb')}</g>`,
+(t, a) => { heroLive('hh6', t, { seed: 0.5, lookY: 0.5 }); const p = clamp((t - a - 0.05) / 0.2);
+  $('jb-w').setAttribute('transform', `translate(0 ${lerp(-2000, 0, ease.in(p)).toFixed(1)})`); if (p >= 1) kick(a + 0.25); sfx('clank', a + 0.25); });
+
+shot('r-ban', W(15, 'banned') - 0.1, 'red', 'whipL', `${P('bn-w', 540, 820, whistle(), 1.6)}${P('bn', 540, 820, banSign(300))}`,
+(t, a) => { pop('bn-w', t, a, 0.25); slam('bn', t, a + 0.25); });
+
+shot('r-leader', S(16), 'purple', 'whipR', `
+  ${HERO('hl', ANTE, { f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}
+  ${nameChip('hl-chip', 'GANG LEADER', 'ANTE ŠAPINA', { col: '#C9A8FF' })}`,
+(t, a) => { heroLive('hl', t, { seed: 0.3, look: 0.4 }); pop('hl-chip', t, a + 0.1, 0.3); sfx('pop', a + 0.1); });
+
+shot('r-out', W(16, 'got') - 0.1, 'purple', 'whipU', `
+  ${HERO('hl2', ANTE, { f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}
+  <g id="jo-w">${prisonBars('jo')}</g>`,
+(t, a) => { heroLive('hl2', t, { seed: 0.6 }); const p = ease.in(clamp((t - a - 0.1) / 0.35)); $('jo-w').setAttribute('transform', `translate(0 ${lerp(0, -2000, p).toFixed(1)})`); sfx('clank', a + 0.1); });
+
+const EU = Array.from({ length: 12 }, (_, i) => { const g = -Math.PI / 2 + (i * Math.PI * 2) / 12; return [Math.cos(g) * 360, Math.sin(g) * 360]; });
+shot('r-europe', W(16, 'fixed') - 0.1, 'blue', 'zoom', `
+  <g transform="translate(540 820)">${EU.map(([x, y], i) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g id="eu-s${i}">${star(48, '#FFD23F')}</g><g id="eu-b${i}"><circle r="70" fill="none" stroke="#FF5468" stroke-width="10"/><g transform="scale(0.55)">${bigBall(80)}</g></g></g>`).join('')}
+  <g id="eu-k"><g transform="translate(0 150) scale(0.8)">${chessKing()}</g></g></g>`,
+(t, a) => { pop('eu-k', t, a, 0.25); EU.forEach((_, i) => { const at = a + 0.2 + i * 0.1; set($('eu-s' + i), { opacity: t < at ? 1 : 0 }); pop('eu-b' + i, t, at, 0.2); sfx('pop', at); }); });
+
+// ================= CTA =================
+shot('c-split', S(17), 'gold', 'wipe', `
+  <clipPath id="cs-top"><rect width="1080" height="955"/></clipPath><clipPath id="cs-bot"><rect y="965" width="1080" height="955"/></clipPath>
+  <g clip-path="url(#cs-top)"><rect width="1080" height="960" fill="#C08A22" opacity="0.4"/>${P('cs-e', 540, 560, envelope('csx'), 1.2)}</g>
+  <g clip-path="url(#cs-bot)"><rect y="960" width="1080" height="960" fill="#2152C8" opacity="0.45"/>${P('cs-tv', 540, 1640, plasmaTV('cstv'), 0.62)}</g>
+  <rect y="952" width="1080" height="16" fill="#FFF6D8" style="filter:drop-shadow(0 0 16px #FFE6A0)"/>`,
+(t, a) => { set($('csx-cash'), { transform: 'translateY(-150px)' }); slam('cs-e', t, a + 0.05); slam('cs-tv', t, W(17, 'tv') - 0.05); });
+
+shot('c-choice', W(17, 'would') - 0.1, 'blue', 'whipL', `
+  ${HERO('hh7', HOY, { f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}
+  ${P('ch-n', 200, 520, crossBadge(120))}${P('ch-y', 880, 520, checkBadge(120))}`,
+(t, a) => { heroLive('hh7', t, { look: 0, seed: 0.2 }); slam('ch-n', t, W(17, 'no') - 0.05); pop('ch-y', t, a + 0.1, 0.25); });
+
+shot('c-drop', W(17, 'tell') - 0.1, 'purple', 'whipD', `
+  ${P('dp', 540, 700, phone([{ id: 'dc0', text: 'Easy no', col: '#6FD3FF' }, { id: 'dc1', text: 'Keep the TV', col: '#FFC726' }, { id: 'dc2', text: 'Snitch refs', col: '#FF6B7A' }]), 0.95)}
+  ${P('dp-a', 540, 1250, `<path d="M-60,-80 L60,-80 L60,0 L110,0 L0,110 L-110,0 L-60,0 Z" fill="#FFC726" stroke="${HINK}" stroke-width="7" stroke-linejoin="round"/>`)}`,
+(t, a) => { pop('dp', t, a, 0.3); [0, 1, 2].forEach((i) => { pop(`dc${i}-in`, t, a + 0.1 + i * 0.12, 0.25); sfx('pop', a + 0.1 + i * 0.12); });
+  pop('dp-a', t, a + 0.2, 0.3, `translateY(${(Math.abs(Math.sin(t * 6)) * 30).toFixed(1)}px)`); });
+
+// ---------- mount ----------
+SH.sort((x, y) => x.at - y.at);
+const SCORE = [['intro', 0], ['build', S(5)], ['drop', W(7, 'then')], ['stop', S(14)], ['tension', W(14, 'four')], ['outro', S(16)], ['end', TL.duration]];
+F = flow($('svg'), SH);
+const KC = { y: '#FFD84A', n: '#5FD8FF', r: '#FF5468', g: '#FFB52E' };
+const caption = makeCaptions2($('captions'), TL, { colors: {
+  hoyzer: KC.y, "hoyzer's": KC.y, robert: KC.y, paderborn: KC.y, hamburg: KC.y, "hamburg's": KC.y, king: KC.y, croatian: KC.y,
+  two: KC.n, thousand: KC.n, four: KC.n, 'two nil': KC.n, 'four two': KC.n, 'twenty four': KC.n, 'sixty seven': KC.n, euros: KC.n, million: KC.n, millions: KC.n, five: KC.n, years: KC.n, months: KC.n,
+  defeat: KC.r, gang: KC.r, "gang's": KC.r, dive: KC.r, red: KC.r, card: KC.r, penalty: KC.r, crazy: KC.r, prison: KC.r, banned: KC.r, fixed: KC.r, knocked: KC.r, betting: KC.r,
+  cup: KC.y, won: KC.g, plasma: KC.g, tv: KC.g, cut: KC.g, reported: KC.g, confessed: KC.g,
+} });
+
+window.renderFrame = (t) => {
+  F.frame(t);
+  SCORE.forEach(([part, at]) => sfx('section', at, { part }));
+  caption(t);
+};
+window.collectCues = () => collectCues(window.renderFrame, TL.duration, 30);
+window.SHOTS = SH.map((s) => [s.id, +s.at.toFixed(2)]);
+window.READY = document.fonts.ready.then(() => window.renderFrame(0));
+</script>
+</body>
+</html>

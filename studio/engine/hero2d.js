@@ -5,8 +5,8 @@
 // hero({ id, skin, hair, hairColor, eyeColor, eyes, brows, mouth, beard, age, kit, badge })
 //   eyes:  normal | wide | narrow | closed          brows: angry | neutral | up
 //   mouth: flat | smile | grin | smirk | open | grit | frown | shout
-//   hair:  crop | fade | hightop | locs | recede | bald
-//   kit:   { c1 shirt, c2 trim, type: 'shirt' | 'keeper' | 'jacket' }
+//   hair:  crop | fade | hightop | locs | recede | bald | spiky | slick
+//   kit:   { c1 shirt, c2 trim, type: 'shirt' | 'keeper' | 'jacket' | 'ref' (collared shirt, two chest pockets) | 'suit' (shirt + tie under a jacket) }
 // Animatable inner groups: `${id}-head` (tilt/bob), `${id}-eyes` (blink: scaleY), `${id}-irisL/R` (look: translate)
 
 export const HINK = '#15121C';
@@ -87,6 +87,10 @@ function hairFront(kind, c) {
     case 'locs': return `<path d="M-160,-30 C-172,-190 -96,-266 0,-266 C96,-266 172,-190 160,-30 C150,-96 134,-138 104,-160 C60,-150 30,-182 0,-170 C-30,-182 -60,-150 -104,-160 C-134,-138 -150,-96 -160,-30 Z" fill="${c}" class="hl"/>
       ${[-90, -40, 20, 70].map((x) => `<path d="M${x},-250 C${x + 6},-220 ${x + 4},-196 ${x - 4},-170" ${hi} style="stroke-width:6"/>`).join('')}`;
     case 'recede': return `<path d="M-160,-40 C-172,-190 -96,-258 0,-258 C96,-258 172,-190 160,-40 C152,-110 140,-150 120,-172 C80,-150 40,-198 0,-198 C-40,-198 -80,-150 -120,-172 C-140,-150 -152,-110 -160,-40 Z" fill="${c}" class="hl"/>`;
+    case 'spiky': return `<path d="M-158,-60 C-168,-160 -120,-230 -60,-250 L-40,-290 L-10,-252 L20,-296 L44,-250 L84,-282 L90,-236 C140,-214 170,-150 158,-60 C150,-112 136,-146 108,-164 C60,-150 20,-176 -20,-160 C-60,-176 -90,-150 -112,-160 C-136,-140 -150,-108 -158,-60 Z" fill="${c}" class="hl"/>
+      <path d="M-70,-226 C-30,-240 20,-242 70,-226" ${hi}/>`;
+    case 'slick': return `<path d="M-158,-50 C-170,-196 -96,-262 10,-262 C110,-262 170,-196 158,-50 C150,-110 132,-150 100,-170 C40,-196 -40,-150 -110,-168 C-136,-146 -150,-106 -158,-50 Z" fill="${c}" class="hl"/>
+      ${[-60, -10, 40].map((x) => `<path d="M${x},-176 C${x + 30},-210 ${x + 70},-236 ${x + 110},-238" ${hi} style="stroke-width:6"/>`).join('')}`;
     case 'bald': return `<path d="M-80,-200 C-40,-222 30,-224 70,-206" stroke="rgba(255,255,255,0.3)" stroke-width="12" fill="none" stroke-linecap="round"/>`;
     default: return '';
   }
@@ -116,7 +120,17 @@ function torso(id, o) {
   const sleeveTrim = `<path d="M-330,420 C-290,370 -240,330 -190,312" stroke="${k.c2}" stroke-width="16" fill="none" stroke-linecap="round"/>
     <path d="M330,420 C290,370 240,330 190,312" stroke="${k.c2}" stroke-width="16" fill="none" stroke-linecap="round"/>`;
   let collar;
-  if (k.type === 'jacket') {
+  if (k.type === 'ref') {
+    collar = `<path d="M-96,250 L0,330 L96,250 L120,300 L40,372 L0,334 L-40,372 L-120,300 Z" fill="${k.c2}" class="hl-t"/>
+      <path d="M0,334 L0,1200" stroke="rgba(0,0,0,0.35)" stroke-width="6"/>
+      ${[0, 1, 2].map((i) => `<circle cx="0" cy="${420 + i * 80}" r="9" fill="${k.c2}"/>`).join('')}
+      <path d="M-250,430 L-130,430 M130,430 L250,430" stroke="rgba(255,255,255,0.35)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-330,420 C-290,370 -240,330 -190,312 M330,420 C290,370 240,330 190,312" stroke="${k.c2}" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.9"/>`;
+  } else if (k.type === 'suit') {
+    collar = `<path d="M-80,254 L0,320 L80,254 L70,1200 L-70,1200 Z" fill="#F4F1EA"/>
+      <path d="M-22,312 L22,312 L30,500 L0,560 L-30,500 Z" fill="${k.c2}" class="hl-t"/><path d="M-18,300 L18,300 L22,330 L-22,330 Z" fill="${k.c2}" class="hl-t"/>
+      <path d="M-84,250 L-150,300 L-70,560 L-40,1200 M84,250 L150,300 L70,560 L40,1200" fill="none" class="hl"/>`;
+  } else if (k.type === 'jacket') {
     collar = `<path d="M-120,262 L-60,250 L0,300 L60,250 L120,262 L110,340 L0,330 L-110,340 Z" fill="${k.c1}" class="hl-t"/>
       <path d="M0,330 L0,1200" stroke="${k.c2}" stroke-width="10"/>
       <path d="M-150,460 L-60,460" stroke="${k.c2}" stroke-width="8" stroke-linecap="round"/>`;
@@ -129,7 +143,7 @@ function torso(id, o) {
   return `
     <clipPath id="${id}-tc"><path d="${TORSO}"/></clipPath>
     <path d="${TORSO}" fill="${k.c1}"/>
-    <g clip-path="url(#${id}-tc)">${shade}${k.type === 'keeper' ? `<path d="M-440,560 L440,560 L440,620 L-440,620 Z" fill="${k.c2}" opacity="0.9"/>` : sleeveTrim}</g>
+    <g clip-path="url(#${id}-tc)">${shade}${k.type === 'keeper' ? `<path d="M-440,560 L440,560 L440,620 L-440,620 Z" fill="${k.c2}" opacity="0.9"/>` : k.type === 'ref' || k.type === 'suit' ? '' : sleeveTrim}</g>
     <path d="${TORSO}" fill="none" class="hl"/>
     ${collar}${badge}`;
 }

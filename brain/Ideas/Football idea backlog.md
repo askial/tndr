@@ -50,7 +50,7 @@ User: "I want our storylines to be more exciting. Things that people watch are u
 | M2 | Bahrain played Togo's national team. It wasn't Togo's national team (2010) | Fake squad, bettors, unbelievable | 🔎 |
 | M3 | Marseille bribed a rival and the cash was dug up in a garden (1993) | Champions League winners stripped of their title, owner jailed | 🔎 |
 | M4 | Arsenal's title-winning manager sacked for a £425,000 "bung" (George Graham, 1995) | Brown envelopes, a famous club, a ban | 🔎 |
-| M5 | A German referee fixed matches for a gambling gang (Hoyzer, 2005) | The ref is the villain, a World Cup at home months away | 🔎 |
+| M5 | A German referee fixed matches for a gambling gang (Hoyzer, 2005) | The ref is the villain, a World Cup at home months away | ✅ made: [[005 The referee who sold matches]] |
 | M6 | The man who fixed football friendlies around the world (Perumal) | Fake friendlies, bought referees, an international manhunt | 🔎 |
 | M7 | Leeds United "lived the dream", leasing goldfish for the office, then crashed (2000s) | Big money to ruin, funny details | 🔎 |
 | M8 | 1915: Man United and Liverpool players fixed a match and bet on 2–0 | 110 years old, two giant clubs | 🔎 |

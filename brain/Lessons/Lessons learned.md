@@ -6,6 +6,7 @@ tags: [lessons]
 > Claude: read this before every video. Add a dated bullet whenever something breaks, the user gives feedback, or a trick works. Keep it short; promote repeated lessons into the [[Explainer style guide]] or [[Script formula]].
 
 ## Engine / technical
+- 2026-12-16: Wikimedia returned 429 for the Paderborn crest five times over ~4 minutes, while HSV came first try. Keep a stylised crest fallback in the scene (`crest()` in 005) so a missing logo never blocks a render.
 - 2026-12-15: GitHub refuses files over 100 MB. The 004 4K render at CRF 18 was 148 MB, so showcase copies are re-encoded at `-b:v 10500k -preset slow` (~80 MB for 62 s, no visible loss). FLOW 4K renders run at ~1.3 fps (~23 min) because of the whip blur filters and grain.
 - 2026-12-15: espeak (inside Kokoro) says "Grenada" like the Spanish city. Check any place name with `Tokenizer().phonemize()`, and add respellings to `PRONOUNCE` in `voice_kokoro.py` (captions are unaffected).
 - 2026-12-15: Whisper heard "in either net" as "ethernet". Avoid phrases that blur into one word, and always transcribe the voice.
@@ -44,6 +45,8 @@ tags: [lessons]
 - 2026-12-14: SVG `<image>` inside `display:none` shots may not load before the frame is shot. Inline logos as data URIs and `decode()` them before `READY`.
 
 ## Visual / editorial
+- 2026-12-16: Scandal videos: say only what courts or the governing body found. Leave out disputed twists (Zwayer's €300 is denied) and anyone never charged. Props must not invent figures (a betting slip showed a made-up stake, now "€€€").
+- 2026-12-16: A rotated hero bust is a quick cartoon "dive". Rotate so the head leads the motion (+78° for left-to-right) and scale it ≤ 0.8, or it fills the card.
 - 2026-12-15 (user feedback on 004): the Caribbean Cup trophy went off the top of the screen. `trophy()` is drawn upwards from its **base** (y 0 to −300), so place it by the base: at scale s the top is at y − 300·s. Check props' origins before scaling them up.
 - 2026-12-15: hero2d busts: the eyes need ≥ 20 px of gap at the nose. Narrow/angry lash lines that meet look like glasses.
 - 2026-12-15: Gold props on a gold background vanish. Give them a glow and more size, or change the card's theme.

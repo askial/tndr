@@ -32,12 +32,13 @@ export function flag(kind) {
 }
 
 // HERO PROP: the match scoreboard. Scene sets text of #id-h, #id-a, #id-clk.
-export function scoreboard(id, { home = 'BAR', away = 'GRN', fh = 'BAR', fa = 'GRN' } = {}) {
+export function scoreboard(id, { home = 'BAR', away = 'GRN', fh = 'BAR', fa = 'GRN', lh = '', la = '' } = {}) {
+  // lh/la: optional crest markup (drawn in a 126 x 126 box) instead of flags
   return `<g id="${id}">
     <rect x="-450" y="-170" width="900" height="340" rx="40" fill="#0E1020" ${ol}/>
     <rect x="-430" y="-150" width="860" height="300" rx="28" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
-    <g transform="translate(-400 -120) scale(0.42)">${flag(fh)}</g>
-    <g transform="translate(274 -120) scale(0.42)">${flag(fa)}</g>
+    ${lh ? `<g transform="translate(-400 -140)">${lh}</g>` : `<g transform="translate(-400 -120) scale(0.42)">${flag(fh)}</g>`}
+    ${la ? `<g transform="translate(274 -140)">${la}</g>` : `<g transform="translate(274 -120) scale(0.42)">${flag(fa)}</g>`}
     <text x="-337" y="60" text-anchor="middle" style="font:900 62px Inter,sans-serif" fill="#FFFFFF">${home}</text>
     <text x="337" y="60" text-anchor="middle" style="font:900 62px Inter,sans-serif" fill="#FFFFFF">${away}</text>
     <rect x="-220" y="-120" width="190" height="240" rx="24" fill="#1C2036" ${olt}/>
@@ -154,3 +155,75 @@ export const qmark = (size = 420, fill = '#FFFFFF') =>
   `<text y="${size * 0.36}" text-anchor="middle" style="font:900 ${size}px Inter,sans-serif;paint-order:stroke;stroke:${HINK};stroke-width:${size * 0.06}px;stroke-linejoin:round" fill="${fill}">?</text>`;
 export const bigNum = (txt, size = 300, fill = '#FFFFFF') =>
   `<text y="${size * 0.36}" text-anchor="middle" style="font:900 ${size}px Inter,sans-serif;paint-order:stroke;stroke:${HINK};stroke-width:${size * 0.05}px;stroke-linejoin:round" fill="${fill}">${txt}</text>`;
+
+// ---------- money + scandal props (005) ----------
+const NOTE = '#7FC98B', NOTE_D = '#3E8A52';
+// one banknote, 360 x 180, centred
+export const banknote = (v = '500', c = NOTE, d = NOTE_D) =>
+  `<rect x="-180" y="-90" width="360" height="180" rx="16" fill="${c}" ${ol}/><rect x="-158" y="-68" width="316" height="136" rx="10" fill="none" stroke="${d}" stroke-width="5"/>
+   <circle r="48" fill="${d}" opacity="0.35"/><text y="20" text-anchor="middle" style="font:900 60px Inter,sans-serif" fill="${d}">€</text>
+   <text x="-122" y="-26" text-anchor="middle" style="font:900 34px Inter,sans-serif" fill="${d}">${v}</text><text x="122" y="52" text-anchor="middle" style="font:900 34px Inter,sans-serif" fill="${d}">${v}</text>`;
+// a banded stack of notes; n layers drawn bottom up
+export function cashStack(n = 6) {
+  let o = '';
+  for (let i = 0; i < n; i++) o += `<g transform="translate(${(i % 2) * 6 - 3} ${-i * 22})"><rect x="-180" y="-60" width="360" height="120" rx="14" fill="${i % 2 ? NOTE : '#8ED39A'}" ${ol}/></g>`;
+  const top = -(n - 1) * 22;
+  return `${o}<g transform="translate(0 ${top})"><rect x="-180" y="-60" width="360" height="120" rx="14" fill="${NOTE}" ${ol}/><circle r="36" fill="${NOTE_D}" opacity="0.35"/>
+    <text y="16" text-anchor="middle" style="font:900 46px Inter,sans-serif" fill="${NOTE_D}">€</text></g>
+    <rect x="-40" y="${top - 64}" width="80" height="${(n - 1) * 22 + 128}" fill="#E9D7A8" ${olt}/>`;
+}
+// brown envelope with cash poking out; #id-flap can be rotated open
+export function envelope(id) {
+  return `<g id="${id}"><g transform="translate(0 -40)"><g id="${id}-cash">${banknote('500')}</g></g>
+    <rect x="-230" y="-140" width="460" height="300" rx="18" fill="#C8955A" ${ol}/>
+    <path d="M-230,160 L0,10 L230,160" fill="none" stroke="rgba(80,40,10,0.35)" stroke-width="7"/>
+    <g id="${id}-flap"><path d="M-230,-140 L0,40 L230,-140 Z" fill="#B6824A" ${ol}/></g></g>`;
+}
+// betting slip; scene fills #id-l0..2 text and #id-win
+export function betSlip(id, lines = ['PADERBORN WIN', 'ODDS', '']) {
+  return `<g id="${id}"><path d="M-220,-330 L220,-330 L220,300 ${Array.from({ length: 11 }, (_, i) => `L${220 - i * 44 - 22},${i % 2 ? 300 : 330}`).join(' ')} L-220,300 Z" fill="#FFFDF4" ${ol}/>
+    <rect x="-220" y="-330" width="440" height="90" fill="#E8293B" ${olt}/><text y="-268" text-anchor="middle" style="font:900 50px Inter,sans-serif" fill="#FFFFFF">BET</text>
+    ${lines.map((l, i) => `<text id="${id}-l${i}" x="-180" y="${-160 + i * 90}" style="font:800 44px 'Courier New',monospace" fill="${HINK}">${l}</text>`).join('')}
+    <path d="M-180,120 L180,120" stroke="${HINK}" stroke-width="4" stroke-dasharray="14 10"/>
+    <text id="${id}-win" x="180" y="220" text-anchor="end" style="font:900 72px Inter,sans-serif" fill="#2FBF6B"></text></g>`;
+}
+// flat-screen TV; #id-screen is the screen fill group
+export function plasmaTV(id) {
+  return `<g id="${id}"><rect x="-400" y="-250" width="800" height="470" rx="26" fill="#1A1C24" ${ol}/>
+    <g id="${id}-screen"><rect x="-370" y="-222" width="740" height="414" rx="10" fill="#2E5BD8"/>
+    <path d="M-370,-222 L-120,-222 L-370,120 Z" fill="rgba(255,255,255,0.12)"/></g>
+    <path d="M-60,220 L60,220 L100,320 L-100,320 Z" fill="#2A2D38" ${ol}/><rect x="-220" y="310" width="440" height="40" rx="14" fill="#2A2D38" ${ol}/></g>`;
+}
+// referee card held up (rotate the parent)
+export const refCard = (col = '#E8293B') => `<rect x="-110" y="-160" width="220" height="320" rx="22" fill="${col}" ${ol}/><path d="M-80,-130 L-80,40" stroke="rgba(255,255,255,0.35)" stroke-width="18" stroke-linecap="round"/>`;
+export const whistle = () =>
+  `<path d="M-150,-60 L60,-60 A90,90 0 1 1 60,110 L-60,110 L-150,30 Z" fill="#C9CED8" ${ol}/><circle cx="60" cy="25" r="40" fill="#8A909E" ${olt}/><rect x="-170" y="-80" width="60" height="70" rx="12" fill="#C9CED8" ${ol}/>`;
+// prison bars across the whole card (1080 x 1920 space)
+export const prisonBars = (id) =>
+  `<g id="${id}">${Array.from({ length: 7 }, (_, i) => `<rect x="${60 + i * 160}" y="-40" width="44" height="2000" rx="18" fill="#5A606E" ${ol}/><rect x="${70 + i * 160}" y="-40" width="10" height="2000" fill="rgba(255,255,255,0.25)"/>`).join('')}
+   <rect x="-20" y="300" width="1120" height="50" rx="18" fill="#5A606E" ${ol}/><rect x="-20" y="1500" width="1120" height="50" rx="18" fill="#5A606E" ${ol}/></g>`;
+// chess king piece (the Café King), base at y=0, ~360 tall
+export const chessKing = (fill = '#15121C', hi = '#FFD23F') =>
+  `<path d="M-130,0 L130,0 L110,-50 L-110,-50 Z" fill="${fill}" ${ol} style="stroke:${hi}"/>
+   <path d="M-80,-50 C-70,-140 -60,-200 -90,-230 L90,-230 C60,-200 70,-140 80,-50 Z" fill="${fill}" ${ol} style="stroke:${hi}"/>
+   <path d="M-100,-230 L100,-230 L80,-270 L-80,-270 Z" fill="${fill}" ${ol} style="stroke:${hi}"/>
+   <path d="M-14,-270 L14,-270 L14,-300 L36,-300 L36,-326 L14,-326 L14,-350 L-14,-350 L-14,-326 L-36,-326 L-36,-300 L-14,-300 Z" fill="${hi}" ${olt}/>`;
+// magnifying glass, lens centred at 0,0
+export const magnifier = (r = 150) =>
+  `<g transform="rotate(40)"><rect x="-26" y="${r}" width="52" height="${r * 1.4}" rx="22" fill="#6A3E1E" ${ol}/></g>
+   <circle r="${r}" fill="rgba(180,230,255,0.25)" stroke="${HINK}" stroke-width="${r * 0.16}"/><circle r="${r}" fill="none" stroke="#C9CED8" stroke-width="${r * 0.09}"/>
+   <path d="M${-r * 0.5},${-r * 0.3} A${r * 0.6},${r * 0.6} 0 0 1 ${-r * 0.1},${-r * 0.62}" stroke="rgba(255,255,255,0.7)" stroke-width="${r * 0.08}" fill="none" stroke-linecap="round"/>`;
+// RECURRING DIAGRAM idea: three nodes on a loop with arrows (money loop). Scene draws arrows with drawOn on #id-a0..2.
+export function moneyLoop(id, nodes) {
+  const R = 300, pos = nodes.map((_, i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / nodes.length; return [Math.cos(a) * R, Math.sin(a) * R]; });
+  const arrows = pos.map((p, i) => {
+    const q = pos[(i + 1) % pos.length];
+    const a0 = Math.atan2(p[1], p[0]) + 0.42, a1 = Math.atan2(q[1], q[0]) - 0.42 + (i === pos.length - 1 ? Math.PI * 2 : 0);
+    const x0 = Math.cos(a0) * R, y0 = Math.sin(a0) * R, x1 = Math.cos(a1) * R, y1 = Math.sin(a1) * R;
+    return `<path id="${id}-a${i}" pathLength="1" d="M${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}" fill="none" stroke="#FFD23F" stroke-width="16" stroke-linecap="round" stroke-dasharray="1" marker-end="url(#${id}-ah)"/>`;
+  }).join('');
+  return `<g id="${id}"><defs><marker id="${id}-ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#FFD23F"/></marker></defs>
+    <circle r="${R}" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="4" stroke-dasharray="10 16"/>${arrows}
+    ${nodes.map((n, i) => `<g transform="translate(${pos[i][0].toFixed(1)} ${pos[i][1].toFixed(1)})"><g id="${id}-n${i}"><circle r="130" fill="#1C2036" ${ol} style="stroke:#FFD23F;stroke-width:8"/>${n}</g></g>`).join('')}
+    <g id="${id}-mid"></g></g>`;
+}

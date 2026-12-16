@@ -22,7 +22,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("video_dir", type=Path)
 ap.add_argument("--bpm", type=float, default=120)
 ap.add_argument("--seed", type=int, default=3)
-ap.add_argument("--flavor", default="", help="steelpan: Caribbean steel-pan arpeggios + melody (island stories)")
+ap.add_argument("--flavor", default="", help="steelpan: Caribbean steel-pan arpeggios + melody (island stories); heist: noir pluck bass, snaps, muted brass (scandals, crime)")
 a = ap.parse_args()
 
 SR = 44100
@@ -109,6 +109,21 @@ def steelpan(m, sec=0.5, g=1.0):
          + 0.22 * np.sin(2 * np.pi * 3.01 * f * u) * np.exp(-u * 14) + 0.08 * np.sin(2 * np.pi * 4.2 * f * u) * np.exp(-u * 30))
     x[:int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))
     return x * g
+_PL = {}
+def pluck(m, sec=0.5, g=1.0):  # Karplus-Strong string (heist flavor), cached per note
+    k = (m, round(sec, 3))
+    if k not in _PL: _PL[k] = _pluck(m, sec)
+    return _PL[k] * g
+def _pluck(m, sec):
+    f = midi(m); n = int(sec * SR); L = max(2, int(SR / f)); buf = list(R.uniform(-1, 1, L)); out = np.zeros(n)
+    for i in range(n):
+        v = buf[i % L]; out[i] = v; buf[i % L] = 0.5 * (v + buf[(i + 1) % L]) * 0.996
+    return lp(out, 2600)
+def snap(g=1.0): return bp(noise(0.06), 1800, 5200) * np.exp(-T(0.06) * 90) * g
+def brass(m, sec=0.3, g=1.0):  # muted trumpet: saw through a nasal band
+    x = supersaw(midi(m), sec, n=3, det=0.004)
+    return bp(x, 700, 2600) * adsr(len(x), 0.02, 0.08) * g
+HEIST_BASS = (0, 3, 7, 10, 12, 10, 7, 3)
 def shaker(g=1.0): return hp(noise(0.05), 5000) * np.exp(-T(0.05) * 70) * g
 PAN_RHY = (0, 3, 4, 6)  # calypso/soca syncopation on the eighth grid
 
@@ -141,6 +156,9 @@ def render_section(buf, start, end, kind):
             add(buf, hat(0.22 if s % 2 else 0.12), t)
             if s in (0, 3, 6): add(buf, bass(root, STEP * 1.6, 0.2), t)
             if a.flavor == "steelpan" and s in PAN_RHY: add(buf, steelpan(ch[(s + b) % 3] + 12, 0.45), t, 0.2)
+            if a.flavor == "heist":
+                add(buf, pluck(root - 12 + HEIST_BASS[s], STEP * 1.5), t, 0.5)
+                if s in (2, 6): add(buf, snap(0.6), t)
         elif kind == "build":  # four-on-the-floor + snare roll that speeds up
             if s % 2 == 0: add(buf, kick(0.35 + 0.25 * p), t)
             add(buf, bass(root, STEP * 0.9, 0.2), t)
@@ -159,6 +177,11 @@ def render_section(buf, start, end, kind):
                 add(buf, shaker(0.25 if s % 2 else 0.12), t); add(buf, shaker(0.1), t + STEP / 2)
                 if s in PAN_RHY: add(buf, steelpan(ch[(b + s) % 3] + 12, 0.45), t, 0.22)
                 if m is not None: add(buf, steelpan(m, 0.6), t, 0.4)
+                continue
+            if a.flavor == "heist":  # crime version: walking pluck bass, snaps, muted brass hits the tune
+                add(buf, pluck(root - 12 + HEIST_BASS[s], STEP * 1.2), t, 0.55)
+                if s in (2, 6): add(buf, snap(0.5), t)
+                if m is not None: add(buf, brass(m, 0.26), t, 0.3)
                 continue
             if m is not None:  # hold until the next note
                 k = 1
@@ -309,6 +332,8 @@ for c in cues:
     elif k == "typing":
         for j in range(int(c["dur"] * 17)): add(fx, tick(), t + j / 17 + R.uniform(0, 0.02), R.uniform(0.18, 0.3))  # typewriter
     elif k == "paper": add(fx, whoosh(0.3, 600, 2500), t, 0.3)
+    elif k == "cash": add(fx, glass() * 0.4, t, 0.4); add(fx, blip(1320), t + 0.04, 0.5); add(fx, blip(1760), t + 0.12, 0.45)
+    elif k == "whistle": add(fx, whistle(0.35), t, 0.3)
     elif k == "buzzer": add(fx, horn(), t, 0.25)
     elif k == "clank": add(fx, clank(), t, 0.7); add(fx, thump(90, 18), t, 0.5)  # ball off the woodwork
     elif k == "reveal": add(fx, rev_cymbal(), t - 1.0, 0.35)  # the name slam on the same frame brings the boom

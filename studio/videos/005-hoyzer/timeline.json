@@ -1,0 +1,1038 @@
+{
+ "duration": 63.55,
+ "voice": "kokoro:am_fenrir@1.1",
+ "sentences": [
+  {
+   "text": "In two thousand four, a referee turned a two-nil lead into a four-two defeat.",
+   "start": 0.25,
+   "end": 4.615
+  },
+  {
+   "text": "And a betting gang made millions.",
+   "start": 4.715,
+   "end": 6.186
+  },
+  {
+   "text": "Can you guess how? Comment it before I tell you.",
+   "start": 6.286,
+   "end": 8.456
+  },
+  {
+   "text": "Meet Robert Hoyzer. Twenty-four years old. A rising German referee.",
+   "start": 8.556,
+   "end": 12.609
+  },
+  {
+   "text": "At a Berlin betting caf\u00e9 called the Caf\u00e9 King, he met three Croatian brothers.",
+   "start": 12.709,
+   "end": 17.248
+  },
+  {
+   "text": "They were betting big on football. On games Hoyzer was refereeing.",
+   "start": 17.348,
+   "end": 20.836
+  },
+  {
+   "text": "August two thousand four. The German Cup. Little Paderborn against giants Hamburg.",
+   "start": 20.936,
+   "end": 25.714
+  },
+  {
+   "text": "Hamburg led two-nil. Then Hoyzer went to work.",
+   "start": 25.814,
+   "end": 28.245
+  },
+  {
+   "text": "A penalty for Paderborn, after an obvious dive.",
+   "start": 28.345,
+   "end": 31.088
+  },
+  {
+   "text": "A red card for Hamburg's star striker.",
+   "start": 31.189,
+   "end": 33.317
+  },
+  {
+   "text": "Then another penalty.",
+   "start": 33.417,
+   "end": 34.413
+  },
+  {
+   "text": "Paderborn won four-two. Hamburg were knocked out.",
+   "start": 34.513,
+   "end": 37.201
+  },
+  {
+   "text": "Hoyzer's cut, over several matches? About sixty-seven thousand euros. And a plasma TV.",
+   "start": 37.301,
+   "end": 42.638
+  },
+  {
+   "text": "The gang took the bookmakers for almost two million.",
+   "start": 42.738,
+   "end": 45.165
+  },
+  {
+   "text": "But here's the crazy part. Four of his fellow referees smelled it, and reported him.",
+   "start": 45.265,
+   "end": 49.766
+  },
+  {
+   "text": "Hoyzer confessed. Two years and five months in prison. Banned from football for life.",
+   "start": 49.866,
+   "end": 54.57
+  },
+  {
+   "text": "And the gang's leader? He got out, and fixed matches all over Europe.",
+   "start": 54.67,
+   "end": 58.234
+  },
+  {
+   "text": "Sixty-seven thousand euros and a TV. Would you have said no? Tell me below.",
+   "start": 58.334,
+   "end": 62.854
+  }
+ ],
+ "words": [
+  {
+   "word": "In",
+   "start": 0.25,
+   "end": 0.33
+  },
+  {
+   "word": "two",
+   "start": 0.33,
+   "end": 1.13
+  },
+  {
+   "word": "thousand",
+   "start": 1.47,
+   "end": 1.53
+  },
+  {
+   "word": "four,",
+   "start": 1.53,
+   "end": 1.87
+  },
+  {
+   "word": "a",
+   "start": 1.87,
+   "end": 2.31
+  },
+  {
+   "word": "referee",
+   "start": 2.31,
+   "end": 2.43
+  },
+  {
+   "word": "turned",
+   "start": 2.43,
+   "end": 2.61
+  },
+  {
+   "word": "a",
+   "start": 2.61,
+   "end": 2.83
+  },
+  {
+   "word": "two-nil",
+   "start": 2.83,
+   "end": 3.11
+  },
+  {
+   "word": "lead",
+   "start": 3.11,
+   "end": 3.41
+  },
+  {
+   "word": "into",
+   "start": 3.41,
+   "end": 3.55
+  },
+  {
+   "word": "a",
+   "start": 3.55,
+   "end": 3.75
+  },
+  {
+   "word": "four-two",
+   "start": 3.75,
+   "end": 4.07
+  },
+  {
+   "word": "defeat.",
+   "start": 4.07,
+   "end": 4.33
+  },
+  {
+   "word": "And",
+   "start": 4.715,
+   "end": 4.795
+  },
+  {
+   "word": "a",
+   "start": 4.795,
+   "end": 4.815
+  },
+  {
+   "word": "betting",
+   "start": 4.815,
+   "end": 5.035
+  },
+  {
+   "word": "gang",
+   "start": 5.035,
+   "end": 5.315
+  },
+  {
+   "word": "made",
+   "start": 5.315,
+   "end": 5.535
+  },
+  {
+   "word": "millions.",
+   "start": 5.535,
+   "end": 5.795
+  },
+  {
+   "word": "Can",
+   "start": 6.286,
+   "end": 6.386
+  },
+  {
+   "word": "you",
+   "start": 6.386,
+   "end": 6.466
+  },
+  {
+   "word": "guess",
+   "start": 6.466,
+   "end": 6.646
+  },
+  {
+   "word": "how?",
+   "start": 6.646,
+   "end": 6.886
+  },
+  {
+   "word": "Comment",
+   "start": 7.126,
+   "end": 7.386
+  },
+  {
+   "word": "it",
+   "start": 7.386,
+   "end": 7.506
+  },
+  {
+   "word": "before",
+   "start": 7.506,
+   "end": 7.686
+  },
+  {
+   "word": "I",
+   "start": 7.686,
+   "end": 7.866
+  },
+  {
+   "word": "tell",
+   "start": 7.866,
+   "end": 8.066
+  },
+  {
+   "word": "you.",
+   "start": 8.066,
+   "end": 8.286
+  },
+  {
+   "word": "Meet",
+   "start": 8.556,
+   "end": 8.676
+  },
+  {
+   "word": "Robert",
+   "start": 8.676,
+   "end": 9.016
+  },
+  {
+   "word": "Hoyzer.",
+   "start": 9.016,
+   "end": 9.476
+  },
+  {
+   "word": "Twenty-four",
+   "start": 9.736,
+   "end": 10.096
+  },
+  {
+   "word": "years",
+   "start": 10.096,
+   "end": 10.396
+  },
+  {
+   "word": "old.",
+   "start": 10.396,
+   "end": 10.716
+  },
+  {
+   "word": "A",
+   "start": 10.996,
+   "end": 11.036
+  },
+  {
+   "word": "rising",
+   "start": 11.036,
+   "end": 11.356
+  },
+  {
+   "word": "German",
+   "start": 11.356,
+   "end": 11.816
+  },
+  {
+   "word": "referee.",
+   "start": 11.816,
+   "end": 12.176
+  },
+  {
+   "word": "At",
+   "start": 12.709,
+   "end": 12.789
+  },
+  {
+   "word": "a",
+   "start": 12.789,
+   "end": 12.829
+  },
+  {
+   "word": "Berlin",
+   "start": 12.829,
+   "end": 13.029
+  },
+  {
+   "word": "betting",
+   "start": 13.029,
+   "end": 13.489
+  },
+  {
+   "word": "caf\u00e9",
+   "start": 13.489,
+   "end": 13.949
+  },
+  {
+   "word": "called",
+   "start": 13.949,
+   "end": 14.329
+  },
+  {
+   "word": "the",
+   "start": 14.329,
+   "end": 14.469
+  },
+  {
+   "word": "Caf\u00e9",
+   "start": 14.469,
+   "end": 14.689
+  },
+  {
+   "word": "King,",
+   "start": 14.689,
+   "end": 15.069
+  },
+  {
+   "word": "he",
+   "start": 15.469,
+   "end": 15.529
+  },
+  {
+   "word": "met",
+   "start": 15.529,
+   "end": 15.669
+  },
+  {
+   "word": "three",
+   "start": 15.669,
+   "end": 15.949
+  },
+  {
+   "word": "Croatian",
+   "start": 15.949,
+   "end": 16.229
+  },
+  {
+   "word": "brothers.",
+   "start": 16.229,
+   "end": 16.809
+  },
+  {
+   "word": "They",
+   "start": 17.348,
+   "end": 17.408
+  },
+  {
+   "word": "were",
+   "start": 17.408,
+   "end": 17.488
+  },
+  {
+   "word": "betting",
+   "start": 17.488,
+   "end": 17.728
+  },
+  {
+   "word": "big",
+   "start": 17.728,
+   "end": 18.008
+  },
+  {
+   "word": "on",
+   "start": 18.008,
+   "end": 18.188
+  },
+  {
+   "word": "football.",
+   "start": 18.188,
+   "end": 18.468
+  },
+  {
+   "word": "On",
+   "start": 18.968,
+   "end": 19.088
+  },
+  {
+   "word": "games",
+   "start": 19.088,
+   "end": 19.328
+  },
+  {
+   "word": "Hoyzer",
+   "start": 19.328,
+   "end": 19.848
+  },
+  {
+   "word": "was",
+   "start": 19.848,
+   "end": 20.088
+  },
+  {
+   "word": "refereeing.",
+   "start": 20.088,
+   "end": 20.668
+  },
+  {
+   "word": "August",
+   "start": 20.936,
+   "end": 21.339
+  },
+  {
+   "word": "two",
+   "start": 21.339,
+   "end": 21.569
+  },
+  {
+   "word": "thousand",
+   "start": 21.569,
+   "end": 22.087
+  },
+  {
+   "word": "four.",
+   "start": 22.087,
+   "end": 22.433
+  },
+  {
+   "word": "The",
+   "start": 22.433,
+   "end": 22.663
+  },
+  {
+   "word": "German",
+   "start": 22.663,
+   "end": 23.066
+  },
+  {
+   "word": "Cup.",
+   "start": 23.066,
+   "end": 23.354
+  },
+  {
+   "word": "Little",
+   "start": 23.354,
+   "end": 23.757
+  },
+  {
+   "word": "Paderborn",
+   "start": 23.757,
+   "end": 24.333
+  },
+  {
+   "word": "against",
+   "start": 24.333,
+   "end": 24.793
+  },
+  {
+   "word": "giants",
+   "start": 24.793,
+   "end": 25.196
+  },
+  {
+   "word": "Hamburg.",
+   "start": 25.196,
+   "end": 25.714
+  },
+  {
+   "word": "Hamburg",
+   "start": 25.814,
+   "end": 26.228
+  },
+  {
+   "word": "led",
+   "start": 26.228,
+   "end": 26.435
+  },
+  {
+   "word": "two-nil.",
+   "start": 26.435,
+   "end": 26.9
+  },
+  {
+   "word": "Then",
+   "start": 26.9,
+   "end": 27.159
+  },
+  {
+   "word": "Hoyzer",
+   "start": 27.159,
+   "end": 27.521
+  },
+  {
+   "word": "went",
+   "start": 27.521,
+   "end": 27.779
+  },
+  {
+   "word": "to",
+   "start": 27.779,
+   "end": 27.934
+  },
+  {
+   "word": "work.",
+   "start": 27.934,
+   "end": 28.245
+  },
+  {
+   "word": "A",
+   "start": 28.345,
+   "end": 28.425
+  },
+  {
+   "word": "penalty",
+   "start": 28.425,
+   "end": 28.665
+  },
+  {
+   "word": "for",
+   "start": 28.665,
+   "end": 28.925
+  },
+  {
+   "word": "Paderborn,",
+   "start": 28.925,
+   "end": 29.445
+  },
+  {
+   "word": "after",
+   "start": 29.445,
+   "end": 29.885
+  },
+  {
+   "word": "an",
+   "start": 29.885,
+   "end": 30.045
+  },
+  {
+   "word": "obvious",
+   "start": 30.045,
+   "end": 30.345
+  },
+  {
+   "word": "dive.",
+   "start": 30.345,
+   "end": 30.725
+  },
+  {
+   "word": "A",
+   "start": 31.189,
+   "end": 31.298
+  },
+  {
+   "word": "red",
+   "start": 31.298,
+   "end": 31.516
+  },
+  {
+   "word": "card",
+   "start": 31.516,
+   "end": 31.789
+  },
+  {
+   "word": "for",
+   "start": 31.789,
+   "end": 32.007
+  },
+  {
+   "word": "Hamburg's",
+   "start": 32.007,
+   "end": 32.553
+  },
+  {
+   "word": "star",
+   "start": 32.553,
+   "end": 32.826
+  },
+  {
+   "word": "striker.",
+   "start": 32.826,
+   "end": 33.317
+  },
+  {
+   "word": "Then",
+   "start": 33.417,
+   "end": 33.497
+  },
+  {
+   "word": "another",
+   "start": 33.497,
+   "end": 33.697
+  },
+  {
+   "word": "penalty.",
+   "start": 33.697,
+   "end": 34.037
+  },
+  {
+   "word": "Paderborn",
+   "start": 34.513,
+   "end": 35.05
+  },
+  {
+   "word": "won",
+   "start": 35.05,
+   "end": 35.265
+  },
+  {
+   "word": "four-two.",
+   "start": 35.265,
+   "end": 35.803
+  },
+  {
+   "word": "Hamburg",
+   "start": 35.803,
+   "end": 36.233
+  },
+  {
+   "word": "were",
+   "start": 36.233,
+   "end": 36.502
+  },
+  {
+   "word": "knocked",
+   "start": 36.502,
+   "end": 36.932
+  },
+  {
+   "word": "out.",
+   "start": 36.932,
+   "end": 37.201
+  },
+  {
+   "word": "Hoyzer's",
+   "start": 37.301,
+   "end": 37.641
+  },
+  {
+   "word": "cut,",
+   "start": 37.641,
+   "end": 37.901
+  },
+  {
+   "word": "over",
+   "start": 37.901,
+   "end": 38.181
+  },
+  {
+   "word": "several",
+   "start": 38.181,
+   "end": 38.541
+  },
+  {
+   "word": "matches?",
+   "start": 38.541,
+   "end": 39.001
+  },
+  {
+   "word": "About",
+   "start": 39.361,
+   "end": 39.461
+  },
+  {
+   "word": "sixty-seven",
+   "start": 39.461,
+   "end": 40.001
+  },
+  {
+   "word": "thousand",
+   "start": 40.001,
+   "end": 40.721
+  },
+  {
+   "word": "euros.",
+   "start": 40.721,
+   "end": 41.021
+  },
+  {
+   "word": "And",
+   "start": 41.021,
+   "end": 41.381
+  },
+  {
+   "word": "a",
+   "start": 41.381,
+   "end": 41.461
+  },
+  {
+   "word": "plasma",
+   "start": 41.461,
+   "end": 41.781
+  },
+  {
+   "word": "TV.",
+   "start": 41.781,
+   "end": 42.241
+  },
+  {
+   "word": "The",
+   "start": 42.738,
+   "end": 42.798
+  },
+  {
+   "word": "gang",
+   "start": 42.798,
+   "end": 42.938
+  },
+  {
+   "word": "took",
+   "start": 42.938,
+   "end": 43.178
+  },
+  {
+   "word": "the",
+   "start": 43.178,
+   "end": 43.338
+  },
+  {
+   "word": "bookmakers",
+   "start": 43.338,
+   "end": 43.778
+  },
+  {
+   "word": "for",
+   "start": 43.778,
+   "end": 44.058
+  },
+  {
+   "word": "almost",
+   "start": 44.058,
+   "end": 44.298
+  },
+  {
+   "word": "two",
+   "start": 44.298,
+   "end": 44.618
+  },
+  {
+   "word": "million.",
+   "start": 44.618,
+   "end": 44.858
+  },
+  {
+   "word": "But",
+   "start": 45.265,
+   "end": 45.345
+  },
+  {
+   "word": "here's",
+   "start": 45.345,
+   "end": 45.665
+  },
+  {
+   "word": "the",
+   "start": 45.665,
+   "end": 45.765
+  },
+  {
+   "word": "crazy",
+   "start": 45.765,
+   "end": 45.985
+  },
+  {
+   "word": "part.",
+   "start": 45.985,
+   "end": 46.505
+  },
+  {
+   "word": "Four",
+   "start": 46.845,
+   "end": 47.065
+  },
+  {
+   "word": "of",
+   "start": 47.065,
+   "end": 47.265
+  },
+  {
+   "word": "his",
+   "start": 47.265,
+   "end": 47.365
+  },
+  {
+   "word": "fellow",
+   "start": 47.365,
+   "end": 47.585
+  },
+  {
+   "word": "referees",
+   "start": 47.585,
+   "end": 48.105
+  },
+  {
+   "word": "smelled",
+   "start": 48.105,
+   "end": 48.485
+  },
+  {
+   "word": "it,",
+   "start": 48.485,
+   "end": 48.745
+  },
+  {
+   "word": "and",
+   "start": 48.745,
+   "end": 48.925
+  },
+  {
+   "word": "reported",
+   "start": 48.925,
+   "end": 49.225
+  },
+  {
+   "word": "him.",
+   "start": 49.225,
+   "end": 49.565
+  },
+  {
+   "word": "Hoyzer",
+   "start": 49.866,
+   "end": 50.126
+  },
+  {
+   "word": "confessed.",
+   "start": 50.126,
+   "end": 50.546
+  },
+  {
+   "word": "Two",
+   "start": 50.546,
+   "end": 51.046
+  },
+  {
+   "word": "years",
+   "start": 51.046,
+   "end": 51.366
+  },
+  {
+   "word": "and",
+   "start": 51.366,
+   "end": 51.566
+  },
+  {
+   "word": "five",
+   "start": 51.566,
+   "end": 51.806
+  },
+  {
+   "word": "months",
+   "start": 51.806,
+   "end": 52.146
+  },
+  {
+   "word": "in",
+   "start": 52.146,
+   "end": 52.366
+  },
+  {
+   "word": "prison.",
+   "start": 52.366,
+   "end": 52.666
+  },
+  {
+   "word": "Banned",
+   "start": 52.986,
+   "end": 53.146
+  },
+  {
+   "word": "from",
+   "start": 53.146,
+   "end": 53.406
+  },
+  {
+   "word": "football",
+   "start": 53.406,
+   "end": 53.646
+  },
+  {
+   "word": "for",
+   "start": 53.646,
+   "end": 54.026
+  },
+  {
+   "word": "life.",
+   "start": 54.026,
+   "end": 54.266
+  },
+  {
+   "word": "And",
+   "start": 54.67,
+   "end": 54.75
+  },
+  {
+   "word": "the",
+   "start": 54.75,
+   "end": 54.81
+  },
+  {
+   "word": "gang's",
+   "start": 54.81,
+   "end": 55.23
+  },
+  {
+   "word": "leader?",
+   "start": 55.23,
+   "end": 55.49
+  },
+  {
+   "word": "He",
+   "start": 55.79,
+   "end": 55.83
+  },
+  {
+   "word": "got",
+   "start": 55.83,
+   "end": 55.97
+  },
+  {
+   "word": "out,",
+   "start": 55.97,
+   "end": 56.17
+  },
+  {
+   "word": "and",
+   "start": 56.17,
+   "end": 56.35
+  },
+  {
+   "word": "fixed",
+   "start": 56.35,
+   "end": 56.55
+  },
+  {
+   "word": "matches",
+   "start": 56.55,
+   "end": 56.93
+  },
+  {
+   "word": "all",
+   "start": 56.93,
+   "end": 57.41
+  },
+  {
+   "word": "over",
+   "start": 57.41,
+   "end": 57.67
+  },
+  {
+   "word": "Europe.",
+   "start": 57.67,
+   "end": 57.91
+  },
+  {
+   "word": "Sixty-seven",
+   "start": 58.334,
+   "end": 58.674
+  },
+  {
+   "word": "thousand",
+   "start": 58.674,
+   "end": 59.434
+  },
+  {
+   "word": "euros",
+   "start": 59.434,
+   "end": 59.774
+  },
+  {
+   "word": "and",
+   "start": 59.774,
+   "end": 60.074
+  },
+  {
+   "word": "a",
+   "start": 60.074,
+   "end": 60.154
+  },
+  {
+   "word": "TV.",
+   "start": 60.154,
+   "end": 60.454
+  },
+  {
+   "word": "Would",
+   "start": 60.954,
+   "end": 61.034
+  },
+  {
+   "word": "you",
+   "start": 61.034,
+   "end": 61.154
+  },
+  {
+   "word": "have",
+   "start": 61.154,
+   "end": 61.274
+  },
+  {
+   "word": "said",
+   "start": 61.274,
+   "end": 61.494
+  },
+  {
+   "word": "no?",
+   "start": 61.494,
+   "end": 61.754
+  },
+  {
+   "word": "Tell",
+   "start": 61.994,
+   "end": 62.094
+  },
+  {
+   "word": "me",
+   "start": 62.094,
+   "end": 62.234
+  },
+  {
+   "word": "below.",
+   "start": 62.234,
+   "end": 62.514
+  }
+ ]
+}
