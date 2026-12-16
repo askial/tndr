@@ -2,7 +2,8 @@
 // Head centred at (0,0), ~320 wide; neck/torso run down off the bottom of the frame.
 // Place with translate(540 860) scale(1.5) for a close-up (head ≈ 45% of the width), scale 2.2+ for an extreme close-up.
 //
-// hero({ id, skin, hair, hairColor, eyeColor, eyes, brows, mouth, beard, age, kit, badge })
+// hero({ id, skin, hair, hairColor, eyeColor, eyes, brows, mouth, beard, age, kit, badge, mouthProp })
+//   mouthProp: markup drawn over the mouth inside the head group (moves with the head), e.g. a whistle
 //   eyes:  normal | wide | narrow | closed          brows: angry | neutral | up
 //   mouth: flat | smile | grin | smirk | open | grit | frown | shout
 //   hair:  crop | fade | hightop | locs | recede | bald | spiky | slick
@@ -184,6 +185,7 @@ export function hero(o = {}) {
       <path d="M2,24 L16,62 C10,68 -2,70 -12,66" fill="none" class="hl-t"/>
       <path d="M16,62 L30,44 L20,30 Z" fill="${shade}"/>
       ${mouth(o.mouth, skin)}
+      ${o.mouthProp || ''}
       ${hairFront(o.hair, hc)}
     </g>
   </g>`;

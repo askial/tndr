@@ -7,7 +7,8 @@ tags: [playbook, writing]
 **Our scripts are what set us apart.** The goal of every script is **engagement**: comments, saves, shares and watch-through. Engagement is what makes videos go viral. Every line has to earn its place.
 
 ### Football short formula (61 to 65 s, fast pacing)
-1. **Hook = quiz + open loop (0 to 5 s).** "Did you know one player broke [record] in [surprising condition]? **Can you guess who? Comment it before I tell you.**" The viewer has to stay to find out, and comments start immediately.
+1. **Hook = the money/shock, stated straight (0 to 3 s). UPDATED 2026-12-16 (user):** no "Can you guess…? Comment before I tell you" line; it slows the start. Lead with the most valuable number (money first: "This referee took €67,000 and a plasma TV to fix matches"), then the most shocking consequence, then the open loop ("and the gang behind him made millions"). Show the money or a wealth signal on screen by ~1 s, and make the main character's role obvious at a glance (props: whistle + card for a ref). Comments come from the CTA question at the end.
+   - *(old, retired: hook = quiz + "comment it before I tell you".)*
 2. **Back-story (the old record/holders).** Name names, give numbers, add a constraint that makes it seem impossible ("seasons had 42 games…").
 3. **Reveal** (around 35 to 45% of the way in). Name slam, then a rapid-fire stat barrage, each stat its own short sentence.
 4. **Re-hook mid-video:** "But here's the crazy part…" with a twist fact. Stops the 30 to 40 s drop-off.

@@ -107,40 +107,53 @@ const RN = rng(5); const NOTES = Array.from({ length: 14 }, () => ({ x: RN() * 1
 const RAIN = (id) => NOTES.map((n, i) => `<g id="${id}${i}" transform="translate(-999 -999)"><g transform="scale(${n.s.toFixed(2)})">${banknote('500')}</g></g>`).join('');
 const rain = (id, t, a) => NOTES.forEach((n, i) => { const k = t - a - n.d; $(id + i).setAttribute('transform', k < 0 ? 'translate(-999 -999)' : `translate(${(n.x + Math.sin(k * 3 + i) * 60).toFixed(1)} ${(-150 + k * n.v).toFixed(1)}) rotate(${(n.r + k * 90 * (i % 2 ? 1 : -1)).toFixed(1)})`); });
 
-// ================= HOOK =================
+// ================= HOOK (v2, user feedback 2026-12-16: obvious referee, money in the first 3 s, no quiz) =================
+// whistle in the mouth: mouthpiece at the lips, body out to his left, cord down to the collar
+const MOUTH_WHISTLE = `<path d="M30,140 C60,200 40,250 0,275" stroke="#E8293B" stroke-width="7" fill="none"/>
+  <g transform="translate(70 108) rotate(-8) scale(0.42)">${whistle()}</g>`;
+// referee's hand raised beside the head with a red card
+const CARD_HAND = (id) => P(id, 860, 640, `<g transform="rotate(12)"><path d="M-70,560 L-40,120 L60,120 L90,560 Z" fill="#17171D" stroke="${HINK}" stroke-width="7"/>
+  <g transform="translate(10 -120) scale(1.1)">${refCard()}</g><ellipse cx="10" cy="80" rx="70" ry="62" fill="#F0C7A2" stroke="${HINK}" stroke-width="7"/>
+  <path d="M-40,60 C-10,50 30,50 60,60" stroke="${HINK}" stroke-width="5" fill="none" opacity="0.5"/></g>`);
 shot('h-ref', 0, 'blue', 'cut', `
-  ${HERO('hh0', HOY, { f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}
+  ${HERO('hh0', HOY, { x: 480, f: { eyes: 'wide', brows: 'angry', mouth: 'flat', mouthProp: MOUTH_WHISTLE } })}
+  ${CARD_HAND('hh0-card')}
   ${nameChip('hh0-chip', '2004', 'THE REFEREE')}`,
-(t, a) => { heroLive('hh0', t, { look: 0, lookY: 0 }); pop('hh0-chip', t, 0.2, 0.3); sfx('pop', 0.2); });
+(t, a) => { heroLive('hh0', t, { look: 0, lookY: 0 }); slam('hh0-card', t, 0.15, `rotate(${(Math.sin(t * 7) * 3).toFixed(1)}deg)`); pop('hh0-chip', t, 0.3, 0.3); });
 
-shot('h-sb', W(0, 'four') - 0.1, 'night', 'whipL', SB('sb0'),
+shot('h-67', W(0, 'sixty-seven') - 0.1, 'gold', 'zoom', `${RAIN('h6n')}${P('h67', 540, 820, `<text id="h67t" y="70" text-anchor="middle" style="font:900 210px Inter,sans-serif;paint-order:stroke;stroke:${HINK};stroke-width:12px;stroke-linejoin:round" fill="#FFFFFF">€0</text>`)}`,
+(t, a) => { rain('h6n', t, a); pop('h67', t, a, 0.25); const v = Math.round(67 * ease.out(clamp((t - a) / 1.0)));
+  $('h67t').textContent = `€${v},000`; if (t > a + 1.0) kick(a + 1.0); });
+
+shot('h-tv', W(0, 'plasma') - 0.1, 'blue', 'whipR', `
+  ${P('htv', 540, 820, plasmaTV('htvx'), 1.1)}
+  ${P('htv-bow', 540, 560, `<path d="M0,0 C-120,-110 -200,-20 -140,40 C-90,70 -30,30 0,0 C30,30 90,70 140,40 C200,-20 120,-110 0,0 Z" fill="#E8293B" stroke="${HINK}" stroke-width="7"/><circle r="34" fill="#C01A2C" stroke="${HINK}" stroke-width="7"/>`)}`,
+(t, a) => { pop('htv', t, a, 0.25); slam('htv-bow', t, a + 0.2); $('htvx-screen').style.filter = `hue-rotate(${((t - a) * 120).toFixed(0)}deg)`; });
+
+shot('h-fix', W(0, 'fix') - 0.1, 'red', 'whipL', `
+  ${HERO('hhf', HOY, { f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}
+  ${P('hf-e', 830, 600, envelope('hfx'), 0.75)}`,
+(t, a) => { heroLive('hhf', t, { look: 0.7, seed: 0.4 }); slam('hf-e', t, a + 0.1, 'rotate(-10deg)'); set($('hfx-cash'), { transform: 'translateY(-130px)' }); });
+
+shot('h-sb', S(1), 'night', 'whipL', SB('sb0'),
 (t, a) => { $('sb0-h').textContent = '0'; $('sb0-a').textContent = '2'; $('sb0-clk').textContent = 'LIVE'; pop('sb0w', t, a, 0.3); });
 
-shot('h-red', W(0, 'referee') - 0.1, 'red', 'whipR', ARM('arm0', refCard()),
+shot('h-red', W(1, 'turned') - 0.1, 'red', 'whipR', ARM('arm0', refCard()),
 (t, a) => { set($('arm0'), { transform: `translateY(${(lerp(700, 0, ease.out(clamp((t - a) / 0.25)))).toFixed(1)}px) rotate(${(Math.sin((t - a) * 9) * 3).toFixed(1)}deg)` });
-  if (t > a + 0.25) kick(a + 0.25); sfx('whistle', a + 0.05); });
+  if (t > a + 0.25) kick(a + 0.25); });
 
-shot('h-42', W(0, 'into') - 0.1, 'night', 'zoom', SB('sb1'),
-(t, a) => { $('sb1-a').textContent = '2'; $('sb1-clk').textContent = 'FT'; roll('sb1-h', t, W(0, 'four-two') - 0.36, ['0', '1', '2', '3']);
-  flip('sb1-h', t, W(0, 'four-two') + 0.02, '3', '4'); });
+shot('h-42', W(1, 'into') - 0.1, 'night', 'zoom', SB('sb1'),
+(t, a) => { $('sb1-a').textContent = '2'; $('sb1-clk').textContent = 'FT'; roll('sb1-h', t, W(1, 'four-two') - 0.36, ['0', '1', '2', '3']);
+  flip('sb1-h', t, W(1, 'four-two') + 0.02, '3', '4'); });
 
-shot('h-gang', S(1), 'purple', 'whipR', `
+shot('h-gang', S(2), 'purple', 'whipR', `
   ${HERO('hg1', MILAN, { x: 230, y: 1060, s: 0.95, f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}
   ${HERO('hg2', FILIP, { x: 850, y: 1060, s: 0.95, f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}
   ${HERO('hg0', ANTE, { x: 540, y: 980, s: 1.2, f: { eyes: 'narrow', brows: 'angry', mouth: 'grin' } })}`,
 (t, a) => { heroLive('hg0', t, { seed: 0.2 }); heroLive('hg1', t, { seed: 0.5, look: 0.5 }); heroLive('hg2', t, { seed: 0.8, look: -0.5 }); });
 
-shot('h-cash', W(1, 'millions') - 0.12, 'gold', 'zoom', `${P('hc', 540, 1000, cashStack(9), 1.4)}${RAIN('hcn')}`,
-(t, a) => { slam('hc', t, a + 0.05); rain('hcn', t, a); sfx('cash', a + 0.1); });
-
-shot('h-q', S(2), 'purple', 'whipU', `
-  ${P('hq', 540, 760, qmark(620, '#FFFFFF'))}
-  ${P('hq-b', 540, 760, `<g id="hq-orb"><g transform="translate(330 0) scale(0.5)">${whistle()}</g></g>`)}`,
-(t, a) => { slam('hq', t, a, `rotate(${(Math.sin(t * 4) * 6).toFixed(1)}deg)`); $('hq-orb').setAttribute('transform', `rotate(${((t - a) * 220).toFixed(1)})`); });
-
-shot('h-cmt', W(2, 'comment') - 0.1, 'purple', 'dissolve', `
-  ${P('hp', 540, 740, phone([{ id: 'hc0', text: 'Bribed?', col: '#6FD3FF' }, { id: 'hc1', text: 'Fake ref?', col: '#FFC726' }, { id: 'hc2', text: 'Betting?', col: '#FF6B7A' }]), 0.95)}`,
-(t, a) => { pop('hp', t, a, 0.3); [0, 1, 2].forEach((i) => { pop(`hc${i}-in`, t, a + 0.2 + i * 0.22, 0.3); sfx('pop', a + 0.2 + i * 0.22); }); });
+shot('h-cash', W(2, 'millions') - 0.12, 'gold', 'zoom', `${P('hc', 540, 1000, cashStack(9), 1.4)}${RAIN('hcn')}`,
+(t, a) => { slam('hc', t, a + 0.05); rain('hcn', t, a); sfx('cash', a + 0.35); });
 
 // ================= SETUP =================
 shot('s-hoy', S(3), 'blue', 'whipL', `
@@ -368,7 +381,7 @@ const caption = makeCaptions2($('captions'), TL, { colors: {
   hoyzer: KC.y, "hoyzer's": KC.y, robert: KC.y, paderborn: KC.y, hamburg: KC.y, "hamburg's": KC.y, king: KC.y, croatian: KC.y,
   two: KC.n, thousand: KC.n, four: KC.n, 'two nil': KC.n, 'four two': KC.n, 'twenty four': KC.n, 'sixty seven': KC.n, euros: KC.n, million: KC.n, millions: KC.n, five: KC.n, years: KC.n, months: KC.n,
   defeat: KC.r, gang: KC.r, "gang's": KC.r, dive: KC.r, red: KC.r, card: KC.r, penalty: KC.r, crazy: KC.r, prison: KC.r, banned: KC.r, fixed: KC.r, knocked: KC.r, betting: KC.r,
-  cup: KC.y, won: KC.g, plasma: KC.g, tv: KC.g, cut: KC.g, reported: KC.g, confessed: KC.g,
+  cup: KC.y, won: KC.g, plasma: KC.g, tv: KC.g, cut: KC.g, total: KC.g, reported: KC.g, confessed: KC.g,
 } });
 
 window.renderFrame = (t) => {

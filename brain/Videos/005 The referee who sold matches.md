@@ -1,8 +1,8 @@
 ---
 tags: [video, football, flow-style, scandal]
-status: v1 rendered (4K)
+status: v2 rendered (4K)
 format: 9:16 short
-length: 63.6 s
+length: 64.5 s
 folder: studio/videos/005-hoyzer
 ---
 # 005 The referee who sold matches (Robert Hoyzer, 2004–05)
@@ -42,4 +42,5 @@ Legal rule followed: only what courts or the DFB found. Faces are stylised (no l
 - Per-shot stills + contact sheet. Fixed: referee shirt pockets looked like empty boxes, the diver flew backwards and off screen, the HSV crest sat under the captions, the gold "CUP" caption vanished on gold, the TV in the CTA split sat under the captions, the bet slip showed an invented stake (now €€€).
 
 ## Feedback
+- 2026-12-16 user: "video's good". Hook changes: make the referee obvious (whistle in his mouth, card in his hand); drop "Can you guess how? Comment…"; get money into the first 3 s. **v2:** new hook "This referee took sixty-seven thousand euros and a plasma TV to fix matches. In one game, he turned a two-nil lead into a four-two defeat. And the betting gang behind him made millions." Shots: ref with whistle + red card (0–1.0 s) → €67,000 counter with falling notes (1.0 s) → TV with a bow → smirk + cash envelope → 0–2 → red card → 4–2 → the gang → cash. Trimmed "football", "betting", "over several matches" to stay at 64.5 s.
 - (waiting for the user)

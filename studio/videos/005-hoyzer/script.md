@@ -1,14 +1,14 @@
 # The referee who sold matches
 <!-- Target 61-65 s. One line = one sentence group. Facts + sources: brain/Videos/005 The referee who sold matches.md -->
 
-## HOOK: cold open + quiz
-In two thousand four, a referee turned a two-nil lead into a four-two defeat.
-And a betting gang made millions.
-Can you guess how? Comment it before I tell you.
+## HOOK: money first, no quiz (user feedback 2026-12-16)
+This referee took sixty-seven thousand euros and a plasma TV to fix matches.
+In one game, he turned a two-nil lead into a four-two defeat.
+And the betting gang behind him made millions.
 
 ## THE SETUP
 Meet Robert Hoyzer. Twenty-four years old. A rising German referee.
-At a Berlin betting café called the Café King, he met three Croatian brothers.
+At a Berlin café called the Café King, he met three Croatian brothers.
 They were betting big on football. On games Hoyzer was refereeing.
 
 ## THE MATCH
@@ -20,7 +20,7 @@ Then another penalty.
 Paderborn won four-two. Hamburg were knocked out.
 
 ## THE MONEY
-Hoyzer's cut, over several matches? About sixty-seven thousand euros. And a plasma TV.
+His total cut? About sixty-seven thousand euros. And that plasma TV.
 The gang took the bookmakers for almost two million.
 
 ## RE-HOOK: the twist

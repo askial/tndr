@@ -62,6 +62,8 @@ tags: [lessons]
 - 2026-12-13: Long text in end cards overflows at 110 px. ~96 px max for 16-character lines inside a 940 px card.
 
 ## From user feedback
+- 2026-12-16 (005 v1): **Hook = money in the first 3 seconds, no quiz question.** "Can you guess how? Comment it before I tell you" was unnecessary: get straight into the meat. Say or show the money/wealth (€67,000 + a plasma TV) by ~1 s. Comments come from the CTA at the end. **Promoted to the script formula.**
+- 2026-12-16 (005 v1): **Make the hook character's role obvious at a glance:** the referee gets a whistle in his mouth and a red card in his hand (`mouthProp` in hero2d). A plain bust in a black shirt didn't say "referee".
 - 2026-12-16: **Storylines must be more exciting; money sells.** Next direction: football scandals with money at the centre (bribes, betting gangs, fakes). Still "hidden football": pick ones most fans don't know.
 - 2026-12-16: **Hook opener: about 1.2 s, then straight to the action.** The 004 hook held the player bust for 2.7 s before the own goal; cut to the key visual on the first key noun ("Barbados"). The hook face looks **straight at the camera and smiles** (look 0, grin), not a side glance or smirk.
 - 2026-12-15: **Less text on screen.** Captions already carry the words, and fast cuts leave no time to read. Use icons and symbols (ban sign, "?", warning sign, a single number) instead of titles and stamps with sentences. Max one short word or number per shot besides captions; case files are the exception.
