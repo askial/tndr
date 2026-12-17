@@ -5,7 +5,7 @@ format: 9:16 short
 length: 61.4 s
 folder: studio/videos/006-bogarde
 ---
-# 006 Paid millions to sit in the stands (Winston Bogarde, Chelsea 2000–04)
+# 006 Paid millions to sit on the bench (Winston Bogarde, Chelsea 2000–04)
 
 **Purpose:** the second money video. The user remembered a documentary about "a Chelsea player who pocketed money and never played". That is Winston Bogarde (backlog M10).
 **Hook (approved by the user):** "Chelsea paid this man a reported forty thousand pounds a week, to sit in the stands." The money is on screen by 1.6 s (payslip £40,000 counts up), and he sits in the stands with popcorn. No quiz.
@@ -46,4 +46,7 @@ Contract ended July 2004; retired Nov 2005. Documentary: *Winston Bogarde* (2006
 - Per-shot stills and contact sheet. Fixed: d-11 count wiped its own text (count now targets the text id); the press-room backdrop had placeholder dots (now a CFC crest wall, `pressRoom({mark})`).
 
 ## Feedback
-- 2026-12-17: v1 delivered (61.4 s, −15.6 LUFS, 82 MB). Waiting for the user.
+- 2026-12-17: v1 delivered (61.4 s, −15.6 LUFS, 82 MB).
+- 2026-12-17 user: "I don't like our hook and visuals." Wants the Chelsea logo shown, him clearly on the **subs bench** (not the stands), and full sentences instead of "Four years. Millions of pounds. Just twelve games."
+- **v2:** script rewritten in full sentences (64.7 s, whisper word-perfect). New hook: "Chelsea paid this man a reported forty thousand pounds a week, to sit on the bench. He stayed for four years, earned millions of pounds, and played just twelve games." Shots: him in the Chelsea dugout with the real crest popping big (0–1.5 s) → payslip £40,000 → wide shot seated alone on the bench with popcorn → calendar 2000→2004 → cash piling up on the bench seat beside him → 12. The real crest replaces the CFC roundel everywhere (kit badge, payslip, contract, press-room wall, dugout wall). Stands shots → dugout. Note: in reality he spent most of those years in the reserves, not literally on the bench (the script says so at "dropped him to the reserves"); "sit on the bench" is the common phrase for it.
+- (waiting for the user)

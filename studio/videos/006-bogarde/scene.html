@@ -13,7 +13,7 @@
 </div>
 
 <script type="module">
-// 006 Paid millions to sit in the stands (Winston Bogarde, Chelsea 2000-04). Facts + sources: brain/Videos/006.
+// 006 Paid millions to sit on the bench (Winston Bogarde, Chelsea 2000-04). Facts + sources: brain/Videos/006.
 // FLOW style + REAL SETTINGS (user 2026-12-17): stands, office, dugout, training ground, dressing room, press room, London.
 // Hero prop: the weekly payslip (£40,000). Recurring place: the empty stand.
 import { clamp, lerp, ease, rng, set, pop, drawOn, makeCaptions2, loadTimeline, sfx, collectCues } from '../../engine/motion.js';
@@ -37,8 +37,12 @@ const W = (i, w) => {
 const $ = (id) => document.getElementById(id);
 window.VIDEO = { width: 1080, height: 1920, fps: 30, duration: TL.duration };
 
-// ---------- cast (stylised; era 2000-04). Club badge = a plain CFC roundel (the current crest only dates from 2005) ----------
-const CFC = (s = 1) => `<g transform="scale(${s})"><circle r="44" fill="#0A4BA8" stroke="#FFF" stroke-width="7"/><text y="14" text-anchor="middle" style="font:900 34px Inter,sans-serif" fill="#FFF">CFC</text></g>`;
+// ---------- cast (stylised; era 2000-04). Club badge = the real Chelsea crest (user 2026-12-17: "I want the Chelsea logo shown") ----------
+let CREST = '';
+{ const r = await fetch('../../assets/logos/chelsea.svg').catch(() => null);
+  if (r && r.ok) { CREST = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(await r.text()))); const im = new Image(); im.src = CREST; await im.decode().catch(() => {}); } }
+const CFC = (s = 1) => CREST ? `<image href="${CREST}" x="${-50 * s}" y="${-50 * s}" width="${100 * s}" height="${100 * s}"/>`
+  : `<g transform="scale(${s})"><circle r="44" fill="#0A4BA8" stroke="#FFF" stroke-width="7"/><text y="14" text-anchor="middle" style="font:900 34px Inter,sans-serif" fill="#FFF">CFC</text></g>`;
 const CHE_KIT = { c1: '#0A4BA8', c2: '#FFFFFF' };
 const BOG = { hair: 'bald', skin: '#4A2E20', eyeColor: '#2A1A10', beard: 'goatee', hairColor: '#120C08', kit: CHE_KIT, badge: `<g transform="translate(-10 -20)">${CFC(0.8)}</g>` };
 const BOG_NED = { ...BOG, kit: { c1: '#FF7A00', c2: '#FFFFFF' }, badge: '' };
@@ -90,27 +94,33 @@ const rain = (id, t, a) => NOTES.forEach((n, i) => { const k = t - a - n.d; $(id
 const count = (id, t, a, to, dur = 0.8, pre = '£') => { const v = Math.round(to * ease.out(clamp((t - a) / dur))); $(id).textContent = `${pre}${v.toLocaleString('en-GB')}`; };
 const dim = (bg, o = 0.45) => `${bg}<rect width="1080" height="1920" fill="rgba(6,10,20,${o})"/>`;
 
-// ================= HOOK (money first, no quiz) =================
-shot('h-stand', 0, 'blue', 'cut', `
-  ${HERO('hb0', BOG, { y: 1000, s: 1.4, f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}
-  ${standsFront(1430)}${P('hb0-pc', 840, 1430, popcorn(), 1.1)}
-  ${nameChip('hb0-chip', '2000', 'CHELSEA', { col: '#6FB0FF' })}`,
-(t, a) => { heroLive('hb0', t, { look: 0 }); pop('hb0-chip', t, 0.2, 0.3); pop('hb0-pc', t, 0.1, 0.3); }, { bg: stands() });
+// ================= HOOK v2 (user 2026-12-17): the Chelsea crest up front, clearly the SUBS BENCH, money by 1.6 s =================
+const DG = () => dugout({ mark: CFC(1.3) });
+const WALL = 1340;
+// bust clipped at the dugout's front wall so he reads as SEATED (no body hanging below the wall)
+const SEATED = (id, inner) => `<clipPath id="${id}-cl"><rect x="-300" y="-300" width="1680" height="${WALL + 300}"/></clipPath><g clip-path="url(#${id}-cl)">${inner}</g>`;
+shot('h-bench', 0, 'blue', 'cut', `
+  ${HERO('hb0', BOG, { y: 1010, s: 1.4, f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}
+  ${dugoutFront()}${P('hb0-c', 540, 330, CFC(3.2))}`,
+(t, a) => { heroLive('hb0', t, { look: 0 }); pop('hb0-c', t, 0.15, 0.3); }, { bg: DG() });
 
 shot('h-pay', W(0, 'reported') - 0.1, 'gold', 'zoom', `${RAIN('hpn')}${P('hp', 540, 860, payslip('hpx'), 1.15)}`,
-(t, a) => { pop('hp', t, a, 0.25, `rotate(${(-3 + Math.sin(t * 2) * 1.5).toFixed(1)}deg)`); rain('hpn', t, a); count('hpx-amt', t, a + 0.3, 40000, 0.9); if (t > a + 1.2) kick(a + 1.2); }, { bg: dim(office(), 0.35) });
+(t, a) => { pop('hp', t, a, 0.25, `rotate(${(-3 + Math.sin(t * 2) * 1.5).toFixed(1)}deg)`); rain('hpn', t, a); count('hpx-amt', t, a + 0.3, 40000, 0.9); if (t > a + 1.2) kick(a + 1.2); }, { bg: dim(DG(), 0.4) });
 
+// wide: the whole subs bench, empty seats, him in the middle with popcorn
 shot('h-sit', W(0, 'sit') - 0.1, 'blue', 'whipR', `
-  ${HERO('hb1', BOG, { x: 620, y: 1110, s: 0.55, f: { eyes: 'normal', brows: 'neutral', mouth: 'smile' } })}
-  <g transform="translate(0 -330)">${standsFront(1500)}</g>${P('hb1-pc', 720, 1180, popcorn(), 0.45)}`,
-(t, a) => { heroLive('hb1', t, { look: 0.3, seed: 0.4 }); pop('hb1-pc', t, a + 0.15, 0.25); }, { bg: stands() });
+  ${SEATED('hb1', HERO('hb1', BOG, { x: 540, y: 1000, s: 0.95, f: { eyes: 'normal', brows: 'neutral', mouth: 'smile' } }))}
+  ${P('hb1-pc', 720, 1250, popcorn(), 0.6)}${dugoutFront(CFC(1), WALL)}`,
+(t, a) => { heroLive('hb1', t, { look: 0, seed: 0.4 }); pop('hb1-pc', t, a + 0.15, 0.25); }, { bg: DG() });
 
 shot('h-4y', S(1), 'blue', 'whipL', `${P('cal', 540, 860, calendar('calx'))}`,
-(t, a) => { pop('cal', t, a, 0.25); const y = 2000 + clamp(Math.floor((t - a) / 0.11), 0, 4); $('calx-y').textContent = y; [1, 2, 3, 4].forEach((i) => sfx('ticks', a + i * 0.11, { n: 1, gap: 0.1 })); }, { bg: office() });
+(t, a) => { pop('cal', t, a, 0.25); const y = 2000 + clamp(Math.floor((t - a) / 0.11), 0, 4); $('calx-y').textContent = y; [1, 2, 3, 4].forEach((i) => sfx('ticks', a + i * 0.11, { n: 1, gap: 0.1 })); }, { bg: dim(DG(), 0.35) });
 
+// the cash piles up on the bench seats beside him
 shot('h-mil', W(1, 'millions') - 0.1, 'gold', 'zoom', `
-  ${P('hm0', 330, 1290, cashStack(8), 0.9)}${P('hm1', 760, 1310, cashStack(11), 0.9)}${P('hm2', 540, 1420, cashStack(6), 1.1)}${deskFront(1500)}`,
-(t, a) => { [0, 1, 2].forEach((i) => slam('hm' + i, t, a + i * 0.08)); sfx('cash', a + 0.25); }, { bg: office() });
+  ${SEATED('hb1b', HERO('hb1b', BOG, { x: 300, y: 1000, s: 0.95, f: { eyes: 'normal', brows: 'up', mouth: 'grin' } }))}
+  ${P('hm0', 600, 1230, cashStack(8), 0.8)}${P('hm1', 820, 1230, cashStack(11), 0.8)}${P('hm2', 720, 1280, cashStack(6), 0.9)}${dugoutFront('', WALL)}`,
+(t, a) => { heroLive('hb1b', t, { look: 0.5, seed: 0.7 }); [0, 1, 2].forEach((i) => slam('hm' + i, t, a + i * 0.08)); sfx('cash', a + 0.25); }, { bg: DG() });
 
 shot('h-12', W(1, 'twelve') - 0.1, 'green', 'whipR', `${P('h12b', 300, 1150, bigBall(120))}${P('h12', 640, 1050, bigNum('12', 420, '#FFFFFF'))}`,
 (t, a) => { slam('h12', t, a + 0.05); pop('h12b', t, a, 0.25, `rotate(${((t - a) * 200).toFixed(0)}deg)`); }, { bg: pitchView() });
@@ -220,15 +230,15 @@ shot('r-mill', W(15, 'millions') - 0.1, 'gold', 'zoom', `${RAIN('rmn')}${P('rmm'
 (t, a) => { rain('rmn', t, a); slam('rmm', t, a + 0.05); sfx('cash', a + 0.3); }, { bg: dim(pressRoom({ mark: CFC(0.9) }), 0.4) });
 
 shot('r-one', S(16), 'blue', 'whipL', `
-  ${HERO('hb14', BOG, { x: 620, y: 1110, s: 0.55, f: { eyes: 'normal', brows: 'neutral', mouth: 'smile' } })}
-  <g transform="translate(0 -330)">${standsFront(1500)}</g>${P('r1', 330, 640, bigNum('1', 380, '#FFD23F'))}${P('r1b', 330, 980, bigBall(70))}`,
-(t, a) => { heroLive('hb14', t, { look: 0.3, seed: 0.2 }); slam('r1', t, W(16, 'one') - 0.05); pop('r1b', t, W(16, 'one') + 0.1, 0.25); }, { bg: stands() });
+  ${SEATED('hb14', HERO('hb14', BOG, { x: 680, y: 1000, s: 0.95, f: { eyes: 'normal', brows: 'neutral', mouth: 'smile' } }))}
+  ${dugoutFront(CFC(1), WALL)}${P('r1', 250, 560, bigNum('1', 380, '#FFD23F'))}${P('r1b', 250, 900, bigBall(70))}`,
+(t, a) => { heroLive('hb14', t, { look: 0.3, seed: 0.2 }); slam('r1', t, W(16, 'one') - 0.05); pop('r1b', t, W(16, 'one') + 0.1, 0.25); }, { bg: DG() });
 
 // ================= CTA (twin callback) =================
 shot('c-split', S(17), 'blue', 'wipe', `
   <clipPath id="cs-top"><rect width="1080" height="955"/></clipPath><clipPath id="cs-bot"><rect y="965" width="1080" height="955"/></clipPath>
-  <g clip-path="url(#cs-top)"><g transform="translate(0 -480)">${stands({ id: 'cst' })}</g>${HERO('hb15', BOG, { y: 700, s: 0.95, f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}
-    <g transform="translate(0 -560)">${standsFront(1420)}</g>${P('cs-pc', 800, 860, popcorn(), 0.8)}</g>
+  <g clip-path="url(#cs-top)"><g transform="translate(0 -560)">${dugout({ id: 'cst', mark: CFC(1.3) })}${SEATED('hb15', HERO('hb15', BOG, { y: 1000, s: 0.95, f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } }))}
+    ${P('cs-pc', 780, 1250, popcorn(), 0.6)}${dugoutFront(CFC(1), WALL)}</g></g>
   <g clip-path="url(#cs-bot)"><g transform="translate(0 500)">${office({ id: 'cso' })}</g>${P('cs-p', 540, 1420, payslip('csx'), 0.72)}</g>
   <rect y="952" width="1080" height="16" fill="#FFF6D8" style="filter:drop-shadow(0 0 16px #FFE6A0)"/>`,
 (t, a) => { heroLive('hb15', t, { look: 0 }); $('csx-amt').textContent = '£40,000'; slam('cs-p', t, a + 0.05, 'rotate(-3deg)'); pop('cs-pc', t, W(17, 'sit') - 0.05, 0.25); });
@@ -242,7 +252,7 @@ shot('c-drop', W(17, 'tell') - 0.1, 'purple', 'whipD', `
   ${P('dp', 540, 700, phone([{ id: 'dc0', text: 'I stay', col: '#6FD3FF' }, { id: 'dc1', text: 'Legend', col: '#FFC726' }, { id: 'dc2', text: 'Not a chance', col: '#FF6B7A' }]), 0.95)}
   ${P('dp-a', 540, 1250, `<path d="M-60,-80 L60,-80 L60,0 L110,0 L0,110 L-110,0 L-60,0 Z" fill="#FFC726" stroke="${HINK}" stroke-width="7" stroke-linejoin="round"/>`)}`,
 (t, a) => { pop('dp', t, a, 0.3); [0, 1, 2].forEach((i) => { pop(`dc${i}-in`, t, a + 0.1 + i * 0.12, 0.25); sfx('pop', a + 0.1 + i * 0.12); });
-  pop('dp-a', t, a + 0.2, 0.3, `translateY(${(Math.abs(Math.sin(t * 6)) * 30).toFixed(1)}px)`); }, { bg: dim(stands(), 0.5) });
+  pop('dp-a', t, a + 0.2, 0.3, `translateY(${(Math.abs(Math.sin(t * 6)) * 30).toFixed(1)}px)`); }, { bg: dim(DG(), 0.5) });
 
 // ---------- mount ----------
 SH.sort((x, y) => x.at - y.at);

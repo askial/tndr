@@ -48,7 +48,8 @@ export function standsFront(y = 1420, seat = '#1E4FBF') {
 }
 
 // ---------- the dugout, seen from the touchline ----------
-export function dugout({ id = 'dg', seat = '#1E4FBF' } = {}) {
+export function dugout({ id = 'dg', seat = '#1E4FBF', mark = '' } = {}) {
+  // mark = club crest markup centred on 0,0 (~130px): hung on the back wall either side of the bust
   const R = rng(31);
   const crowd = Array.from({ length: 160 }, () => `<circle cx="${(R() * 1080).toFixed(0)}" cy="${(120 + R() * 380).toFixed(0)}" r="${(9 + R() * 7).toFixed(0)}" fill="${['#3A4A7A', '#5A6A9A', '#2A3660', '#8A96B8'][Math.floor(R() * 4)]}"/>`).join('');
   const seats = Array.from({ length: 6 }, (_, i) => `<rect x="${60 + i * 165}" y="980" width="135" height="250" rx="26" fill="${seat}" ${ol(6)}/><rect x="${78 + i * 165}" y="1000" width="30" height="190" rx="12" fill="rgba(255,255,255,0.22)"/>`).join('');
@@ -59,6 +60,7 @@ export function dugout({ id = 'dg', seat = '#1E4FBF' } = {}) {
     <rect y="560" width="1080" height="1360" fill="#141A28"/>
     <path d="M0,700 C200,560 880,560 1080,700 L1080,1500 L0,1500 Z" fill="#0F1420" ${ol(8)}/>
     <rect x="0" y="880" width="1080" height="420" fill="#1C2333"/>
+    ${mark ? [170, 910].map((x) => `<g transform="translate(${x} 800)">${mark}</g>`).join('') : ''}
     ${seats}
     <rect x="0" y="1220" width="1080" height="90" fill="#2A3246" ${ol(6)}/>
     <path d="M0,700 C200,560 880,560 1080,700 L1080,760 C880,630 200,630 0,760 Z" fill="url(#${id}-p)" stroke="#D8F0FF" stroke-width="6" stroke-opacity="0.6"/>
@@ -69,9 +71,11 @@ export function dugout({ id = 'dg', seat = '#1E4FBF' } = {}) {
     ${shade(id + '-v')}`;
 }
 // perspex side panel + front rail over the bust (so he sits INSIDE the dugout)
-export const dugoutFront = () => `<path d="M0,1500 L0,700 L70,690 L70,1500 Z" fill="rgba(200,235,255,0.18)" stroke="#D8F0FF" stroke-width="5" stroke-opacity="0.6"/>
+// wall = y of an opaque front wall (wide shots: hides the bust's body so he reads as SEATED)
+export const dugoutFront = (mark = '', wall = 0) => `<path d="M0,1500 L0,700 L70,690 L70,1500 Z" fill="rgba(200,235,255,0.18)" stroke="#D8F0FF" stroke-width="5" stroke-opacity="0.6"/>
   <path d="M1080,1500 L1080,700 L1010,690 L1010,1500 Z" fill="rgba(200,235,255,0.18)" stroke="#D8F0FF" stroke-width="5" stroke-opacity="0.6"/>
-  <rect x="0" y="1440" width="1080" height="70" fill="#2A3246" ${ol(6)}/>`;
+  ${wall ? `<rect x="-10" y="${wall}" width="1100" height="${1500 - wall}" fill="#1A2030" ${ol(6)}/><rect x="-10" y="${wall - 14}" width="1100" height="30" rx="8" fill="#3A445E" ${ol(6)}/>`
+    : `<rect x="0" y="1440" width="1080" height="70" fill="#2A3246" ${ol(6)}/>`}${mark ? `<g transform="translate(${wall ? 150 : 540} ${wall ? (wall + 1500) / 2 : 1475}) scale(${wall ? 1.2 : 0.75})">${mark}</g>` : ''}`;
 
 // ---------- chairman's office at night (London through the window) ----------
 export function office({ id = 'of' } = {}) {

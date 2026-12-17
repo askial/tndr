@@ -50,3 +50,7 @@ The anime-lore explainers in the [[_Video Bank]] ("How X actually works", "What 
 ## Open questions (fill in as we learn)
 - Does a question hook or a statement hook perform better for us?
 - Best length for our niche?
+
+
+## Sentence style (user feedback 2026-12-17, 006)
+- Write full sentences. No fragment lists like "Four years. Millions of pounds. Just twelve games.": join them ("He stayed for four years, earned millions of pounds, and played just twelve games.").
