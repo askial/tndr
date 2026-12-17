@@ -46,4 +46,4 @@ Contract ended July 2004; retired Nov 2005. Documentary: *Winston Bogarde* (2006
 - Per-shot stills and contact sheet. Fixed: d-11 count wiped its own text (count now targets the text id); the press-room backdrop had placeholder dots (now a CFC crest wall, `pressRoom({mark})`).
 
 ## Feedback
-- (waiting for the user)
+- 2026-12-17: v1 delivered (61.4 s, −15.6 LUFS, 82 MB). Waiting for the user.
