@@ -8,7 +8,7 @@ folder: studio/videos/006-bogarde
 # 006 Paid millions to sit on the bench (Winston Bogarde, Chelsea 2000–04)
 
 **Purpose:** the second money video. The user remembered a documentary about "a Chelsea player who pocketed money and never played". That is Winston Bogarde (backlog M10).
-**Hook (approved by the user):** "Chelsea paid this man a reported forty thousand pounds a week, to sit in the stands." The money is on screen by 1.6 s (payslip £40,000 counts up), and he sits in the stands with popcorn. No quiz.
+**Hook (v1, replaced in v2 below):** "…to sit in the stands." (v2 says "on the bench" and shows the dugout.)
 **Open loop:** "And when they tried to get rid of him, he said no." It pays off at ~57% (he refused).
 **Re-hook:** "But here's the crazy part. He never skipped training." (~72%).
 **Ending:** callback plus a choice question ("Forty grand a week to sit and watch. Would you have walked away?").
