@@ -54,4 +54,5 @@ User: "I want our storylines to be more exciting. Things that people watch are u
 | M6 | The man who fixed football friendlies around the world (Perumal) | Fake friendlies, bought referees, an international manhunt | 🔎 |
 | M7 | Leeds United "lived the dream", leasing goldfish for the office, then crashed (2000s) | Big money to ruin, funny details | 🔎 |
 | M8 | 1915: Man United and Liverpool players fixed a match and bet on 2–0 | 110 years old, two giant clubs | 🔎 |
+| M10 | Chelsea paid Winston Bogarde a reported £40k a week to sit in the stands (2000–04) | Wages for nothing, he refused to leave, quotable | ✅ made: [[006 Paid millions to sit in the stands]] |
 | M9 | Carlos Kaiser: a pro career without ever really playing | Con man, comedy | 🔎 |

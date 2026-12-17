@@ -1,0 +1,1153 @@
+{
+ "duration": 61.39,
+ "voice": "kokoro:am_fenrir@1.1",
+ "sentences": [
+  {
+   "text": "Chelsea paid this man a reported forty thousand pounds a week, to sit in the stands.",
+   "start": 0.25,
+   "end": 5.064
+  },
+  {
+   "text": "Four years. Millions of pounds. Just twelve games.",
+   "start": 5.164,
+   "end": 7.716
+  },
+  {
+   "text": "And when they tried to get rid of him, he said no.",
+   "start": 7.816,
+   "end": 10.113
+  },
+  {
+   "text": "Meet Winston Bogarde. A Dutch defender.",
+   "start": 10.213,
+   "end": 12.278
+  },
+  {
+   "text": "He'd won the Champions League with Ajax, then played for Milan and Barcelona.",
+   "start": 12.378,
+   "end": 16.847
+  },
+  {
+   "text": "In two thousand, Chelsea signed him on a free. A four-year contract.",
+   "start": 16.947,
+   "end": 20.762
+  },
+  {
+   "text": "Two weeks later, the manager who signed him was sacked.",
+   "start": 20.862,
+   "end": 23.477
+  },
+  {
+   "text": "The new boss, Claudio Ranieri, didn't want him.",
+   "start": 23.577,
+   "end": 25.89
+  },
+  {
+   "text": "Bogarde played eleven games that first season. Then he got injured, and lost his place for good.",
+   "start": 25.99,
+   "end": 31.317
+  },
+  {
+   "text": "Chelsea wanted his wages off the books. They tried to sell him, or pay him off.",
+   "start": 31.417,
+   "end": 35.822
+  },
+  {
+   "text": "He refused. No club would match his wage.",
+   "start": 35.922,
+   "end": 38.136
+  },
+  {
+   "text": "So they dropped him to the reserves. Then made him train with the kids.",
+   "start": 38.236,
+   "end": 41.646
+  },
+  {
+   "text": "In his last season, he didn't even have a squad number.",
+   "start": 41.746,
+   "end": 44.427
+  },
+  {
+   "text": "But here's the crazy part. He never skipped training.",
+   "start": 44.527,
+   "end": 47.105
+  },
+  {
+   "text": "And every single week, the money landed.",
+   "start": 47.205,
+   "end": 49.1
+  },
+  {
+   "text": "His words? This world is about money. When you are offered those millions, you take them.",
+   "start": 49.2,
+   "end": 53.578
+  },
+  {
+   "text": "In his last three and a half years, he played one game.",
+   "start": 53.678,
+   "end": 56.439
+  },
+  {
+   "text": "Forty grand a week to sit and watch. Would you have walked away? Tell me below.",
+   "start": 56.539,
+   "end": 60.69
+  }
+ ],
+ "words": [
+  {
+   "word": "Chelsea",
+   "start": 0.25,
+   "end": 0.703
+  },
+  {
+   "word": "paid",
+   "start": 0.703,
+   "end": 0.986
+  },
+  {
+   "word": "this",
+   "start": 0.986,
+   "end": 1.269
+  },
+  {
+   "word": "man",
+   "start": 1.269,
+   "end": 1.496
+  },
+  {
+   "word": "a",
+   "start": 1.496,
+   "end": 1.609
+  },
+  {
+   "word": "reported",
+   "start": 1.609,
+   "end": 2.119
+  },
+  {
+   "word": "forty",
+   "start": 2.119,
+   "end": 2.459
+  },
+  {
+   "word": "thousand",
+   "start": 2.459,
+   "end": 2.969
+  },
+  {
+   "word": "pounds",
+   "start": 2.969,
+   "end": 3.365
+  },
+  {
+   "word": "a",
+   "start": 3.365,
+   "end": 3.478
+  },
+  {
+   "word": "week,",
+   "start": 3.478,
+   "end": 3.818
+  },
+  {
+   "word": "to",
+   "start": 3.818,
+   "end": 3.988
+  },
+  {
+   "word": "sit",
+   "start": 3.988,
+   "end": 4.215
+  },
+  {
+   "word": "in",
+   "start": 4.215,
+   "end": 4.384
+  },
+  {
+   "word": "the",
+   "start": 4.384,
+   "end": 4.611
+  },
+  {
+   "word": "stands.",
+   "start": 4.611,
+   "end": 5.064
+  },
+  {
+   "word": "Four",
+   "start": 5.164,
+   "end": 5.304
+  },
+  {
+   "word": "years.",
+   "start": 5.304,
+   "end": 5.544
+  },
+  {
+   "word": "Millions",
+   "start": 5.764,
+   "end": 5.924
+  },
+  {
+   "word": "of",
+   "start": 5.924,
+   "end": 6.144
+  },
+  {
+   "word": "pounds.",
+   "start": 6.144,
+   "end": 6.424
+  },
+  {
+   "word": "Just",
+   "start": 6.684,
+   "end": 6.784
+  },
+  {
+   "word": "twelve",
+   "start": 6.784,
+   "end": 7.024
+  },
+  {
+   "word": "games.",
+   "start": 7.024,
+   "end": 7.384
+  },
+  {
+   "word": "And",
+   "start": 7.816,
+   "end": 7.896
+  },
+  {
+   "word": "when",
+   "start": 7.896,
+   "end": 8.016
+  },
+  {
+   "word": "they",
+   "start": 8.016,
+   "end": 8.156
+  },
+  {
+   "word": "tried",
+   "start": 8.156,
+   "end": 8.356
+  },
+  {
+   "word": "to",
+   "start": 8.356,
+   "end": 8.496
+  },
+  {
+   "word": "get",
+   "start": 8.496,
+   "end": 8.636
+  },
+  {
+   "word": "rid",
+   "start": 8.636,
+   "end": 8.816
+  },
+  {
+   "word": "of",
+   "start": 8.816,
+   "end": 8.936
+  },
+  {
+   "word": "him,",
+   "start": 8.936,
+   "end": 9.096
+  },
+  {
+   "word": "he",
+   "start": 9.276,
+   "end": 9.376
+  },
+  {
+   "word": "said",
+   "start": 9.376,
+   "end": 9.596
+  },
+  {
+   "word": "no.",
+   "start": 9.596,
+   "end": 9.876
+  },
+  {
+   "word": "Meet",
+   "start": 10.213,
+   "end": 10.333
+  },
+  {
+   "word": "Winston",
+   "start": 10.333,
+   "end": 10.593
+  },
+  {
+   "word": "Bogarde.",
+   "start": 10.593,
+   "end": 11.053
+  },
+  {
+   "word": "A",
+   "start": 11.293,
+   "end": 11.313
+  },
+  {
+   "word": "Dutch",
+   "start": 11.313,
+   "end": 11.513
+  },
+  {
+   "word": "defender.",
+   "start": 11.513,
+   "end": 11.873
+  },
+  {
+   "word": "He'd",
+   "start": 12.378,
+   "end": 12.578
+  },
+  {
+   "word": "won",
+   "start": 12.578,
+   "end": 12.698
+  },
+  {
+   "word": "the",
+   "start": 12.698,
+   "end": 12.838
+  },
+  {
+   "word": "Champions",
+   "start": 12.838,
+   "end": 13.158
+  },
+  {
+   "word": "League",
+   "start": 13.158,
+   "end": 13.578
+  },
+  {
+   "word": "with",
+   "start": 13.578,
+   "end": 13.818
+  },
+  {
+   "word": "Ajax,",
+   "start": 13.818,
+   "end": 14.078
+  },
+  {
+   "word": "then",
+   "start": 14.718,
+   "end": 14.798
+  },
+  {
+   "word": "played",
+   "start": 14.798,
+   "end": 15.058
+  },
+  {
+   "word": "for",
+   "start": 15.058,
+   "end": 15.338
+  },
+  {
+   "word": "Milan",
+   "start": 15.338,
+   "end": 15.598
+  },
+  {
+   "word": "and",
+   "start": 15.598,
+   "end": 15.958
+  },
+  {
+   "word": "Barcelona.",
+   "start": 15.958,
+   "end": 16.238
+  },
+  {
+   "word": "In",
+   "start": 16.947,
+   "end": 17.027
+  },
+  {
+   "word": "two",
+   "start": 17.027,
+   "end": 17.407
+  },
+  {
+   "word": "thousand,",
+   "start": 17.907,
+   "end": 18.007
+  },
+  {
+   "word": "Chelsea",
+   "start": 18.007,
+   "end": 18.467
+  },
+  {
+   "word": "signed",
+   "start": 18.467,
+   "end": 18.707
+  },
+  {
+   "word": "him",
+   "start": 18.707,
+   "end": 18.807
+  },
+  {
+   "word": "on",
+   "start": 18.807,
+   "end": 18.887
+  },
+  {
+   "word": "a",
+   "start": 18.887,
+   "end": 19.107
+  },
+  {
+   "word": "free.",
+   "start": 19.487,
+   "end": 19.547
+  },
+  {
+   "word": "A",
+   "start": 19.547,
+   "end": 19.747
+  },
+  {
+   "word": "four-year",
+   "start": 19.747,
+   "end": 19.947
+  },
+  {
+   "word": "contract.",
+   "start": 19.947,
+   "end": 20.327
+  },
+  {
+   "word": "Two",
+   "start": 20.862,
+   "end": 20.942
+  },
+  {
+   "word": "weeks",
+   "start": 20.942,
+   "end": 21.142
+  },
+  {
+   "word": "later,",
+   "start": 21.142,
+   "end": 21.462
+  },
+  {
+   "word": "the",
+   "start": 21.462,
+   "end": 21.722
+  },
+  {
+   "word": "manager",
+   "start": 21.722,
+   "end": 22.042
+  },
+  {
+   "word": "who",
+   "start": 22.042,
+   "end": 22.322
+  },
+  {
+   "word": "signed",
+   "start": 22.322,
+   "end": 22.542
+  },
+  {
+   "word": "him",
+   "start": 22.542,
+   "end": 22.782
+  },
+  {
+   "word": "was",
+   "start": 22.782,
+   "end": 22.922
+  },
+  {
+   "word": "sacked.",
+   "start": 22.922,
+   "end": 23.162
+  },
+  {
+   "word": "The",
+   "start": 23.577,
+   "end": 23.637
+  },
+  {
+   "word": "new",
+   "start": 23.637,
+   "end": 23.737
+  },
+  {
+   "word": "boss,",
+   "start": 23.737,
+   "end": 23.957
+  },
+  {
+   "word": "Claudio",
+   "start": 24.197,
+   "end": 24.477
+  },
+  {
+   "word": "Ranieri,",
+   "start": 24.477,
+   "end": 24.917
+  },
+  {
+   "word": "didn't",
+   "start": 25.197,
+   "end": 25.377
+  },
+  {
+   "word": "want",
+   "start": 25.377,
+   "end": 25.517
+  },
+  {
+   "word": "him.",
+   "start": 25.517,
+   "end": 25.737
+  },
+  {
+   "word": "Bogarde",
+   "start": 25.99,
+   "end": 26.21
+  },
+  {
+   "word": "played",
+   "start": 26.21,
+   "end": 26.51
+  },
+  {
+   "word": "eleven",
+   "start": 26.51,
+   "end": 26.93
+  },
+  {
+   "word": "games",
+   "start": 26.93,
+   "end": 27.33
+  },
+  {
+   "word": "that",
+   "start": 27.33,
+   "end": 27.65
+  },
+  {
+   "word": "first",
+   "start": 27.65,
+   "end": 27.91
+  },
+  {
+   "word": "season.",
+   "start": 27.91,
+   "end": 28.35
+  },
+  {
+   "word": "Then",
+   "start": 28.77,
+   "end": 28.89
+  },
+  {
+   "word": "he",
+   "start": 28.89,
+   "end": 29.01
+  },
+  {
+   "word": "got",
+   "start": 29.01,
+   "end": 29.19
+  },
+  {
+   "word": "injured,",
+   "start": 29.19,
+   "end": 29.45
+  },
+  {
+   "word": "and",
+   "start": 29.45,
+   "end": 29.83
+  },
+  {
+   "word": "lost",
+   "start": 29.83,
+   "end": 30.07
+  },
+  {
+   "word": "his",
+   "start": 30.07,
+   "end": 30.33
+  },
+  {
+   "word": "place",
+   "start": 30.33,
+   "end": 30.55
+  },
+  {
+   "word": "for",
+   "start": 30.55,
+   "end": 30.83
+  },
+  {
+   "word": "good.",
+   "start": 30.83,
+   "end": 31.03
+  },
+  {
+   "word": "Chelsea",
+   "start": 31.417,
+   "end": 31.597
+  },
+  {
+   "word": "wanted",
+   "start": 31.597,
+   "end": 32.017
+  },
+  {
+   "word": "his",
+   "start": 32.017,
+   "end": 32.297
+  },
+  {
+   "word": "wages",
+   "start": 32.297,
+   "end": 32.517
+  },
+  {
+   "word": "off",
+   "start": 32.517,
+   "end": 32.957
+  },
+  {
+   "word": "the",
+   "start": 32.957,
+   "end": 33.157
+  },
+  {
+   "word": "books.",
+   "start": 33.157,
+   "end": 33.337
+  },
+  {
+   "word": "They",
+   "start": 33.757,
+   "end": 33.877
+  },
+  {
+   "word": "tried",
+   "start": 33.877,
+   "end": 34.057
+  },
+  {
+   "word": "to",
+   "start": 34.057,
+   "end": 34.237
+  },
+  {
+   "word": "sell",
+   "start": 34.237,
+   "end": 34.457
+  },
+  {
+   "word": "him,",
+   "start": 34.457,
+   "end": 34.697
+  },
+  {
+   "word": "or",
+   "start": 34.697,
+   "end": 34.917
+  },
+  {
+   "word": "pay",
+   "start": 34.917,
+   "end": 35.117
+  },
+  {
+   "word": "him",
+   "start": 35.117,
+   "end": 35.357
+  },
+  {
+   "word": "off.",
+   "start": 35.357,
+   "end": 35.577
+  },
+  {
+   "word": "He",
+   "start": 35.922,
+   "end": 35.982
+  },
+  {
+   "word": "refused.",
+   "start": 35.982,
+   "end": 36.222
+  },
+  {
+   "word": "No",
+   "start": 36.222,
+   "end": 36.702
+  },
+  {
+   "word": "club",
+   "start": 36.702,
+   "end": 36.982
+  },
+  {
+   "word": "would",
+   "start": 36.982,
+   "end": 37.122
+  },
+  {
+   "word": "match",
+   "start": 37.122,
+   "end": 37.302
+  },
+  {
+   "word": "his",
+   "start": 37.302,
+   "end": 37.522
+  },
+  {
+   "word": "wage.",
+   "start": 37.522,
+   "end": 37.762
+  },
+  {
+   "word": "So",
+   "start": 38.236,
+   "end": 38.336
+  },
+  {
+   "word": "they",
+   "start": 38.336,
+   "end": 38.456
+  },
+  {
+   "word": "dropped",
+   "start": 38.456,
+   "end": 38.676
+  },
+  {
+   "word": "him",
+   "start": 38.676,
+   "end": 38.976
+  },
+  {
+   "word": "to",
+   "start": 38.976,
+   "end": 39.116
+  },
+  {
+   "word": "the",
+   "start": 39.116,
+   "end": 39.196
+  },
+  {
+   "word": "reserves.",
+   "start": 39.196,
+   "end": 39.536
+  },
+  {
+   "word": "Then",
+   "start": 39.996,
+   "end": 40.076
+  },
+  {
+   "word": "made",
+   "start": 40.076,
+   "end": 40.276
+  },
+  {
+   "word": "him",
+   "start": 40.276,
+   "end": 40.456
+  },
+  {
+   "word": "train",
+   "start": 40.456,
+   "end": 40.696
+  },
+  {
+   "word": "with",
+   "start": 40.696,
+   "end": 41.016
+  },
+  {
+   "word": "the",
+   "start": 41.016,
+   "end": 41.116
+  },
+  {
+   "word": "kids.",
+   "start": 41.116,
+   "end": 41.316
+  },
+  {
+   "word": "In",
+   "start": 41.746,
+   "end": 41.826
+  },
+  {
+   "word": "his",
+   "start": 41.826,
+   "end": 41.906
+  },
+  {
+   "word": "last",
+   "start": 41.906,
+   "end": 42.106
+  },
+  {
+   "word": "season,",
+   "start": 42.106,
+   "end": 42.626
+  },
+  {
+   "word": "he",
+   "start": 42.886,
+   "end": 42.946
+  },
+  {
+   "word": "didn't",
+   "start": 42.946,
+   "end": 43.146
+  },
+  {
+   "word": "even",
+   "start": 43.146,
+   "end": 43.266
+  },
+  {
+   "word": "have",
+   "start": 43.266,
+   "end": 43.466
+  },
+  {
+   "word": "a",
+   "start": 43.466,
+   "end": 43.546
+  },
+  {
+   "word": "squad",
+   "start": 43.546,
+   "end": 43.786
+  },
+  {
+   "word": "number.",
+   "start": 43.786,
+   "end": 44.186
+  },
+  {
+   "word": "But",
+   "start": 44.527,
+   "end": 44.607
+  },
+  {
+   "word": "here's",
+   "start": 44.607,
+   "end": 44.887
+  },
+  {
+   "word": "the",
+   "start": 44.887,
+   "end": 44.987
+  },
+  {
+   "word": "crazy",
+   "start": 44.987,
+   "end": 45.127
+  },
+  {
+   "word": "part.",
+   "start": 45.127,
+   "end": 45.627
+  },
+  {
+   "word": "He",
+   "start": 45.887,
+   "end": 45.947
+  },
+  {
+   "word": "never",
+   "start": 45.947,
+   "end": 46.107
+  },
+  {
+   "word": "skipped",
+   "start": 46.107,
+   "end": 46.407
+  },
+  {
+   "word": "training.",
+   "start": 46.407,
+   "end": 46.767
+  },
+  {
+   "word": "And",
+   "start": 47.205,
+   "end": 47.265
+  },
+  {
+   "word": "every",
+   "start": 47.265,
+   "end": 47.465
+  },
+  {
+   "word": "single",
+   "start": 47.465,
+   "end": 47.725
+  },
+  {
+   "word": "week,",
+   "start": 47.725,
+   "end": 48.045
+  },
+  {
+   "word": "the",
+   "start": 48.045,
+   "end": 48.305
+  },
+  {
+   "word": "money",
+   "start": 48.305,
+   "end": 48.465
+  },
+  {
+   "word": "landed.",
+   "start": 48.465,
+   "end": 48.865
+  },
+  {
+   "word": "His",
+   "start": 49.2,
+   "end": 49.3
+  },
+  {
+   "word": "words?",
+   "start": 49.3,
+   "end": 49.56
+  },
+  {
+   "word": "This",
+   "start": 49.8,
+   "end": 49.88
+  },
+  {
+   "word": "world",
+   "start": 49.88,
+   "end": 50.18
+  },
+  {
+   "word": "is",
+   "start": 50.18,
+   "end": 50.36
+  },
+  {
+   "word": "about",
+   "start": 50.36,
+   "end": 50.54
+  },
+  {
+   "word": "money.",
+   "start": 50.54,
+   "end": 50.94
+  },
+  {
+   "word": "When",
+   "start": 50.94,
+   "end": 51.32
+  },
+  {
+   "word": "you",
+   "start": 51.32,
+   "end": 51.44
+  },
+  {
+   "word": "are",
+   "start": 51.44,
+   "end": 51.56
+  },
+  {
+   "word": "offered",
+   "start": 51.56,
+   "end": 51.86
+  },
+  {
+   "word": "those",
+   "start": 51.86,
+   "end": 52.18
+  },
+  {
+   "word": "millions,",
+   "start": 52.18,
+   "end": 52.48
+  },
+  {
+   "word": "you",
+   "start": 52.48,
+   "end": 52.92
+  },
+  {
+   "word": "take",
+   "start": 52.92,
+   "end": 53.1
+  },
+  {
+   "word": "them.",
+   "start": 53.1,
+   "end": 53.38
+  },
+  {
+   "word": "In",
+   "start": 53.678,
+   "end": 53.758
+  },
+  {
+   "word": "his",
+   "start": 53.758,
+   "end": 53.838
+  },
+  {
+   "word": "last",
+   "start": 53.838,
+   "end": 54.038
+  },
+  {
+   "word": "three",
+   "start": 54.038,
+   "end": 54.398
+  },
+  {
+   "word": "and",
+   "start": 54.398,
+   "end": 54.518
+  },
+  {
+   "word": "a",
+   "start": 54.518,
+   "end": 54.558
+  },
+  {
+   "word": "half",
+   "start": 54.558,
+   "end": 54.778
+  },
+  {
+   "word": "years,",
+   "start": 54.778,
+   "end": 55.058
+  },
+  {
+   "word": "he",
+   "start": 55.358,
+   "end": 55.398
+  },
+  {
+   "word": "played",
+   "start": 55.398,
+   "end": 55.598
+  },
+  {
+   "word": "one",
+   "start": 55.598,
+   "end": 55.878
+  },
+  {
+   "word": "game.",
+   "start": 55.878,
+   "end": 56.138
+  },
+  {
+   "word": "Forty",
+   "start": 56.539,
+   "end": 56.739
+  },
+  {
+   "word": "grand",
+   "start": 56.739,
+   "end": 56.979
+  },
+  {
+   "word": "a",
+   "start": 56.979,
+   "end": 57.219
+  },
+  {
+   "word": "week",
+   "start": 57.219,
+   "end": 57.338
+  },
+  {
+   "word": "to",
+   "start": 57.338,
+   "end": 57.539
+  },
+  {
+   "word": "sit",
+   "start": 57.539,
+   "end": 57.739
+  },
+  {
+   "word": "and",
+   "start": 57.739,
+   "end": 57.939
+  },
+  {
+   "word": "watch.",
+   "start": 57.939,
+   "end": 58.239
+  },
+  {
+   "word": "Would",
+   "start": 58.619,
+   "end": 58.739
+  },
+  {
+   "word": "you",
+   "start": 58.739,
+   "end": 58.859
+  },
+  {
+   "word": "have",
+   "start": 58.859,
+   "end": 58.979
+  },
+  {
+   "word": "walked",
+   "start": 58.979,
+   "end": 59.119
+  },
+  {
+   "word": "away?",
+   "start": 59.119,
+   "end": 59.479
+  },
+  {
+   "word": "Tell",
+   "start": 59.779,
+   "end": 59.919
+  },
+  {
+   "word": "me",
+   "start": 59.919,
+   "end": 60.059
+  },
+  {
+   "word": "below.",
+   "start": 60.059,
+   "end": 60.338
+  }
+ ]
+}

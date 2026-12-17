@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+<style id="fcss"></style>
+<style> html, body { background: #0A1020; } </style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<div id="captions" class="v2"></div>
+</div>
+
+<script type="module">
+// 006 Paid millions to sit in the stands (Winston Bogarde, Chelsea 2000-04). Facts + sources: brain/Videos/006.
+// FLOW style + REAL SETTINGS (user 2026-12-17): stands, office, dugout, training ground, dressing room, press room, London.
+// Hero prop: the weekly payslip (£40,000). Recurring place: the empty stand.
+import { clamp, lerp, ease, rng, set, pop, drawOn, makeCaptions2, loadTimeline, sfx, collectCues } from '../../engine/motion.js';
+import { footballCss, trophy, phone } from '../../engine/football2d.js';
+import { hero, heroCss, heroLive, HINK } from '../../engine/hero2d.js';
+import { flow, nameChip } from '../../engine/flow.js';
+import { bigBall, banSign, checkBadge, crossBadge, qmark, bigNum, banknote, cashStack, envelope, star } from '../../engine/props2d.js';
+import { stands, standsFront, dugout, dugoutFront, office, deskFront, training, dressingRoom, pressRoom, pressTable, londonNight, pitchView } from '../../engine/sets2d.js';
+
+document.getElementById('fcss').textContent = footballCss + heroCss;
+const TL = await loadTimeline();
+const S = (i) => TL.sentences[i].start;
+const N = (i) => TL.sentences[i + 1]?.start ?? TL.duration;
+const W = (i, w) => {
+  const inS = TL.words.filter((x) => x.start >= S(i) - 0.05 && x.start < N(i));
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const hit = inS.find((x) => norm(x.word) === w) || inS.find((x) => norm(x.word).includes(w));
+  if (!hit) console.warn('cue not found', i, w);
+  return hit ? hit.start : S(i);
+};
+const $ = (id) => document.getElementById(id);
+window.VIDEO = { width: 1080, height: 1920, fps: 30, duration: TL.duration };
+
+// ---------- cast (stylised; era 2000-04). Club badge = a plain CFC roundel (the current crest only dates from 2005) ----------
+const CFC = (s = 1) => `<g transform="scale(${s})"><circle r="44" fill="#0A4BA8" stroke="#FFF" stroke-width="7"/><text y="14" text-anchor="middle" style="font:900 34px Inter,sans-serif" fill="#FFF">CFC</text></g>`;
+const CHE_KIT = { c1: '#0A4BA8', c2: '#FFFFFF' };
+const BOG = { hair: 'bald', skin: '#4A2E20', eyeColor: '#2A1A10', beard: 'goatee', hairColor: '#120C08', kit: CHE_KIT, badge: `<g transform="translate(-10 -20)">${CFC(0.8)}</g>` };
+const BOG_NED = { ...BOG, kit: { c1: '#FF7A00', c2: '#FFFFFF' }, badge: '' };
+const BOG_SUIT = { ...BOG, kit: { c1: '#24242C', c2: '#0A4BA8', type: 'suit' }, badge: '' };
+const VIALLI = { hair: 'bald', skin: '#E2B48E', beard: 'stubble', hairColor: '#3A3030', eyeColor: '#3A2A1C', kit: { c1: '#1C2230', c2: '#0A4BA8', type: 'suit' } };
+const RANIERI = { hair: 'slick', hairColor: '#9A9AA2', skin: '#E8BC98', age: 'old', eyeColor: '#3A2A1C', kit: { c1: '#1C2230', c2: '#0A4BA8', type: 'suit' } };
+const EXEC = { hair: 'recede', hairColor: '#B8B8C0', skin: '#F0C8A8', age: 'old', eyeColor: '#4A6A8A', kit: { c1: '#2A2A33', c2: '#B0182C', type: 'suit' } };
+const KID = (i) => ({ hair: ['crop', 'fade', 'spiky'][i % 3], hairColor: ['#3A2A1E', '#16110E', '#A77E48'][i % 3], skin: ['#F0C7A2', '#8A5A3C', '#E9BE98'][i % 3], eyeColor: '#3A2A1C', kit: { c1: '#3A5AA8', c2: '#FFFFFF' } });
+
+const P = (id, x, y, inner, s = 1) => `<g transform="translate(${x} ${y})${s !== 1 ? ` scale(${s})` : ''}"><g id="${id}">${inner}</g></g>`;
+const HERO = (id, look, o = {}) => `<g transform="translate(${o.x ?? 540} ${o.y ?? 930}) scale(${o.s ?? 1.55})">${hero({ id, ...look, ...o.f })}</g>`;
+const SH = [];
+const shot = (id, at, theme, tr, html, anim, opts = {}) => SH.push({ id, at, theme, tr, html, anim, ...opts });
+let F;
+const kick = (at) => F.kick(at);
+function slam(id, t, start, extra = '') {
+  const p = clamp((t - start) / 0.22);
+  if (p > 0 && t - start < 0.3) kick(start);
+  sfx('slam', start);
+  set($(id), { opacity: p > 0 ? 1 : 0, transform: `${extra} scale(${p === 0 ? 0 : lerp(2.4, 1, ease.out(p))})` });
+}
+// ---------- props for this story ----------
+// weekly payslip (hero prop). Scene sets #id-amt text.
+const payslip = (id) => `<g id="${id}"><rect x="-300" y="-380" width="600" height="760" rx="14" fill="#FFFDF4" stroke="${HINK}" stroke-width="8"/>
+  <rect x="-300" y="-380" width="600" height="130" rx="14" fill="#0A4BA8" stroke="${HINK}" stroke-width="8"/>
+  <g transform="translate(-200 -315)">${CFC(0.9)}</g><text x="40" y="-298" text-anchor="middle" style="font:900 54px Inter,sans-serif" fill="#FFF">PAYSLIP</text>
+  ${[0, 1, 2].map((i) => `<path d="M-240,${-180 + i * 60} L${120 - i * 60},${-180 + i * 60}" stroke="rgba(40,30,20,0.3)" stroke-width="16" stroke-linecap="round"/>`).join('')}
+  <path d="M-240,40 L240,40" stroke="${HINK}" stroke-width="4" stroke-dasharray="14 10"/>
+  <text x="-240" y="120" style="font:800 40px 'Courier New',monospace" fill="#5A5A66">WEEKLY</text>
+  <text id="${id}-amt" x="240" y="250" text-anchor="end" style="font:900 120px Inter,sans-serif" fill="#1E8A4A">£0</text></g>`;
+const popcorn = () => `<path d="M-70,-120 L70,-120 L50,60 L-50,60 Z" fill="#FFF" stroke="${HINK}" stroke-width="6"/>
+  ${[-50, -20, 10, 40].map((x) => `<path d="M${x},-120 L${x * 0.75},60" stroke="#E8293B" stroke-width="16"/>`).join('')}
+  ${[[-50, -140], [-15, -160], [25, -150], [55, -135], [-30, -125], [10, -130]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="26" fill="#FFF3C8" stroke="${HINK}" stroke-width="4"/>`).join('')}`;
+const calendar = (id) => `<g id="${id}"><rect x="-260" y="-290" width="520" height="580" rx="34" fill="#FFF8EC" stroke="${HINK}" stroke-width="8"/>
+  <rect x="-260" y="-290" width="520" height="150" rx="34" fill="#0A4BA8" stroke="${HINK}" stroke-width="8"/><rect x="-252" y="-180" width="504" height="40" fill="#0A4BA8"/>
+  <text id="${id}-y" y="130" text-anchor="middle" style="font:900 200px Inter,sans-serif" fill="${HINK}">2000</text>
+  ${[-150, 150].map((x) => `<rect x="${x - 16}" y="-320" width="32" height="70" rx="12" fill="#C9CED8" stroke="${HINK}" stroke-width="5"/>`).join('')}</g>`;
+const shirt = (c1, c2, stripes = '', num = '') => `<g><path d="M-70,-110 L-30,-130 L30,-130 L70,-110 L100,-40 L66,-26 L66,130 L-66,130 L-66,-26 L-100,-40 Z" fill="${c1}" stroke="${HINK}" stroke-width="6"/>
+  ${stripes ? `<clipPath id="sc${c1.slice(1)}${stripes.slice(1)}"><path d="M-66,-120 L66,-120 L66,130 L-66,130 Z"/></clipPath><g clip-path="url(#sc${c1.slice(1)}${stripes.slice(1)})">${[-52, -12, 28].map((x) => `<rect x="${x}" y="-130" width="22" height="270" fill="${stripes}"/>`).join('')}</g>` : ''}
+  <path d="M-30,-130 L0,-100 L30,-130" stroke="${c2}" stroke-width="8" fill="none"/>${num ? `<text y="70" text-anchor="middle" style="font:900 90px Inter,sans-serif" fill="${c2}">${num}</text>` : ''}</g>`;
+const contract = (id) => `<g id="${id}"><rect x="-260" y="-340" width="520" height="680" rx="10" fill="#FFFDF4" stroke="${HINK}" stroke-width="7"/>
+  <g transform="translate(0 -250)">${CFC(1)}</g>
+  ${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M-200,${-150 + i * 50} L${200 - (i % 3) * 50},${-150 + i * 50}" stroke="rgba(40,30,20,0.28)" stroke-width="12" stroke-linecap="round"/>`).join('')}
+  <path d="M-200,230 L200,230" stroke="${HINK}" stroke-width="4"/>
+  <path id="${id}-sig" pathLength="1" d="M-170,215 C-140,150 -110,250 -80,190 C-60,150 -40,240 -10,200 C20,160 40,230 70,190 C90,170 120,200 160,180" fill="none" stroke="#1A3AA8" stroke-width="8" stroke-linecap="round" stroke-dasharray="1"/></g>`;
+const RN = rng(5); const NOTES = Array.from({ length: 14 }, () => ({ x: RN() * 1080, d: RN() * 0.8, r: (RN() - 0.5) * 80, v: 900 + RN() * 500, s: 0.5 + RN() * 0.35 }));
+const RAIN = (id) => NOTES.map((n, i) => `<g id="${id}${i}" transform="translate(-999 -999)"><g transform="scale(${n.s.toFixed(2)})">${banknote('50').replace(/€/g, '£')}</g></g>`).join('');
+const rain = (id, t, a) => NOTES.forEach((n, i) => { const k = t - a - n.d; $(id + i).setAttribute('transform', k < 0 ? 'translate(-999 -999)' : `translate(${(n.x + Math.sin(k * 3 + i) * 60).toFixed(1)} ${(-150 + k * n.v).toFixed(1)}) rotate(${(n.r + k * 90 * (i % 2 ? 1 : -1)).toFixed(1)})`); });
+const count = (id, t, a, to, dur = 0.8, pre = '£') => { const v = Math.round(to * ease.out(clamp((t - a) / dur))); $(id).textContent = `${pre}${v.toLocaleString('en-GB')}`; };
+const dim = (bg, o = 0.45) => `${bg}<rect width="1080" height="1920" fill="rgba(6,10,20,${o})"/>`;
+
+// ================= HOOK (money first, no quiz) =================
+shot('h-stand', 0, 'blue', 'cut', `
+  ${HERO('hb0', BOG, { y: 1000, s: 1.4, f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}
+  ${standsFront(1430)}${P('hb0-pc', 840, 1430, popcorn(), 1.1)}
+  ${nameChip('hb0-chip', '2000', 'CHELSEA', { col: '#6FB0FF' })}`,
+(t, a) => { heroLive('hb0', t, { look: 0 }); pop('hb0-chip', t, 0.2, 0.3); pop('hb0-pc', t, 0.1, 0.3); }, { bg: stands() });
+
+shot('h-pay', W(0, 'reported') - 0.1, 'gold', 'zoom', `${RAIN('hpn')}${P('hp', 540, 860, payslip('hpx'), 1.15)}`,
+(t, a) => { pop('hp', t, a, 0.25, `rotate(${(-3 + Math.sin(t * 2) * 1.5).toFixed(1)}deg)`); rain('hpn', t, a); count('hpx-amt', t, a + 0.3, 40000, 0.9); if (t > a + 1.2) kick(a + 1.2); }, { bg: dim(office(), 0.35) });
+
+shot('h-sit', W(0, 'sit') - 0.1, 'blue', 'whipR', `
+  ${HERO('hb1', BOG, { x: 620, y: 1110, s: 0.55, f: { eyes: 'normal', brows: 'neutral', mouth: 'smile' } })}
+  <g transform="translate(0 -330)">${standsFront(1500)}</g>${P('hb1-pc', 720, 1180, popcorn(), 0.45)}`,
+(t, a) => { heroLive('hb1', t, { look: 0.3, seed: 0.4 }); pop('hb1-pc', t, a + 0.15, 0.25); }, { bg: stands() });
+
+shot('h-4y', S(1), 'blue', 'whipL', `${P('cal', 540, 860, calendar('calx'))}`,
+(t, a) => { pop('cal', t, a, 0.25); const y = 2000 + clamp(Math.floor((t - a) / 0.11), 0, 4); $('calx-y').textContent = y; [1, 2, 3, 4].forEach((i) => sfx('ticks', a + i * 0.11, { n: 1, gap: 0.1 })); }, { bg: office() });
+
+shot('h-mil', W(1, 'millions') - 0.1, 'gold', 'zoom', `
+  ${P('hm0', 330, 1290, cashStack(8), 0.9)}${P('hm1', 760, 1310, cashStack(11), 0.9)}${P('hm2', 540, 1420, cashStack(6), 1.1)}${deskFront(1500)}`,
+(t, a) => { [0, 1, 2].forEach((i) => slam('hm' + i, t, a + i * 0.08)); sfx('cash', a + 0.25); }, { bg: office() });
+
+shot('h-12', W(1, 'twelve') - 0.1, 'green', 'whipR', `${P('h12b', 300, 1150, bigBall(120))}${P('h12', 640, 1050, bigNum('12', 420, '#FFFFFF'))}`,
+(t, a) => { slam('h12', t, a + 0.05); pop('h12b', t, a, 0.25, `rotate(${((t - a) * 200).toFixed(0)}deg)`); }, { bg: pitchView() });
+
+shot('h-no', S(2), 'blue', 'whipL', `
+  ${HERO('hb2', BOG_SUIT, { f: { eyes: 'narrow', brows: 'neutral', mouth: 'smirk' } })}${deskFront(1430)}
+  ${P('hn-c', 300, 1420, contract('hnx'), 0.4)}${P('hn-x', 820, 520, crossBadge(130))}`,
+(t, a) => { heroLive('hb2', t, { look: 0, seed: 0.3 }); set($('hnx-sig'), { opacity: 0 }); pop('hn-c', t, a + 0.1, 0.25, 'rotate(-8deg)'); slam('hn-x', t, W(2, 'no') - 0.05); }, { bg: office() });
+
+// ================= WHO =================
+shot('w-meet', S(3), 'blue', 'whipR', `
+  ${HERO('hb3', BOG, { f: { eyes: 'normal', brows: 'neutral', mouth: 'smile' } })}
+  ${nameChip('hb3-chip', 'THE DEFENDER', 'WINSTON BOGARDE', { col: '#6FB0FF' })}`,
+(t, a) => { heroLive('hb3', t, { look: 0.2, seed: 0.2 }); pop('hb3-chip', t, W(3, 'winston') - 0.05, 0.3); sfx('pop', W(3, 'winston') - 0.05); }, { bg: dressingRoom({ shirt: '#0A4BA8' }) });
+
+shot('w-dutch', W(3, 'dutch') - 0.1, 'blue', 'whipL', `${HERO('hb4', BOG_NED, { f: { eyes: 'normal', brows: 'angry', mouth: 'grit' } })}`,
+(t, a) => { heroLive('hb4', t, { look: -0.4, seed: 0.6 }); }, { bg: pitchView({ home: '#FF7A00', away: '#FFFFFF' }) });
+
+const CONF = Array.from({ length: 30 }, (_, i) => ({ x: (i * 137) % 1080, d: (i % 7) * 0.05, c: ['#FFD23F', '#FFFFFF', '#E8293B'][i % 3], v: 500 + (i * 53) % 400 }));
+shot('w-cl', S(4), 'gold', 'zoom', `<circle cx="540" cy="820" r="420" fill="url(#lampglow)"/>${P('wcl', 540, 1160, trophy({ c: '#E9EDF3' }), 2.4)}
+  ${CONF.map((c, i) => `<rect id="cf${i}" width="18" height="30" fill="${c.c}" transform="translate(-99 -99)"/>`).join('')}`,
+(t, a) => { pop('wcl', t, a, 0.3, `rotate(${(Math.sin(t * 3) * 3).toFixed(1)}deg)`);
+  CONF.forEach((c, i) => { const k = t - a - c.d; $('cf' + i).setAttribute('transform', k < 0 ? 'translate(-99 -99)' : `translate(${(c.x + Math.sin(k * 4 + i) * 40).toFixed(0)} ${(-40 + k * c.v).toFixed(0)}) rotate(${(k * 300 + i * 20).toFixed(0)})`); }); }, { bg: pitchView({ home: '#E8293B', away: '#FFFFFF' }) });
+
+shot('w-clubs', W(4, 'milan') - 0.1, 'blue', 'whipR', `
+  ${P('sh0', 220, 800, shirt('#FFFFFF', '#E8293B', '', ''), 1.4)}${P('sh1', 540, 800, shirt('#C8102E', '#FFFFFF', '#111111'), 1.4)}${P('sh2', 860, 800, shirt('#A50044', '#FFD23F', '#004D98'), 1.4)}
+  <rect x="150" y="764" width="140" height="22" fill="#E8293B"/>`,
+(t, a) => { pop('sh0', t, a, 0.25); pop('sh1', t, W(4, 'milan') - 0.05, 0.25); pop('sh2', t, W(4, 'barcelona') - 0.05, 0.25); sfx('pop', W(4, 'milan') - 0.05); sfx('pop', W(4, 'barcelona') - 0.05); },
+{ bg: dressingRoom({ nums: [] }) });
+
+// ================= THE DEAL =================
+shot('d-london', S(5), 'purple', 'whipL', `${HERO('hb5', BOG_SUIT, { x: 380, y: 1100, s: 1.1, f: { eyes: 'normal', brows: 'up', mouth: 'grin' } })}
+  ${P('dl-n', 820, 560, bigNum('2000', 150, '#FFD23F'))}`,
+(t, a) => { heroLive('hb5', t, { look: 0.5, lookY: -0.4, seed: 0.5 }); pop('dl-n', t, a + 0.1, 0.3); }, { bg: londonNight() });
+
+shot('d-sign', W(5, 'signed') - 0.1, 'blue', 'zoom', `${P('ds', 540, 860, contract('dsx'), 1.25)}${P('ds-0', 820, 470, bigNum('£0', 170, '#7FE08B'))}`,
+(t, a) => { pop('ds', t, a, 0.25); drawOn('dsx-sig', t, a + 0.15, 0.6); sfx('pen', a + 0.15, { dur: 0.6 }); slam('ds-0', t, W(5, 'free') - 0.05, 'rotate(-8deg)'); }, { bg: dim(office(), 0.3) });
+
+shot('d-4', W(5, 'four-year') - 0.1, 'blue', 'whipR', `${P('d4c', 540, 860, calendar('d4x'))}`,
+(t, a) => { pop('d4c', t, a, 0.2); const y = 2000 + clamp(Math.floor((t - a - 0.1) / 0.09), 0, 4); $('d4x-y').textContent = y; }, { bg: office() });
+
+shot('d-vialli', S(6), 'blue', 'whipL', `
+  ${HERO('hv', VIALLI, { y: 1000, s: 1.35, f: { eyes: 'normal', brows: 'neutral', mouth: 'smile' } })}${dugoutFront()}
+  ${nameChip('hv-chip', 'THE MANAGER', 'GIANLUCA VIALLI', { col: '#6FB0FF' })}${P('hv-x', 540, 900, crossBadge(200))}`,
+(t, a) => { heroLive('hv', t, { look: 0.3, seed: 0.8 }); pop('hv-chip', t, a + 0.1, 0.3); slam('hv-x', t, W(6, 'sacked') - 0.05); }, { bg: dugout() });
+
+shot('d-ranieri', S(7), 'blue', 'whipR', `
+  ${HERO('hr', RANIERI, { y: 1000, s: 1.35, f: { eyes: 'narrow', brows: 'angry', mouth: 'frown' } })}${dugoutFront()}
+  ${nameChip('hr-chip', 'NEW BOSS', 'CLAUDIO RANIERI', { col: '#6FB0FF' })}${P('hr-b', 860, 560, banSign(110))}`,
+(t, a) => { heroLive('hr', t, { look: -0.6, seed: 0.1 }); pop('hr-chip', t, W(7, 'claudio') - 0.05, 0.3); sfx('pop', W(7, 'claudio') - 0.05); slam('hr-b', t, W(7, "didn't") - 0.05); }, { bg: dugout() });
+
+shot('d-11', S(8), 'green', 'whipL', `${HERO('hb6', BOG, { x: 360, y: 1120, s: 1.1, f: { eyes: 'normal', brows: 'angry', mouth: 'grit' } })}${P('d11', 820, 600, `<text id="d11t" y="94" text-anchor="middle" style="font:900 260px Inter,sans-serif;paint-order:stroke;stroke:${HINK};stroke-width:13px;stroke-linejoin:round" fill="#FFFFFF">0</text>`)}`,
+(t, a) => { heroLive('hb6', t, { look: 0.5, seed: 0.9 }); count('d11t', t, W(8, 'eleven') - 0.1, 11, 0.5, ''); pop('d11', t, W(8, 'eleven') - 0.1, 0.25); }, { bg: pitchView() });
+
+shot('d-inj', W(8, 'injured') - 0.1, 'red', 'whipU', `${HERO('hb7', BOG, { f: { eyes: 'closed', brows: 'up', mouth: 'grit' } })}<circle id="inj-r" cx="540" cy="1650" r="0" fill="none" stroke="#FF5468" stroke-width="16"/>`,
+(t, a) => { heroLive('hb7', t, { seed: 0.3, bob: 2.5 }); kick(a + 0.05); const k = (t - a) % 0.5; $('inj-r').setAttribute('r', (k * 700).toFixed(0)); $('inj-r').style.opacity = 1 - k * 2; sfx('hit', a + 0.05); }, { bg: pitchView() });
+
+shot('d-bench', W(8, 'lost') - 0.1, 'blue', 'whipD', `${HERO('hb8', BOG, { x: 820, y: 1060, s: 0.9, f: { eyes: 'normal', brows: 'up', mouth: 'frown' } })}${dugoutFront()}`,
+(t, a) => { heroLive('hb8', t, { look: -0.6, lookY: 0.6, seed: 0.6 }); }, { bg: dugout() });
+
+// ================= THE STANDOFF =================
+shot('s-wages', S(9), 'blue', 'whipR', `
+  ${HERO('he', EXEC, { x: 300, y: 1060, s: 1.05, f: { eyes: 'narrow', brows: 'angry', mouth: 'frown' } })}${deskFront(1430)}
+  ${P('sw-p', 780, 1080, payslip('swx'), 0.62)}<ellipse id="sw-ring" pathLength="1" cx="780" cy="1210" rx="200" ry="70" fill="none" stroke="#E8293B" stroke-width="12" stroke-dasharray="1"/>`,
+(t, a) => { heroLive('he', t, { look: 0.8, lookY: 0.5, seed: 0.2 }); $('swx-amt').textContent = '£40,000'; pop('sw-p', t, a + 0.05, 0.25, 'rotate(4deg)'); drawOn('sw-ring', t, W(9, 'wages'), 0.4); sfx('pen', W(9, 'wages'), { dur: 0.4 }); }, { bg: office() });
+
+shot('s-sell', W(9, 'sell') - 0.1, 'blue', 'whipL', `
+  ${P('ss-s', 380, 860, `<g transform="rotate(-6)">${shirt('#0A4BA8', '#FFFFFF', '', '')}</g>`, 2.2)}
+  ${P('ss-tag', 720, 640, `<path d="M-150,-70 L120,-70 L180,0 L120,70 L-150,70 Z" fill="#FFD23F" stroke="${HINK}" stroke-width="7"/><circle cx="120" r="14" fill="${HINK}"/><text x="-20" y="22" text-anchor="middle" style="font:900 60px Inter,sans-serif" fill="${HINK}">SALE</text>`)}
+  ${P('ss-env', 760, 1180, envelope('ssx'), 0.8)}`,
+(t, a) => { pop('ss-s', t, a, 0.25); slam('ss-tag', t, a + 0.1, `rotate(${(-8 + Math.sin(t * 5) * 4).toFixed(1)}deg)`); slam('ss-env', t, W(9, 'pay') - 0.05, 'rotate(6deg)'); set($('ssx-cash'), { transform: 'translateY(-120px)' }); }, { bg: dressingRoom({ nums: [] }) });
+
+shot('s-refuse', S(10), 'blue', 'whipR', `${HERO('hb9', BOG_SUIT, { f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}${deskFront(1430)}${P('sr-x', 840, 520, crossBadge(140))}`,
+(t, a) => { heroLive('hb9', t, { look: 0, seed: 0.7 }); slam('sr-x', t, W(10, 'refused') - 0.02); }, { bg: office() });
+
+shot('s-match', W(10, 'match') - 0.1, 'gold', 'zoom', `
+  ${P('sm0', 330, 1260, cashStack(12), 1.0)}${P('sm0c', 330, 980, CFC(1.4))}
+  ${P('sm1', 760, 1320, cashStack(3), 0.8)}${P('sm1q', 760, 1060, qmark(220, '#FFFFFF'))}${deskFront(1500)}`,
+(t, a) => { pop('sm0', t, a, 0.25); pop('sm0c', t, a + 0.1, 0.25); pop('sm1', t, a + 0.2, 0.25); slam('sm1q', t, a + 0.35); }, { bg: office() });
+
+shot('s-res', S(11), 'green', 'whipL', `${HERO('hb10', { ...BOG, kit: { c1: '#3A5AA8', c2: '#FFFFFF' } }, { x: 560, y: 1050, s: 1.15, f: { eyes: 'normal', brows: 'up', mouth: 'flat' } })}`,
+(t, a) => { heroLive('hb10', t, { look: -0.5, seed: 0.4 }); }, { bg: training() });
+
+shot('s-kids', W(11, 'kids') - 0.1, 'green', 'whipR', `
+  ${HERO('hb11', { ...BOG, kit: { c1: '#3A5AA8', c2: '#FFFFFF' } }, { x: 540, y: 980, s: 1.2, f: { eyes: 'wide', brows: 'up', mouth: 'flat' } })}
+  ${[0, 1, 2].map((i) => HERO('kid' + i, KID(i), { x: 170 + i * 370, y: 1460, s: 0.62, f: { eyes: 'wide', brows: 'up', mouth: 'grin' } })).join('')}`,
+(t, a) => { heroLive('hb11', t, { look: 0.6, lookY: 0.7, seed: 0.5 }); [0, 1, 2].forEach((i) => { heroLive('kid' + i, t, { look: 0.3 - i * 0.3, lookY: -0.7, seed: i * 0.3, bob: 2 }); pop('kid' + i, t, a + i * 0.08, 0.25); }); }, { bg: training() });
+
+shot('s-num', S(12), 'blue', 'whipL', `
+  ${P('sn-q', 540, 560, `<g transform="translate(0 0)">${shirt('#0A4BA8', '#FFFFFF', '', '?')}</g>`, 1.0)}
+  <rect id="sn-hl" x="430" y="400" width="220" height="320" rx="20" fill="none" stroke="#FFD23F" stroke-width="10"/>`,
+(t, a) => { pop('sn-q', t, W(12, 'squad') - 0.1, 0.3); $('sn-hl').style.opacity = t > W(12, 'squad') - 0.1 ? 0.5 + 0.5 * Math.sin(t * 10) : 0; }, { bg: dressingRoom({ shirt: '#0A4BA8', nums: [3, 6, '', 9, 11] }) });
+
+// ================= RE-HOOK =================
+shot('r-crazy', S(13), 'green', 'whipU', `${HERO('hb12', { ...BOG, kit: { c1: '#3A5AA8', c2: '#FFFFFF' } }, { f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}${P('rc-ok', 840, 520, checkBadge(130))}`,
+(t, a) => { heroLive('hb12', t, { look: 0, seed: 0.1 }); if (t > W(13, 'crazy')) kick(W(13, 'crazy')); slam('rc-ok', t, W(13, 'skipped') - 0.05); }, { bg: training() });
+
+shot('r-money', S(14), 'gold', 'dissolve', `${P('rm-p', 540, 820, payslip('rmx'), 1.0)}${[0, 1, 2, 3].map((i) => P('rm' + i, 200 + i * 230, 1360, cashStack(4 + i * 2), 0.7)).join('')}${deskFront(1520)}`,
+(t, a) => { pop('rm-p', t, a, 0.2); $('rmx-amt').textContent = '£40,000'; [0, 1, 2, 3].forEach((i) => { slam('rm' + i, t, a + 0.2 + i * 0.28); }); sfx('cash', W(14, 'landed')); }, { bg: office() });
+
+shot('r-quote', S(15), 'blue', 'whipR', `
+  ${HERO('hb13', BOG_SUIT, { y: 1000, s: 1.35, f: { eyes: 'narrow', brows: 'neutral', mouth: 'smirk' } })}${pressTable(1440)}
+  ${nameChip('hq-chip', 'HIS WORDS', 'BOGARDE', { col: '#6FB0FF' })}`,
+(t, a) => { heroLive('hb13', t, { look: 0, seed: 0.9 }); pop('hq-chip', t, a + 0.1, 0.3); }, { bg: pressRoom({ mark: CFC(0.9) }) });
+
+shot('r-mill', W(15, 'millions') - 0.1, 'gold', 'zoom', `${RAIN('rmn')}${P('rmm', 540, 1050, cashStack(10), 1.5)}`,
+(t, a) => { rain('rmn', t, a); slam('rmm', t, a + 0.05); sfx('cash', a + 0.3); }, { bg: dim(pressRoom({ mark: CFC(0.9) }), 0.4) });
+
+shot('r-one', S(16), 'blue', 'whipL', `
+  ${HERO('hb14', BOG, { x: 620, y: 1110, s: 0.55, f: { eyes: 'normal', brows: 'neutral', mouth: 'smile' } })}
+  <g transform="translate(0 -330)">${standsFront(1500)}</g>${P('r1', 330, 640, bigNum('1', 380, '#FFD23F'))}${P('r1b', 330, 980, bigBall(70))}`,
+(t, a) => { heroLive('hb14', t, { look: 0.3, seed: 0.2 }); slam('r1', t, W(16, 'one') - 0.05); pop('r1b', t, W(16, 'one') + 0.1, 0.25); }, { bg: stands() });
+
+// ================= CTA (twin callback) =================
+shot('c-split', S(17), 'blue', 'wipe', `
+  <clipPath id="cs-top"><rect width="1080" height="955"/></clipPath><clipPath id="cs-bot"><rect y="965" width="1080" height="955"/></clipPath>
+  <g clip-path="url(#cs-top)"><g transform="translate(0 -480)">${stands({ id: 'cst' })}</g>${HERO('hb15', BOG, { y: 700, s: 0.95, f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}
+    <g transform="translate(0 -560)">${standsFront(1420)}</g>${P('cs-pc', 800, 860, popcorn(), 0.8)}</g>
+  <g clip-path="url(#cs-bot)"><g transform="translate(0 500)">${office({ id: 'cso' })}</g>${P('cs-p', 540, 1420, payslip('csx'), 0.72)}</g>
+  <rect y="952" width="1080" height="16" fill="#FFF6D8" style="filter:drop-shadow(0 0 16px #FFE6A0)"/>`,
+(t, a) => { heroLive('hb15', t, { look: 0 }); $('csx-amt').textContent = '£40,000'; slam('cs-p', t, a + 0.05, 'rotate(-3deg)'); pop('cs-pc', t, W(17, 'sit') - 0.05, 0.25); });
+
+shot('c-q', W(17, 'would') - 0.1, 'blue', 'whipL', `
+  ${HERO('hb16', BOG, { f: { eyes: 'normal', brows: 'neutral', mouth: 'grin' } })}
+  ${P('cq-n', 200, 520, crossBadge(120))}${P('cq-y', 880, 520, checkBadge(120))}`,
+(t, a) => { heroLive('hb16', t, { look: 0 }); pop('cq-y', t, a + 0.05, 0.25); slam('cq-n', t, W(17, 'away') - 0.05); }, { bg: dressingRoom({ shirt: '#0A4BA8' }) });
+
+shot('c-drop', W(17, 'tell') - 0.1, 'purple', 'whipD', `
+  ${P('dp', 540, 700, phone([{ id: 'dc0', text: 'I stay', col: '#6FD3FF' }, { id: 'dc1', text: 'Legend', col: '#FFC726' }, { id: 'dc2', text: 'Not a chance', col: '#FF6B7A' }]), 0.95)}
+  ${P('dp-a', 540, 1250, `<path d="M-60,-80 L60,-80 L60,0 L110,0 L0,110 L-110,0 L-60,0 Z" fill="#FFC726" stroke="${HINK}" stroke-width="7" stroke-linejoin="round"/>`)}`,
+(t, a) => { pop('dp', t, a, 0.3); [0, 1, 2].forEach((i) => { pop(`dc${i}-in`, t, a + 0.1 + i * 0.12, 0.25); sfx('pop', a + 0.1 + i * 0.12); });
+  pop('dp-a', t, a + 0.2, 0.3, `translateY(${(Math.abs(Math.sin(t * 6)) * 30).toFixed(1)}px)`); }, { bg: dim(stands(), 0.5) });
+
+// ---------- mount ----------
+SH.sort((x, y) => x.at - y.at);
+const SCORE = [['intro', 0], ['build', S(5)], ['drop', S(8)], ['tension', S(9)], ['stop', S(13)], ['drop', S(14)], ['outro', S(17)], ['end', TL.duration]];
+F = flow($('svg'), SH);
+const KC = { y: '#FFD84A', n: '#5FD8FF', r: '#FF5468', g: '#FFB52E' };
+const caption = makeCaptions2($('captions'), TL, { colors: {
+  chelsea: KC.y, winston: KC.y, bogarde: KC.y, ajax: KC.y, milan: KC.y, barcelona: KC.y, claudio: KC.y, ranieri: KC.y, dutch: KC.y,
+  forty: KC.n, thousand: KC.n, four: KC.n, years: KC.n, twelve: KC.n, eleven: KC.n, two: KC.n, 'four year': KC.n, one: KC.n, three: KC.n, half: KC.n, grand: KC.n,
+  millions: KC.g, pounds: KC.g, money: KC.g, wage: KC.g, wages: KC.g, landed: KC.g, champions: KC.g, league: KC.g, free: KC.g,
+  no: KC.r, sacked: KC.r, injured: KC.r, refused: KC.r, crazy: KC.r, kids: KC.r, reserves: KC.r, "didn't": KC.r, rid: KC.r,
+} });
+
+window.renderFrame = (t) => {
+  F.frame(t);
+  SCORE.forEach(([part, at]) => sfx('section', at, { part }));
+  caption(t);
+};
+window.collectCues = () => collectCues(window.renderFrame, TL.duration, 30);
+window.SHOTS = SH.map((s) => [s.id, +s.at.toFixed(2)]);
+window.READY = document.fonts.ready.then(() => window.renderFrame(0));
+</script>
+</body>
+</html>

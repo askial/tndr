@@ -51,7 +51,9 @@ def lang(v):
 
 
 # words the phonemizer gets wrong -> respellings it says right (captions still come from the script/whisper)
-PRONOUNCE = {"Grenada": "Grenaida"}  # espeak says gren-AH-da (the Spanish city); the island is gruh-NAY-da
+PRONOUNCE = {"Grenada": "Grenaida",  # espeak says gren-AH-da (the Spanish city); the island is gruh-NAY-da
+             "Bogarde": "Bogaarde",  # espeak: BAH-gard; English commentators say buh-GARD
+             "Ranieri": "Ranyairy"}  # espeak: RAN-ih-ree; should be ran-YAIR-ee
 
 
 def say_text(text):

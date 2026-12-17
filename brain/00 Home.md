@@ -32,7 +32,8 @@ The memory of our explainer-video studio. Claude reads this at the start of ever
 | 002 | Haaland 36 (football) | **v5**: clean captions, softer beat, clear hook, player likeness (v4: case files, logos, score; 45 shots): `showcase/002-haaland-36.mp4` · v1 kept as `-v1` | [[002 Haaland 36]] |
 | 003 | Not the first Invincibles (football, hidden angle) | **v1**: 41 shots, 4K vertical, maths teaching beat: `showcase/003-invincibles-4k.mp4` | [[003 Not the first Invincibles]] |
 | 004 | The own goal that won (Barbados 4–2 Grenada, hidden football) | **v1**: first FLOW-style video (whips, match cuts, name chips, keyword captions, steel pan), 43 shots, 4K: `showcase/004-barbados-grenada-4k.mp4` | [[004 The own goal that won]] |
-| 005 | The referee who sold matches (Hoyzer, money scandal) | **v1**: FLOW style, 46 shots, money loop diagram, heist score, 4K: `showcase/005-hoyzer-4k.mp4` | [[005 The referee who sold matches]] |
+| 005 | The referee who sold matches (Hoyzer, money scandal) | **v2** (money-first hook): FLOW style, 46 shots, money loop diagram, heist score, 4K: `showcase/005-hoyzer-4k.mp4` | [[005 The referee who sold matches]] |
+| 006 | Paid millions to sit in the stands (Bogarde, money) | **v1**: first video on realistic sets (`sets2d.js`), ~40 shots, heist score, 4K: `showcase/006-bogarde-4k.mp4` | [[006 Paid millions to sit in the stands]] |
 | 001 | Why is the sky blue? | Draft v1, flat 2D (no voice yet) | [[001 Why is the sky blue]] |
 
 ## How the loop works

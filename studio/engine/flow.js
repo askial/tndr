@@ -2,7 +2,9 @@
 // Every shot is a full card (its own themed background + content) so whole frames can whip, zoom,
 // dissolve or wipe into each other. Every shot slowly pushes in. Soft bokeh + film grain float on top.
 //
-//   const F = flow(svg, shots, { kickRef })   shots: [{ id, at, theme, tr, html, anim(t, a, k), push }]
+//   const F = flow(svg, shots, { kickRef })   shots: [{ id, at, theme, tr, html, anim(t, a, k), push, bg }]
+//   bg: optional full-card markup (a real SETTING from sets2d.js: stands, dugout, office…) used instead of the theme card.
+//   User 2026-12-17: prefer real settings over coloured studio cards whenever the story has a place.
 //   F.frame(t)                                 call from renderFrame
 // Transitions (tr): 'whipL' 'whipR' 'whipU' 'whipD' (motion-blurred pan), 'zoom' (punch through),
 //   'dissolve' (match cut: keep shapes in the same place), 'wipe' (glowing line reveals the next card), 'cut'.
@@ -82,7 +84,7 @@ export function flow(svg, shots, { overlays = '' } = {}) {
   const bok = Array.from({ length: 26 }, () => ({ x: R() * 1080, y: R() * 1920, r: 18 + R() * 60, v: 10 + R() * 30, ph: R() * 6, o: 0.25 + R() * 0.5 }));
   const specks = Array.from({ length: 50 }, () => ({ x: R() * 1080, y: R() * 1920, r: 1.5 + R() * 3, v: 30 + R() * 60, ph: R() * 6 }));
   svg.innerHTML = `${defs()}
-    <g id="cam">${shots.map((s) => `<g id="${s.id}" style="display:none"><g id="${s.id}-bg">${bgCard(s.theme)}</g><g id="${s.id}-c">${s.html}</g></g>`).join('')}</g>
+    <g id="cam">${shots.map((s) => `<g id="${s.id}" style="display:none"><g id="${s.id}-bg">${s.bg ?? bgCard(s.theme)}</g><g id="${s.id}-c">${s.html}</g></g>`).join('')}</g>
     <g id="fx-bokeh" style="mix-blend-mode:screen">${bok.map((b, i) => `<circle id="bk${i}" r="${b.r.toFixed(0)}" fill="url(#bokeh)"/>`).join('')}
       ${specks.map((b, i) => `<circle id="spk${i}" r="${b.r.toFixed(1)}" fill="#FFFFFF"/>`).join('')}</g>
     ${overlays}
