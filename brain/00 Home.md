@@ -3,7 +3,7 @@
 The memory of our explainer-video studio. Claude reads this at the start of every session and writes back what it learns. You add reference videos and feedback. Over time this is how the videos get better.
 
 ## 🎯 Current direction (2026-12-14)
-**Channel: Case File FC (@casefilefc: free on TikTok on 2026-12-15, Instagram unchecked). Profile picture: `showcase/brand/avatar.png`. YouTube banner (2026-12-17): `showcase/brand/youtube-banner.png` (2560×1440; name + tagline inside the 1546×423 all-device safe area; source `studio/brand/banner.html`).**
+**Channel: Case File FC (@casefilefc: free on TikTok on 2026-12-15, Instagram unchecked). Profile picture: `showcase/brand/avatar.png`. YouTube banner (2026-12-17): `showcase/brand/youtube-banner.png` (2560×1440, top-down pitch background, props only, no characters (user 2026-12-17); name + tagline inside the 1546×423 all-device safe area; source `studio/brand/banner.html`).**
 
 **Football facts, stories & quizzes in flat 2D vector style** (like the viral anime-lore explainers). See [[Niche - Football facts]] · ideas [[Football idea backlog]] · first script [[002 Haaland 36]]
 

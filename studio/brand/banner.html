@@ -27,6 +27,18 @@ const FOLDER = `<g transform="rotate(-6)">
 </g>`;
 const rays = Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, b = a + Math.PI / 24, R = 3000;
   return `<polygon points="1280,720 ${1280 + Math.cos(a) * R},${720 + Math.sin(a) * R} ${1280 + Math.cos(b) * R},${720 + Math.sin(b) * R}" fill="#24396A"/>`; }).join('');
+// background: a top-down football pitch (user 2026-12-17), halfway line + centre circle behind the logo, both boxes at the edges
+const L = 'stroke="rgba(255,255,255,0.78)" stroke-width="10" fill="none"';
+const PITCH = `<rect width="2560" height="1440" fill="#1F7A3E"/>
+  ${Array.from({ length: 16 }, (_, i) => i % 2 ? `<rect x="${i * 160}" width="160" height="1440" fill="#23864A"/>` : '').join('')}
+  <rect x="60" y="60" width="2440" height="1320" ${L}/>
+  <path d="M1280,60 L1280,1380" ${L}/><circle cx="1280" cy="720" r="260" ${L}/><circle cx="1280" cy="720" r="12" fill="rgba(255,255,255,0.85)"/>
+  <rect x="60" y="300" width="400" height="840" ${L}/><rect x="60" y="520" width="140" height="400" ${L}/>
+  <rect x="2100" y="300" width="400" height="840" ${L}/><rect x="2360" y="520" width="140" height="400" ${L}/>
+  <circle cx="330" cy="720" r="10" fill="rgba(255,255,255,0.85)"/><circle cx="2230" cy="720" r="10" fill="rgba(255,255,255,0.85)"/>
+  <path d="M460,560 A220,220 0 0 1 460,880" ${L}/><path d="M2100,560 A220,220 0 0 0 2100,880" ${L}/>
+  <path d="M60,100 A40,40 0 0 0 100,60 M2460,60 A40,40 0 0 0 2500,100 M60,1340 A40,40 0 0 1 100,1380 M2500,1340 A40,40 0 0 1 2460,1380" ${L}/>
+  <rect x="20" y="640" width="40" height="160" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="10"/><rect x="2500" y="640" width="40" height="160" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="10"/>`;
 const REF = { hair: 'spiky', hairColor: '#A77E48', skin: '#F0C7A2', eyeColor: '#4A6A8A', kit: { c1: '#17171D', c2: '#EDEDED', type: 'ref' } };
 const MOUTH_WHISTLE = `<path d="M30,140 C60,200 40,250 0,275" stroke="#E8293B" stroke-width="7" fill="none"/><g transform="translate(70 108) rotate(-8) scale(0.42)">${whistle()}</g>`;
 const PLAYER = { hair: 'fade', skin: '#6B4430', eyeColor: '#3A2214', kit: { c1: '#1E4FBF', c2: '#FFC726' } };
@@ -36,15 +48,15 @@ const polaroid = (inner) => `<rect x="-130" y="-150" width="260" height="300" rx
   <clipPath id="pc"><rect x="-108" y="-128" width="216" height="200"/></clipPath><g clip-path="url(#pc)">${inner}</g>`;
 document.getElementById('b').innerHTML = `
   <defs><radialGradient id="v" cx="0.5" cy="0.5" r="0.75"><stop offset="0.45" stop-opacity="0"/><stop offset="1" stop-opacity="0.55"/></radialGradient>
-  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3A5AA8" stop-opacity="0.9"/><stop offset="1" stop-color="#3A5AA8" stop-opacity="0"/></radialGradient></defs>
-  <rect width="2560" height="1440" fill="#1B2A4A"/>${rays}<rect width="2560" height="1440" fill="url(#v)"/>
-  <ellipse cx="1280" cy="720" rx="900" ry="330" fill="url(#glow)"/>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#06170D" stop-opacity="0.72"/><stop offset="1" stop-color="#06170D" stop-opacity="0"/></radialGradient></defs>
+  ${PITCH}<rect width="2560" height="1440" fill="url(#v)"/>
+  <ellipse cx="1280" cy="720" rx="980" ry="340" fill="url(#glow)"/>
 
-  <!-- LEFT WING (desktop/TV only): the referee with whistle + red card, a case-file polaroid -->
-  <g transform="translate(250 900) scale(1.2)">${hero({ id: 'r', ...REF, eyes: 'wide', brows: 'angry', mouth: 'flat', mouthProp: MOUTH_WHISTLE })}</g>
-  <g transform="translate(420 330) rotate(14)">${refCard()}</g>
-  <g transform="translate(150 240) rotate(-10) scale(0.9)">${polaroid(`<g transform="translate(0 40) scale(0.42)">${hero({ id: 'p', ...PLAYER, mouth: 'grin' })}</g>`)}</g>
-
+  <!-- LEFT WING (desktop/TV only): no characters (user 2026-12-17), referee props + the case envelope -->
+  <g transform="translate(300 300) rotate(14) scale(1.1)">${refCard()}</g>
+  <g transform="translate(330 1060) rotate(-12) scale(1.1)">${whistle()}</g>
+  <g transform="translate(150 700)">${bigBall(110)}</g>
+  <g transform="translate(560 1240) rotate(10) scale(0.65)">${envelope('env')}</g>
   <!-- RIGHT WING: money + trophy + magnifier -->
   <g transform="translate(2330 1250) scale(1.0)">${cashStack(8)}</g>
   <g transform="translate(2140 1300) rotate(-8) scale(0.85)">${cashStack(5)}</g>
@@ -59,7 +71,7 @@ document.getElementById('b').innerHTML = `
     <text id="wm" x="0" y="700" style="font:900 150px Inter,sans-serif;letter-spacing:4px;paint-order:stroke;stroke:#0B0F1A;stroke-width:16px;stroke-linejoin:round" fill="#F3E3BF">CASE FILE</text>
     <g id="fcw" transform="translate(0 0)"><g transform="rotate(-8) scale(0.72)"><rect x="-130" y="-92" width="260" height="170" rx="22" fill="none" stroke="#E63946" stroke-width="20"/>
       <text y="52" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="150" fill="#E63946" stroke="#E63946" stroke-width="10" stroke-linejoin="round">FC</text></g></g>
-    <text x="6" y="790" style="font:800 56px Inter,sans-serif;letter-spacing:1px" fill="#FFFFFF">Football stories you never knew</text>
+    <text x="6" y="790" style="font:800 56px Inter,sans-serif;letter-spacing:1px;paint-order:stroke;stroke:#0B0F1A;stroke-width:10px;stroke-linejoin:round" fill="#FFFFFF">Football stories you never knew</text>
     <g transform="translate(6 825)"><rect width="330" height="66" rx="33" fill="#E63946"/><text x="165" y="46" text-anchor="middle" style="font:900 38px Inter,sans-serif;letter-spacing:1px" fill="#FFFFFF">@casefilefc</text></g>
   </g>
   <!-- safe area guide (hidden; set opacity to check) -->
