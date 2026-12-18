@@ -44,4 +44,4 @@ See `studio/videos/007-tony-kay/script.md`. Whisper: correct except it spells Ga
 - Per-shot stills + contact sheet. Fixed: a "£5" note under the "£50" label, the red cross and the MOTM star clipping the frame edge, £150 off the right edge, the coupon half off-screen.
 
 ## Feedback
-- (waiting for the user)
+- v1 delivered 2026-12-18 (62.3 s, 2160×3840, −16.0 LUFS, 82 MB). Waiting for the user.
