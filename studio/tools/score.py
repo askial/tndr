@@ -296,6 +296,14 @@ def scratch():
     u = T(0.35); f = 300 + 900 * np.abs(np.sin(2 * np.pi * 3 * u))
     return bp(osc(f, 0.35, "saw") + 0.5 * noise(0.35), 300, 3000) * adsr(len(u), 0.01, 0.05)
 
+def shimmer(sec=0.9):
+    # glassy sparkle for glow FX / bloom transitions (ORBIT style)
+    u = T(sec); out = np.zeros(len(u))
+    for i, f in enumerate([2093, 2637, 3136, 3951, 4699]):
+        st = int(i * 0.06 * SR); v = np.sin(2 * np.pi * f * u[: len(u) - st]) * np.exp(-u[: len(u) - st] * 5)
+        out[st:] += v / 5
+    return out
+
 fx = np.zeros(N)
 last_boom = -9
 slams = [c["at"] for c in cues if c["type"] == "slam"]
@@ -334,6 +342,8 @@ for c in cues:
     elif k == "paper": add(fx, whoosh(0.3, 600, 2500), t, 0.3)
     elif k == "cash": add(fx, glass() * 0.4, t, 0.4); add(fx, blip(1320), t + 0.04, 0.5); add(fx, blip(1760), t + 0.12, 0.45)
     elif k == "whistle": add(fx, whistle(0.35), t, 0.3)
+    elif k == "whoosh": add(fx, whoosh(0.55, 300, 4200), t - 0.22, 0.24); add(fx, shimmer(0.7), t, 0.12)
+    elif k == "shimmer": add(fx, shimmer(), t, 0.16)
     elif k == "buzzer": add(fx, horn(), t, 0.25)
     elif k == "clank": add(fx, clank(), t, 0.7); add(fx, thump(90, 18), t, 0.5)  # ball off the woodwork
     elif k == "reveal": add(fx, rev_cymbal(), t - 1.0, 0.35)  # the name slam on the same frame brings the boom

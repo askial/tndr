@@ -84,3 +84,11 @@ Code lives in `studio/engine/style.css` and `studio/engine/motion.js`. If this n
 
 ## Format
 - 9:16 vertical, 30 fps, H.264 (High), AAC. Work at 1080×1920; **deliver in 4K, 2160×3840** (`--scale 2`) for TikTok and Reels (user request 2026-12-15).
+
+## ORBIT motion (house motion from 007, user 2026-12-18)
+Learned from the @anxme_v1bes "Naruto vs Pain" video (one continuous camera, 0 hard cuts in 62 s). Builds on FLOW; all in `engine/flow.js` + `engine/fx2d.js`.
+- **Camera never cuts:** give most shots a `cam: { from: [x, y, zoom], to: [...], rot }` (tight on a face → pull back; drift; slow roll). Background moves half as much (parallax).
+- **Transitions:** `through` (zoom into the outgoing shot's `exit` point, white bloom, land in the next shot), `pull` (next shot starts zoomed into its `via` point and pulls back), `bloom` (dissolve through light). Keep whips for punchy beats only.
+- **Depth + rack focus:** put the man behind the scheme behind/in front of the player as layers (`L(id, …)`), and shift focus on the keyword (`rack(front, back, t, at)`).
+- **Glow FX on money and key beats:** gold £ coins orbiting the subject (`orb`, `orbit`), spark trails round the body (`trail`), light rings on slams (`ring`), rotating light rays behind reveals (`burst`), twinkling sparkles. SFX: `whoosh` + `shimmer` come with through/pull/bloom.
+- Still: real settings (`sets2d.js`), money in the first 3 s, ≤ 1 short word/number of on-screen text per shot.

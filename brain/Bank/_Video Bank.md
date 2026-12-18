@@ -28,3 +28,4 @@ We remake the **format**: structure, pacing, hook type, camera moves. We use our
 | [[prismewhite-7710027350640987424\|How Erens Titan Transformation Actually Works]] | @prismewhite | 1.3M | 53.4K | 1.08 | 63s | metadata |
 | [[anxme_v1bes-7718900279323790631\|What secret did Jiraiya discover before he died?]] | @anxme_v1bes | 585.2K | 585.2K | 1.47 | 63s | metadata |
 | [[anxme_v1bes-7719271350547926311\|How did Sasuke trick Danzo into his own death?]] | @anxme_v1bes | 381.4K | 381.4K | 0.81 | 65s | metadata |
+| [[anxme_v1bes-7720009872007286049\|How did Naruto turn Pain into a stone toad?]] | @anxme_v1bes | 106.9K | 68.7K | 1.03 | 61s | metadata |

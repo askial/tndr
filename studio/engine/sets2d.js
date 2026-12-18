@@ -193,3 +193,26 @@ export function pitchView({ id = 'pv', home = '#1E4FBF', away = '#E8E8E8' } = {}
     <path d="M0,960 L1080,940" stroke="#FFF" stroke-width="6" opacity="0.8"/>
     ${shade(id + '-v')}`;
 }
+
+// ---------- 1960s English courtroom (assizes): oak panels, judge's bench, arms over it ----------
+// Use dockFront() after a bust so he stands in the dock.
+export function courtroom({ id = 'ct' } = {}) {
+  const panels = Array.from({ length: 6 }, (_, i) => `<rect x="${30 + i * 175}" y="420" width="145" height="330" rx="6" fill="rgba(0,0,0,0.14)" ${ol(4)}/><rect x="${30 + i * 175}" y="1040" width="145" height="260" rx="6" fill="rgba(0,0,0,0.14)" ${ol(4)}/>`).join('');
+  return `<defs>${vg(id + '-v')}
+      <linearGradient id="${id}-w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A2C18"/><stop offset="0.5" stop-color="#6A4224"/><stop offset="1" stop-color="#4A2C18"/></linearGradient>
+      <linearGradient id="${id}-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF2C8" stop-opacity="0.55"/><stop offset="1" stop-color="#FFF2C8" stop-opacity="0"/></linearGradient></defs>
+    <rect width="1080" height="1920" fill="url(#${id}-w)"/>${panels}
+    <path d="M0,380 L1080,380" stroke="${HINK}" stroke-width="10"/><rect y="360" width="1080" height="24" fill="#7A5232"/>
+    <g transform="translate(540 230)"><path d="M-90,-110 L90,-110 L90,10 C90,70 40,110 0,130 C-40,110 -90,70 -90,10 Z" fill="#B0182C" ${ol(7)}/>
+      <path d="M-90,-110 L0,-110 L0,130 C-40,110 -90,70 -90,10 Z" fill="#1A3A8A"/><path d="M-90,-110 L90,-110 L90,10 C90,70 40,110 0,130 C-40,110 -90,70 -90,10 Z" fill="none" ${ol(7)}/>
+      <path d="M-60,-150 L-40,-190 L-20,-160 L0,-200 L20,-160 L40,-190 L60,-150 Z" fill="#E8B83A" ${ol(5)}/>
+      <circle cx="-150" cy="0" r="50" fill="#E8B83A" ${ol(5)}/><circle cx="150" cy="0" r="50" fill="#E8E2D2" ${ol(5)}/></g>
+    <path d="M60,0 L300,0 L180,1100 L-60,1100 Z" fill="url(#${id}-l)" opacity="0.35"/><path d="M780,0 L1020,0 L1140,1100 L900,1100 Z" fill="url(#${id}-l)" opacity="0.35"/>
+    <rect x="200" y="640" width="680" height="200" rx="40" fill="#1E5A3A" ${ol(7)}/>
+    <rect x="-20" y="800" width="1120" height="240" fill="#5A361C" ${ol(8)}/><rect x="-20" y="790" width="1120" height="34" rx="8" fill="#8A5E36" ${ol(6)}/>
+    ${Array.from({ length: 9 }, (_, i) => `<rect x="${20 + i * 120}" y="850" width="80" height="150" rx="8" fill="rgba(0,0,0,0.16)"/>`).join('')}
+    <rect y="1300" width="1080" height="620" fill="#3A2414"/>
+    ${shade(id + '-v')}`;
+}
+export const dockFront = (y = 1380) => `<rect x="-20" y="${y}" width="1120" height="${1940 - y}" fill="#5E3A1E" ${ol(8)}/><rect x="-20" y="${y - 20}" width="1120" height="40" rx="10" fill="#8E6238" ${ol(7)}/>
+  ${Array.from({ length: 10 }, (_, i) => `<rect x="${30 + i * 110}" y="${y + 50}" width="50" height="${1900 - y - 80}" rx="20" fill="#4A2C16" ${ol(5)}/>`).join('')}`;

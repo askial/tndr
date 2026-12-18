@@ -144,7 +144,7 @@ function torso(id, o) {
   return `
     <clipPath id="${id}-tc"><path d="${TORSO}"/></clipPath>
     <path d="${TORSO}" fill="${k.c1}"/>
-    <g clip-path="url(#${id}-tc)">${shade}${k.type === 'keeper' ? `<path d="M-440,560 L440,560 L440,620 L-440,620 Z" fill="${k.c2}" opacity="0.9"/>` : k.type === 'ref' || k.type === 'suit' ? '' : sleeveTrim}</g>
+    <g clip-path="url(#${id}-tc)">${k.stripes ? Array.from({ length: 5 }, (_, i) => `<rect x="${-370 + i * 180}" y="200" width="90" height="1000" fill="${k.stripes}"/>`).join('') : ''}${shade}${k.type === 'keeper' ? `<path d="M-440,560 L440,560 L440,620 L-440,620 Z" fill="${k.c2}" opacity="0.9"/>` : k.type === 'ref' || k.type === 'suit' ? '' : sleeveTrim}</g>
     <path d="${TORSO}" fill="none" class="hl"/>
     ${collar}${badge}`;
 }

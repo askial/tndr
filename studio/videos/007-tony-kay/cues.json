@@ -1,0 +1,289 @@
+[
+ {
+  "type": "section",
+  "at": 0,
+  "part": "intro"
+ },
+ {
+  "type": "whoosh",
+  "at": 1.826
+ },
+ {
+  "type": "slam",
+  "at": 1.976
+ },
+ {
+  "type": "cut",
+  "at": 3.285
+ },
+ {
+  "type": "slam",
+  "at": 3.365
+ },
+ {
+  "type": "whoosh",
+  "at": 3.742
+ },
+ {
+  "type": "slam",
+  "at": 4.472
+ },
+ {
+  "type": "whoosh",
+  "at": 6.304
+ },
+ {
+  "type": "clank",
+  "at": 7.304
+ },
+ {
+  "type": "whoosh",
+  "at": 7.867
+ },
+ {
+  "type": "whoosh",
+  "at": 8.411
+ },
+ {
+  "type": "pop",
+  "at": 8.661
+ },
+ {
+  "type": "whoosh",
+  "at": 10.231
+ },
+ {
+  "type": "whoosh",
+  "at": 10.984
+ },
+ {
+  "type": "cut",
+  "at": 14.684
+ },
+ {
+  "type": "section",
+  "at": 15.334,
+  "part": "build"
+ },
+ {
+  "type": "whoosh",
+  "at": 15.334
+ },
+ {
+  "type": "pop",
+  "at": 16.184
+ },
+ {
+  "type": "shimmer",
+  "at": 17.074
+ },
+ {
+  "type": "whoosh",
+  "at": 17.738
+ },
+ {
+  "type": "cut",
+  "at": 19.798
+ },
+ {
+  "type": "whoosh",
+  "at": 20.504
+ },
+ {
+  "type": "slam",
+  "at": 21.014
+ },
+ {
+  "type": "cash",
+  "at": 21.164
+ },
+ {
+  "type": "section",
+  "at": 21.99,
+  "part": "drop"
+ },
+ {
+  "type": "whoosh",
+  "at": 21.99
+ },
+ {
+  "type": "whoosh",
+  "at": 23.568
+ },
+ {
+  "type": "slam",
+  "at": 23.969
+ },
+ {
+  "type": "goal",
+  "at": 23.969
+ },
+ {
+  "type": "goal",
+  "at": 24.169
+ },
+ {
+  "type": "slam",
+  "at": 24.169
+ },
+ {
+  "type": "whoosh",
+  "at": 24.607
+ },
+ {
+  "type": "slam",
+  "at": 24.845
+ },
+ {
+  "type": "cash",
+  "at": 25.024
+ },
+ {
+  "type": "whoosh",
+  "at": 25.241
+ },
+ {
+  "type": "slam",
+  "at": 26.855
+ },
+ {
+  "type": "whoosh",
+  "at": 27.651
+ },
+ {
+  "type": "whoosh",
+  "at": 29.399
+ },
+ {
+  "type": "slam",
+  "at": 29.399
+ },
+ {
+  "type": "whoosh",
+  "at": 31.005
+ },
+ {
+  "type": "shimmer",
+  "at": 31.105
+ },
+ {
+  "type": "cut",
+  "at": 32.145
+ },
+ {
+  "type": "goal",
+  "at": 32.295
+ },
+ {
+  "type": "section",
+  "at": 33.678,
+  "part": "tension"
+ },
+ {
+  "type": "whoosh",
+  "at": 33.678
+ },
+ {
+  "type": "whoosh",
+  "at": 36.444
+ },
+ {
+  "type": "paper",
+  "at": 36.444
+ },
+ {
+  "type": "slam",
+  "at": 39.828
+ },
+ {
+  "type": "cash",
+  "at": 40.028
+ },
+ {
+  "type": "whoosh",
+  "at": 40.896
+ },
+ {
+  "type": "whoosh",
+  "at": 43.857
+ },
+ {
+  "type": "section",
+  "at": 44.321,
+  "part": "stop"
+ },
+ {
+  "type": "slam",
+  "at": 45.749
+ },
+ {
+  "type": "slam",
+  "at": 46.08
+ },
+ {
+  "type": "whoosh",
+  "at": 46.828
+ },
+ {
+  "type": "section",
+  "at": 47.952,
+  "part": "drop"
+ },
+ {
+  "type": "whoosh",
+  "at": 47.952
+ },
+ {
+  "type": "clank",
+  "at": 48.252
+ },
+ {
+  "type": "slam",
+  "at": 48.882
+ },
+ {
+  "type": "cut",
+  "at": 49.772
+ },
+ {
+  "type": "slam",
+  "at": 49.872
+ },
+ {
+  "type": "whoosh",
+  "at": 51.471
+ },
+ {
+  "type": "whoosh",
+  "at": 54.438
+ },
+ {
+  "type": "slam",
+  "at": 55.565
+ },
+ {
+  "type": "section",
+  "at": 58.475,
+  "part": "outro"
+ },
+ {
+  "type": "whoosh",
+  "at": 58.475
+ },
+ {
+  "type": "cut",
+  "at": 60.926
+ },
+ {
+  "type": "pop",
+  "at": 61.026
+ },
+ {
+  "type": "pop",
+  "at": 61.146
+ },
+ {
+  "type": "pop",
+  "at": 61.266
+ }
+]

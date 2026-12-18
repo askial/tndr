@@ -92,7 +92,7 @@ for i, line in enumerate(read_script(a.video_dir)):
     # trim leading/trailing near-silence so pacing stays tight
     nz = np.where(np.abs(s) > 0.01)[0]
     if len(nz):
-        s = s[max(0, nz[0] - int(0.03 * sr)): nz[-1] + int(0.08 * sr)]
+        s = s[max(0, nz[0] - int(0.09 * sr)): nz[-1] + int(0.08 * sr)]  # 90 ms pre-roll: soft onsets (ð in "This") were clipped at 30 ms
     dur = len(s) / sr
     script_words = line.split()
     ws = []

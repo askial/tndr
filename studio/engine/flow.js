@@ -9,6 +9,14 @@
 // Transitions (tr): 'whipL' 'whipR' 'whipU' 'whipD' (motion-blurred pan), 'zoom' (punch through),
 //   'dissolve' (match cut: keep shapes in the same place), 'wipe' (glowing line reveals the next card), 'cut'.
 // Themes colour the STORYLINE, not the shot: pick one per thread and keep it.
+//
+// ORBIT additions (learned from @anxme_v1bes "Naruto/Pain" video, user 2026-12-18): a continuous camera.
+//   cam: { from: [x, y, z], to: [x, y, z], rot: deg }  the camera frames point (x,y) at zoom z and moves across the shot
+//        (start tight on a face, pull back to reveal; drift; slow roll). The background moves half as much (parallax).
+//   'through' zoom INTO the outgoing shot's focus point, bloom to white, land in the next shot (no hard cut).
+//   'pull'    the next shot starts zoomed into its `via` point [x,y] and pulls back to reveal (outgoing blurs away).
+//   'bloom'   soft cross-dissolve through a light bloom.
+//   Use engine/fx2d.js for the glow FX (orbs, spark trails, rings, rays, sparkles) and rack focus.
 
 import { clamp, lerp, ease, rng, sfx } from './motion.js';
 
@@ -22,7 +30,7 @@ export const THEMES = {
   gold: { top: '#C08A22', bot: '#3D2507', glow: '#FFE08A', tex: 'rays' },
 };
 
-const DUR = { whipL: 0.2, whipR: 0.2, whipU: 0.2, whipD: 0.2, zoom: 0.26, dissolve: 0.3, wipe: 0.34, cut: 0 };
+const DUR = { whipL: 0.2, whipR: 0.2, whipU: 0.2, whipD: 0.2, zoom: 0.26, dissolve: 0.3, wipe: 0.34, cut: 0, through: 0.42, pull: 0.5, bloom: 0.4 };
 
 function defs() {
   const th = Object.entries(THEMES).map(([k, v]) => `
@@ -103,20 +111,30 @@ export function flow(svg, shots, { overlays = '' } = {}) {
   let shown = new Set();
   const state = { kicks: [], flashAt: -9 };
 
+  // camera for a shot at time t: focus point (x,y), zoom z, roll r
+  function camOf(s, t) {
+    const k = Math.max(0, t - s.at), len = Math.max(0.6, Math.min(s.end, s.at + 6) - s.at);
+    if (!s.cam) { const z = 1 + s.push * ease.inOut(clamp(k / (len + 0.4))); return [540, 900, z, 0]; }
+    const p = ease.inOut(clamp(k / len)), A = s.cam.from || [540, 900, 1], B = s.cam.to || A;
+    return [lerp(A[0], B[0], p), lerp(A[1], B[1], p), lerp(A[2], B[2], p), (s.cam.rot || 0) * (p - 0.5)];
+  }
   function placeShot(s, t, extra = '', opacity = 1, filter = '') {
     const e = els[s.id];
-    const k = Math.max(0, t - s.at), len = Math.max(0.6, Math.min(s.end, s.at + 4) - s.at);
-    const z = 1 + s.push * ease.inOut(clamp(k / (len + 0.4)));
-    e.c.setAttribute('transform', `translate(540 900) scale(${z.toFixed(4)}) translate(-540 -900)`);
-    e.bg.setAttribute('transform', `translate(540 900) scale(${(1 + (z - 1) * 0.5).toFixed(4)}) translate(-540 -900)`);
+    const [x, y, z, r] = camOf(s, t);
+    e.c.setAttribute('transform', `translate(540 900) rotate(${r.toFixed(3)}) scale(${z.toFixed(4)}) translate(${-x.toFixed(2)} ${-y.toFixed(2)})`);
+    const zb = 1 + (z - 1) * 0.5, xb = 540 + (x - 540) * 0.5, yb = 900 + (y - 900) * 0.5;
+    e.bg.setAttribute('transform', `translate(540 900) rotate(${(r * 0.5).toFixed(3)}) scale(${zb.toFixed(4)}) translate(${-xb.toFixed(2)} ${-yb.toFixed(2)})`);
     e.g.setAttribute('transform', extra);
     e.g.style.opacity = opacity;
     e.g.style.filter = filter;
     e.g.removeAttribute('clip-path');
   }
+  // zoom the whole card about point (x,y) by factor z (used by the ORBIT transitions)
+  const about = (x, y, z) => `translate(${x} ${y}) scale(${z.toFixed(4)}) translate(${-x} ${-y})`;
+  let flashOv = -1;
 
   function frame(t) {
-    state.kicks = []; state.flashAt = -9;
+    state.kicks = []; state.flashAt = -9; flashOv = -1;
     const i = Math.max(0, shots.findIndex((s) => t >= s.at && t < s.end));
     const cur = shots[i], prev = shots[i - 1];
     const d = DUR[cur.tr] ?? 0.2, k = t - cur.at, inTr = prev && k < d;
@@ -156,8 +174,24 @@ export function flow(svg, shots, { overlays = '' } = {}) {
         $('wipe-rect').setAttribute('height', (y + 200).toFixed(1));
         els[cur.id].g.setAttribute('clip-path', 'url(#wipe-clip)');
         set1($('wipe-line'), { y: y - 5, opacity: Math.sin(Math.PI * clamp(p * 1.1)) });
+      } else if (tr === 'through') {
+        const [fx, fy] = prev.exit || cur.via || [540, 900];
+        const po = ease.in(clamp(k / d / 0.6)), pi = ease.out(clamp((k / d - 0.4) / 0.6));
+        placeShot(prev, t, about(fx, fy, 1 + 3.5 * po), 1 - clamp((k / d - 0.5) / 0.3), `blur(${(po * 14).toFixed(1)}px)`);
+        placeShot(cur, t, about(540, 900, 1.6 - 0.6 * pi), clamp((k / d - 0.35) / 0.25), `blur(${((1 - pi) * 12).toFixed(1)}px)`);
+        flashOv = 0.85 * Math.sin(Math.PI * clamp(k / d));
+      } else if (tr === 'pull') {
+        const [vx, vy] = cur.via || [540, 700];
+        const pi = ease.out(clamp(k / d));
+        placeShot(prev, t, '', 1, `blur(${(clamp(k / d * 2) * 16).toFixed(1)}px)`);
+        placeShot(cur, t, about(vx, vy, 1 + 1.8 * (1 - pi)), clamp(k / d / 0.35), `blur(${((1 - pi) * 6).toFixed(1)}px)`);
+        flashOv = 0.4 * Math.sin(Math.PI * clamp(k / d / 0.6));
+      } else if (tr === 'bloom') {
+        placeShot(prev, t, '', 1, `blur(${(p * 8).toFixed(1)}px)`);
+        placeShot(cur, t, '', p, `blur(${((1 - p) * 8).toFixed(1)}px)`);
+        flashOv = 0.7 * Math.sin(Math.PI * p);
       } else placeShot(cur, t);
-      sfx('cut', cur.at);
+      sfx(tr === 'through' || tr === 'pull' || tr === 'bloom' ? 'whoosh' : 'cut', cur.at);
     }
     if (!inTr && cur.tr === 'cut' && cur.at > 0) sfx('cut', cur.at);
     if (inTr && prev) prev.anim?.(t, prev.at, t - prev.at);
@@ -171,7 +205,7 @@ export function flow(svg, shots, { overlays = '' } = {}) {
 
     // bloom flash + camera shake
     const fk = t - state.flashAt;
-    $('flash').setAttribute('opacity', fk >= 0 && fk < 0.3 ? (0.35 * (1 - fk / 0.3)).toFixed(2) : 0);
+    $('flash').setAttribute('opacity', flashOv >= 0 ? flashOv.toFixed(3) : fk >= 0 && fk < 0.3 ? (0.35 * (1 - fk / 0.3)).toFixed(2) : 0);
     let sx = 0, sy = 0;
     for (const st of state.kicks) { const q = t - st; if (q >= 0 && q < 0.3) { const am = (1 - q / 0.3) * 18; sx += Math.sin(q * 90) * am; sy += Math.cos(q * 77) * am; } }
     $('cam').setAttribute('transform', `translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);
