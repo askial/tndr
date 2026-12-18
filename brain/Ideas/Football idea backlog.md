@@ -55,5 +55,5 @@ User: "I want our storylines to be more exciting. Things that people watch are u
 | M7 | Leeds United "lived the dream", leasing goldfish for the office, then crashed (2000s) | Big money to ruin, funny details | 🔎 |
 | M8 | 1915: Man United and Liverpool players fixed a match and bet on 2–0 | 110 years old, two giant clubs | 🔎 |
 | M10 | Chelsea paid Winston Bogarde a reported £40k a week to sit on the bench (2000–04) | Wages for nothing, he refused to leave, quotable | ✅ made: [[006 Paid millions to sit on the bench]] |
-| M11 | 1964: England players bet £50 on their own team to lose, one was man of the match (Tony Kay) | Player-side fixing, tapes, prison | ✅ made: [[007 He bet against his own team]] |
+| M11 | 1962: Sheffield Wednesday players bet £50 on their own team to lose, one was man of the match (Tony Kay) | Player-side fixing, tapes, prison | ✅ made: [[007 He bet against his own team]] |
 | M9 | Carlos Kaiser: a pro career without ever really playing | Con man, comedy | 🔎 |
