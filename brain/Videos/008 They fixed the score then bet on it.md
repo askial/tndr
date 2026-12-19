@@ -44,4 +44,4 @@ Left out on purpose: who missed the penalty (sources disagree), the Arsenal/Spur
 - Per-shot stills + contact sheet. Fixed: the 7-banned shot was crowded (ban sign over faces) → sign and "7" moved above two rows; the magnifier covered the bookmaker's eye.
 
 ## Feedback
-- v1 delivered 2026-12-19. Waiting for the user.
+- v1 delivered 2026-12-19 (62.9 s, 2160×3840, −15.9 LUFS, 82 MB). Waiting for the user.
