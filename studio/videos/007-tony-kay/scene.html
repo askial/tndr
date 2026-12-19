@@ -21,6 +21,7 @@ import { clamp, lerp, ease, rng, set, pop, makeCaptions2, loadTimeline, sfx, col
 import { footballCss, trophy, phone } from '../../engine/football2d.js';
 import { hero, heroCss, heroLive, HINK } from '../../engine/hero2d.js';
 import { flow, nameChip } from '../../engine/flow.js';
+import { loadCrests, shirtBadge } from '../../engine/crests.js';
 import { bigBall, banSign, checkBadge, crossBadge, bigNum, banknote, cashStack, star, scoreboard, prisonBars, gavel } from '../../engine/props2d.js';
 import { stands, dugout, office, dressingRoom, pitchView, courtroom, dockFront, training, prisonCell } from '../../engine/sets2d.js';
 import { fxDefs, orb, orbLive, orbit, trail, trailLive, ring, ringLive, burst, burstLive, sparkles, sparklesLive, focus } from '../../engine/fx2d.js';
@@ -39,16 +40,18 @@ const W = (i, w) => {
 const $ = (id) => document.getElementById(id);
 window.VIDEO = { width: 1080, height: 1920, fps: 30, duration: TL.duration };
 
-// ---------- cast (stylised, era 1962-65; shirts of the time carried no badge) ----------
+// ---------- cast (stylised, era 1962-65). Real crests on the shirts (user 2026-12-19: "I want the team logos on the shirts") ----------
+const CR = await loadCrests(['swfc', 'everton', 'england']);
+const B_SW = shirtBadge(CR.swfc), B_EFC = shirtBadge(CR.everton), B_ENG = shirtBadge(CR.england);
 const SWFC = { c1: '#1E4FBF', c2: '#FFFFFF', stripes: '#FFFFFF' };
-const KAY = { hair: 'slick', hairColor: '#B4582A', skin: '#F2C9A6', eyeColor: '#3A6A8A', browColor: '#9A4A22', kit: SWFC };
-const KAY_EFC = { ...KAY, kit: { c1: '#1E3FA8', c2: '#FFFFFF' } };
-const KAY_ENG = { ...KAY, kit: { c1: '#F4F4F4', c2: '#1A2A5A' } };
-const KAY_JAIL = { ...KAY, kit: { c1: '#3E5A7E', c2: '#2C4262', type: 'ref' } }; // plain prison-denim shirt
-const KAY_OLD = { ...KAY, hairColor: '#C9C2BA', age: 'old', kit: { c1: '#3A3A44', c2: '#8A1A2A', type: 'jacket' } };
-const SWAN = { hair: 'crop', hairColor: '#2A1C12', skin: '#EEC4A0', eyeColor: '#3A2A1C', kit: SWFC };
-const SWAN_ENG = { ...SWAN, kit: { c1: '#F4F4F4', c2: '#1A2A5A' } };
-const LAYNE = { hair: 'slick', hairColor: '#16110E', skin: '#E9BE98', eyeColor: '#2A1C12', kit: SWFC };
+const KAY = { hair: 'slick', hairColor: '#B4582A', skin: '#F2C9A6', eyeColor: '#3A6A8A', browColor: '#9A4A22', kit: SWFC, badge: B_SW };
+const KAY_EFC = { ...KAY, kit: { c1: '#1E3FA8', c2: '#FFFFFF' }, badge: B_EFC };
+const KAY_ENG = { ...KAY, kit: { c1: '#F4F4F4', c2: '#1A2A5A' }, badge: B_ENG };
+const KAY_JAIL = { ...KAY, kit: { c1: '#3E5A7E', c2: '#2C4262', type: 'ref' }, badge: '' }; // plain prison-denim shirt
+const KAY_OLD = { ...KAY, hairColor: '#C9C2BA', age: 'old', kit: { c1: '#3A3A44', c2: '#8A1A2A', type: 'jacket' }, badge: '' };
+const SWAN = { hair: 'crop', hairColor: '#2A1C12', skin: '#EEC4A0', eyeColor: '#3A2A1C', kit: SWFC, badge: B_SW };
+const SWAN_ENG = { ...SWAN, kit: { c1: '#F4F4F4', c2: '#1A2A5A' }, badge: B_ENG };
+const LAYNE = { hair: 'slick', hairColor: '#16110E', skin: '#E9BE98', eyeColor: '#2A1C12', kit: SWFC, badge: B_SW };
 const GAULD = { hair: 'recede', hairColor: '#1A1410', skin: '#E6B892', eyeColor: '#2A3A2A', age: 'old', kit: { c1: '#4A3A2A', c2: '#C9A24A', type: 'jacket' } };
 
 const P = (id, x, y, inner, s = 1) => `<g transform="translate(${x} ${y})${s !== 1 ? ` scale(${s})` : ''}"><g id="${id}">${inner}</g></g>`;
@@ -262,7 +265,7 @@ shot('x-league', S(10), 'gold', 'pull', `
 
 shot('x-eng', W(10, 'scored') - 0.12, 'night', 'whipR', `
   ${HERO('k11', KAY_ENG, { y: 1000, s: 1.45, f: { eyes: 'normal', brows: 'up', mouth: 'shout' } })}
-  ${P('xe-b', 820, 1380, bigBall(90))}<g transform="translate(820 1380)">${ring('xer', '#FFFFFF', 120)}</g>`,
+  ${P('xe-b', 840, 560, bigBall(90))}<g transform="translate(840 560)">${ring('xer', '#FFFFFF', 120)}</g>`,
 (t, a) => { heroLive('k11', t, { look: 0.4 }); pop('xe-b', t, a + 0.05, 0.25, `rotate(${(t * 300).toFixed(0)}deg)`); ringLive('xer', t, a + 0.1); sfx('goal', a + 0.15); },
 { bg: pitchView({ home: '#F4F4F4', away: '#1A2A5A' }), cam: { from: [600, 860, 1.15], to: [520, 920, 1.0], rot: -3 } });
 
