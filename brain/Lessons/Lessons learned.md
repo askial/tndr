@@ -61,6 +61,9 @@ tags: [lessons]
 - 2026-12-13: Low-poly: drop blush spheres (faceted blush looks like bruises); keep eyes smooth so they still read as eyes.
 - 2026-12-13: Long text in end cards overflows at 110 px. ~96 px max for 16-character lines inside a 940 px card.
 
+- 2026-12-19 (008): A first draft at 231 words ran 73.6 s at Kokoro 1.1; 199 words = 62.9 s. The ~205-word budget holds: write to it, then cut side-facts (quotes, scene-setting) before key beats.
+- 2026-12-19 (008): When both clubs wear the same colour (United and Liverpool in red), the shirt crests are what tell the players apart: always badge every player.
+
 ## From user feedback
 - 2026-12-16 (005 v1): **Hook = money in the first 3 seconds, no quiz question.** "Can you guess how? Comment it before I tell you" was unnecessary: get straight into the meat. Say or show the money/wealth (€67,000 + a plasma TV) by ~1 s. Comments come from the CTA at the end. **Promoted to the script formula.**
 - 2026-12-16 (005 v1): **Make the hook character's role obvious at a glance:** the referee gets a whistle in his mouth and a red card in his hand (`mouthProp` in hero2d). A plain bust in a black shirt didn't say "referee".

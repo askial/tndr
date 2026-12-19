@@ -35,6 +35,7 @@ The memory of our explainer-video studio. Claude reads this at the start of ever
 | 005 | The referee who sold matches (Hoyzer, money scandal) | **v2** (money-first hook): FLOW style, 46 shots, money loop diagram, heist score, 4K: `showcase/005-hoyzer-4k.mp4` | [[005 The referee who sold matches]] |
 | 006 | Paid millions to sit on the bench (Bogarde, money) | **v2** (bench + crest hook, full sentences): first video on realistic sets (`sets2d.js`), ~40 shots, heist score, 4K: `showcase/006-bogarde-4k.mp4` | [[006 Paid millions to sit on the bench]] |
 | 007 | He bet against his own team (Tony Kay, player match-fixing) | **v2**: first ORBIT-style video (continuous camera, zoom-through blooms, rack focus, orbiting £ coins); v2 = voice back to 1× + real prison cell; v3 = real crests on the shirts, 4K: `showcase/007-tony-kay-4k.mp4` | [[007 He bet against his own team]] |
+| 008 | They fixed the score, then bet on it (Man United v Liverpool 1915) | **v1**: ORBIT style at 1× voice, crests on shirts, league-table twist (Chelsea), 4K: `showcase/008-1915-fix-4k.mp4` | [[008 They fixed the score then bet on it]] |
 | 001 | Why is the sky blue? | Draft v1, flat 2D (no voice yet) | [[001 Why is the sky blue]] |
 
 ## How the loop works

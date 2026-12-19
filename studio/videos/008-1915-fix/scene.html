@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+<style id="fcss"></style>
+<style> html, body { background: #0A1020; } </style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<div id="captions" class="v2"></div>
+</div>
+
+<script type="module">
+// 008 They fixed the score, then bet on it (Man United 2-0 Liverpool, Good Friday 1915). Facts + sources: brain/Videos/008.
+// ORBIT style: continuous camera, zoom-through / pull-back, rack focus, glowing money orbs. Real settings, real crests on shirts.
+// Facts: only what the FA/League found (7 players banned for life, 27 Dec 1915). Who missed the penalty is disputed: not shown.
+import { clamp, lerp, ease, rng, set, pop, makeCaptions2, loadTimeline, sfx, collectCues } from '../../engine/motion.js';
+import { footballCss, trophy, phone } from '../../engine/football2d.js';
+import { hero, heroCss, heroLive, HINK } from '../../engine/hero2d.js';
+import { flow, nameChip } from '../../engine/flow.js';
+import { loadCrests, shirtBadge, crest } from '../../engine/crests.js';
+import { bigBall, banSign, checkBadge, crossBadge, bigNum, banknote, cashStack, star, scoreboard, betSlip, magnifier, qmark } from '../../engine/props2d.js';
+import { stands, office, dressingRoom, pitchView, pressRoom, londonNight } from '../../engine/sets2d.js';
+import { fxDefs, orb, orbLive, orbit, trail, trailLive, ring, ringLive, burst, burstLive, sparkles, sparklesLive, focus } from '../../engine/fx2d.js';
+
+document.getElementById('fcss').textContent = footballCss + heroCss;
+const TL = await loadTimeline();
+const S = (i) => TL.sentences[i].start;
+const N = (i) => TL.sentences[i + 1]?.start ?? TL.duration;
+const W = (i, w) => {
+  const inS = TL.words.filter((x) => x.start >= S(i) - 0.05 && x.start < N(i));
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const hit = inS.find((x) => norm(x.word) === w) || inS.find((x) => norm(x.word).includes(w));
+  if (!hit) console.warn('cue not found', i, w);
+  return hit ? hit.start : S(i);
+};
+const $ = (id) => document.getElementById(id);
+window.VIDEO = { width: 1080, height: 1920, fps: 30, duration: TL.duration };
+
+// ---------- cast (stylised, 1915: slicked hair, moustaches). Real crests on the shirts (user 2026-12-19) ----------
+const CR = await loadCrests(['manutd', 'liverpool', 'chelsea']);
+const B_MU = shirtBadge(CR.manutd), B_LFC = shirtBadge(CR.liverpool);
+const MU_KIT = { c1: '#D81E2A', c2: '#FFFFFF' }, LFC_KIT = { c1: '#A3111D', c2: '#F4F4F4' };
+const TURNBULL = { hair: 'slick', hairColor: '#3A2618', skin: '#EEC6A4', eyeColor: '#3A2A1C', beard: 'tache', kit: MU_KIT, badge: B_MU };
+const SHELDON = { hair: 'slick', hairColor: '#1A120C', skin: '#E9BE98', eyeColor: '#2A3A4A', kit: LFC_KIT, badge: B_LFC };
+const SHELDON_MU = { ...SHELDON, kit: MU_KIT, badge: B_MU };
+const PAGNAM = { hair: 'crop', hairColor: '#6A4A2A', skin: '#F0C8A6', eyeColor: '#3A5A7A', kit: LFC_KIT, badge: B_LFC };
+const LFC2 = { hair: 'slick', hairColor: '#2A1C12', skin: '#E6B892', eyeColor: '#2A1C12', beard: 'tache', kit: LFC_KIT, badge: B_LFC };
+const LFC3 = { hair: 'crop', hairColor: '#120C08', skin: '#EEC4A0', eyeColor: '#2A1C12', kit: LFC_KIT, badge: B_LFC };
+const MU2 = { hair: 'crop', hairColor: '#4A3020', skin: '#F2C9A6', eyeColor: '#3A2A1C', kit: MU_KIT, badge: B_MU };
+const MU3 = { hair: 'recede', hairColor: '#2A1C12', skin: '#E9BE98', eyeColor: '#2A1C12', beard: 'tache', kit: MU_KIT, badge: B_MU };
+const BOOKIE = { hair: 'recede', hairColor: '#2A2A2A', skin: '#EBC2A0', eyeColor: '#2A2A1C', beard: 'tache', age: 'old', kit: { c1: '#2E2A26', c2: '#8A1A2A', type: 'suit' } };
+const SOLDIER = { ...MU2, kit: { c1: '#7A6A44', c2: '#5A4E30', type: 'jacket' }, badge: '' };
+const WEST_OLD = { hair: 'recede', hairColor: '#C9C2BA', skin: '#EBC2A0', eyeColor: '#3A2A1C', beard: 'tache', age: 'old', kit: { c1: '#3A3A44', c2: '#6A6A74', type: 'suit' } };
+
+const P = (id, x, y, inner, s = 1) => `<g transform="translate(${x} ${y})${s !== 1 ? ` scale(${s})` : ''}"><g id="${id}">${inner}</g></g>`;
+const HERO = (id, look, o = {}) => `<g transform="translate(${o.x ?? 540} ${o.y ?? 930}) scale(${o.s ?? 1.55})">${hero({ id, ...look, ...o.f })}</g>`;
+const L = (id, inner) => `<g id="${id}">${inner}</g>`; // depth layer (rack focus target)
+const SH = [];
+const shot = (id, at, theme, tr, html, anim, opts = {}) => SH.push({ id, at, theme, tr, html, anim, ...opts });
+let F;
+const kick = (at) => F.kick(at);
+function slam(id, t, start, extra = '') {
+  const p = clamp((t - start) / 0.22);
+  if (p > 0 && t - start < 0.3) kick(start);
+  sfx('slam', start);
+  set($(id), { opacity: p > 0 ? 1 : 0, transform: `${extra} scale(${p === 0 ? 0 : lerp(2.4, 1, ease.out(p))})` });
+}
+const rack = (front, back, t, at, dur = 0.4, amt = 9) => { const r = ease.inOut(clamp((t - at) / dur)); focus(front, amt * r); focus(back, amt * (1 - r)); };
+const dim = (bg, o = 0.45) => `${bg}<rect width="1080" height="1920" fill="rgba(6,10,20,${o})"/>`;
+const GOLD = '#FFC94A';
+const POUND = (s = 70) => `<text y="${s * 0.34}" text-anchor="middle" style="font:900 ${s}px Inter,sans-serif" fill="#FFFFFF">£</text>`;
+const coin = (id, r = 60) => orb(id, GOLD, r, POUND(r));
+const C = (k, s = 1) => crest(CR[k], s);
+const NOTE = (v) => banknote(v).replace(/€/g, '£');
+
+// ---------- props for this story ----------
+// league table: rows of [crest key or '', bar colour]; each row is #id-r{i} so it can slide
+const ROWH = 130;
+const table = (id, rows, { w = 820 } = {}) => `<g id="${id}"><rect x="${-w / 2 - 30}" y="-40" width="${w + 60}" height="${rows.length * ROWH + 60}" rx="34" fill="#F6F1E4" stroke="${HINK}" stroke-width="8"/>
+  ${rows.map(([k, col, pos], i) => `<g id="${id}-r${i}" transform="translate(0 ${i * ROWH})"><g id="${id}-r${i}-in">
+    <rect x="${-w / 2}" y="0" width="${w}" height="${ROWH - 18}" rx="20" fill="${col}" stroke="${HINK}" stroke-width="5"/>
+    <text x="${-w / 2 + 60}" y="${ROWH * 0.55}" text-anchor="middle" style="font:900 52px Inter,sans-serif" fill="${HINK}">${pos ?? ''}</text>
+    <g transform="translate(${-w / 2 + 170} ${(ROWH - 18) / 2})">${k ? C(k, 0.95) : `<circle r="38" fill="rgba(0,0,0,0.18)"/>`}</g>
+    <rect x="${-w / 2 + 250}" y="${ROWH * 0.3}" width="${w * 0.42}" height="26" rx="13" fill="rgba(21,18,28,0.25)"/>
+  </g></g>`).join('')}</g>`;
+const arrow = (col = '#E8293B', down = true) => `<path transform="rotate(${down ? 0 : 180})" d="M-40,-60 L40,-60 L40,0 L80,0 L0,80 L-80,0 L-40,0 Z" fill="${col}" stroke="${HINK}" stroke-width="7" stroke-linejoin="round"/>`;
+// bookmaker's reward notice
+const poster = (id) => `<g id="${id}"><rect x="-300" y="-400" width="600" height="800" rx="8" fill="#EADFC0" stroke="${HINK}" stroke-width="8"/>
+  <rect x="-270" y="-370" width="540" height="740" fill="none" stroke="#7A5A30" stroke-width="5"/>
+  <text y="-250" text-anchor="middle" style="font:900 104px Georgia,serif;letter-spacing:6px" fill="#3A2410">REWARD</text>
+  <path d="M-220,-200 L220,-200" stroke="#7A5A30" stroke-width="6"/>
+  <text y="80" text-anchor="middle" style="font:900 260px Georgia,serif" fill="#8A1A1A">£50</text>
+  ${[0, 1, 2].map((i) => `<path d="M-200,${190 + i * 50} L200,${190 + i * 50}" stroke="rgba(58,36,16,0.35)" stroke-width="16" stroke-linecap="round"/>`).join('')}</g>`;
+// goal frame for the crossbar moment (front view)
+const goalFrame = (id) => `<g id="${id}"><rect x="-420" y="-10" width="840" height="520" fill="rgba(255,255,255,0.08)"/>
+  ${Array.from({ length: 15 }, (_, i) => `<path d="M${-420 + i * 60},0 L${-420 + i * 60},510" stroke="rgba(255,255,255,0.35)" stroke-width="4"/>`).join('')}
+  ${Array.from({ length: 9 }, (_, i) => `<path d="M-420,${i * 60} L420,${i * 60}" stroke="rgba(255,255,255,0.35)" stroke-width="4"/>`).join('')}
+  <rect x="-450" y="-30" width="30" height="560" rx="10" fill="#FFFFFF" stroke="${HINK}" stroke-width="6"/><rect x="420" y="-30" width="30" height="560" rx="10" fill="#FFFFFF" stroke="${HINK}" stroke-width="6"/>
+  <rect id="${id}-bar" x="-450" y="-40" width="900" height="34" rx="12" fill="#FFFFFF" stroke="${HINK}" stroke-width="6"/></g>`;
+// remembrance poppy
+const poppy = (r = 120) => `<g>${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="${-r * 0.5}" rx="${r * 0.52}" ry="${r * 0.6}" transform="rotate(${a})" fill="#D8202C" stroke="${HINK}" stroke-width="6"/>`).join('')}
+  <circle r="${r * 0.28}" fill="#15121C"/><path d="M${r * 0.1},${r * 0.5} C${r * 0.3},${r * 1.2} ${r * 0.1},${r * 1.6} ${r * 0.4},${r * 2}" stroke="#2E7A3A" stroke-width="${r * 0.14}" fill="none" stroke-linecap="round"/></g>`;
+// 1910s trench: grey sky, sandbag wall, barbed wire
+function trench() {
+  const R = rng(19); let bags = '';
+  for (let r = 0; r < 5; r++) for (let c = -1; c < 8; c++) bags += `<rect x="${c * 150 + (r % 2) * 75 + (R() - 0.5) * 10}" y="${1180 + r * 70}" width="150" height="74" rx="30" fill="${['#8A7A58', '#9A8A66', '#7A6A4A'][Math.floor(R() * 3)]}" stroke="${HINK}" stroke-width="5"/>`;
+  const wire = Array.from({ length: 9 }, (_, i) => `<path d="M${i * 130 - 20},1130 l30,-24 l30,24 l30,-24 l40,24" stroke="#3A3A3A" stroke-width="5" fill="none"/><path d="M${i * 130},1090 L${i * 130},1180" stroke="#4A3A2A" stroke-width="10"/>`).join('');
+  return `<defs><linearGradient id="tr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E6470"/><stop offset="1" stop-color="#B9B2A0"/></linearGradient></defs>
+    <rect width="1080" height="1920" fill="url(#tr-sky)"/>
+    <path d="M0,980 C200,940 300,1000 520,960 C760,920 900,990 1080,950 L1080,1200 L0,1200 Z" fill="#6A6050"/>
+    <circle cx="820" cy="520" r="170" fill="rgba(255,255,255,0.18)"/><circle cx="240" cy="640" r="120" fill="rgba(255,255,255,0.12)"/>
+    ${wire}${bags}<rect y="1530" width="1080" height="390" fill="#4A4030"/>`;
+}
+const RN = rng(5); const NOTES = Array.from({ length: 12 }, () => ({ x: RN() * 1080, d: RN() * 0.7, r: (RN() - 0.5) * 80, v: 900 + RN() * 500, s: 0.5 + RN() * 0.35 }));
+const RAIN = (id) => NOTES.map((n, i) => `<g id="${id}${i}" transform="translate(-999 -999)"><g transform="scale(${n.s.toFixed(2)})">${NOTE('5')}</g></g>`).join('');
+const rain = (id, t, a) => NOTES.forEach((n, i) => { const k = t - a - n.d; $(id + i).setAttribute('transform', k < 0 ? 'translate(-999 -999)' : `translate(${(n.x + Math.sin(k * 3 + i) * 60).toFixed(1)} ${(-150 + k * n.v).toFixed(1)}) rotate(${(n.r + k * 90 * (i % 2 ? 1 : -1)).toFixed(1)})`); });
+const RED_STANDS = () => stands({ seat: '#C8202C', alt: '#E8E8E8' });
+const OT = () => pitchView({ home: '#D81E2A', away: '#A3111D' });
+const SB = (id) => scoreboard(id, { home: 'MUN', away: 'LIV', lh: `<g transform="translate(63 63)">${C('manutd', 1.2)}</g>`, la: `<g transform="translate(63 63)">${C('liverpool', 1.2)}</g>` });
+const setScore = (id, h, a, clk) => { $(id + '-h').textContent = h; $(id + '-a').textContent = a; if (clk != null) $(id + '-clk').textContent = clk; };
+
+// ================= HOOK (money in the first 3 s, faces to camera) =================
+shot('h-mu', 0, 'night', 'cut', `
+  ${HERO('t0', TURNBULL, { y: 980, s: 1.45, f: { eyes: 'narrow', brows: 'neutral', mouth: 'smirk' } })}
+  <g transform="translate(540 1230)">${trail('t0t', { rx: 420, ry: 120, tilt: -10, col: '#FFE08A' })}</g>
+  ${coin('t0c1')}${coin('t0c2')}${coin('t0c3')}
+  ${nameChip('t0-chip', 'MANCHESTER UNITED', '1915', { col: '#FF6B6B' })}`,
+(t, a) => { heroLive('t0', t, { look: 0 }); pop('t0-chip', t, 0.25, 0.3);
+  orbit(['t0c1', 't0c2', 't0c3'], t, { cx: 540, cy: 1230, rx: 400, ry: 110, speed: 0.3, tilt: -10, scale: clamp((t - 0.3) / 0.4) }); ['t0c1', 't0c2', 't0c3'].forEach((o, i) => orbLive(o, t, i)); trailLive('t0t', t, 0.6, 0, { rx: 420, ry: 120 }); },
+{ bg: dim(RED_STANDS(), 0.25), cam: { from: [540, 880, 1.9], to: [540, 960, 1.0], rot: 2 } });
+
+shot('h-lfc', W(0, 'liverpool') - 0.12, 'red', 'whipL', `
+  ${HERO('s0', SHELDON, { y: 980, s: 1.45, f: { eyes: 'narrow', brows: 'neutral', mouth: 'smirk' } })}
+  ${nameChip('s0-chip', 'LIVERPOOL', '1915', { col: '#FF6B6B' })}`,
+(t, a) => { heroLive('s0', t, { look: 0 }); pop('s0-chip', t, a + 0.05, 0.3); },
+{ bg: dim(RED_STANDS(), 0.3), cam: { from: [540, 960, 1.15], to: [540, 940, 1.0] }, exit: [540, 1300] });
+
+// bet money: through into the slip, notes and coins swirl
+shot('h-bet', W(0, 'bet') - 0.12, 'gold', 'through', `
+  <g transform="translate(540 900)">${burst('hbb', '#FFE7A0', 10)}</g>
+  ${P('hb-n1', 250, 560, NOTE('5'), 1.1)}${P('hb-n2', 830, 1290, NOTE('5'), 1.1)}
+  ${P('hb-s', 540, 900, betSlip('hbs', ['MAN UTD 2-0', '', '']), 1.2)}
+  ${coin('hbc1', 70)}${coin('hbc2', 70)}${coin('hbc3', 70)}${sparkles('hbsp', 14, 8)}`,
+(t, a) => { burstLive('hbb', t, a); pop('hb-s', t, a + 0.05, 0.3, `rotate(${(-4 + Math.sin(t * 2) * 2).toFixed(1)}deg)`); sfx('cash', W(0, 'money'));
+  pop('hb-n1', t, a + 0.15, 0.3, `rotate(${(-18 + t * 20).toFixed(1)}deg)`); pop('hb-n2', t, a + 0.25, 0.3, `rotate(${(14 - t * 15).toFixed(1)}deg)`);
+  const ids = ['hbc1', 'hbc2', 'hbc3']; orbit(ids, t, { cx: 540, cy: 900, rx: 420, ry: 420, speed: 0.4 }); ids.forEach((o, i) => orbLive(o, t, i)); sparklesLive('hbsp', 14, t, 8); },
+{ bg: dim(office(), 0.45), cam: { from: [540, 900, 1.25], to: [540, 900, 1.0], rot: 5 } });
+
+// already fixed: both of them, side by side, in on it
+shot('h-fix', W(0, 'fixed') - 0.12, 'night', 'pull', `
+  ${HERO('t1', TURNBULL, { x: 300, y: 1000, s: 1.0, f: { eyes: 'narrow', brows: 'neutral', mouth: 'smirk' } })}
+  ${HERO('s1', SHELDON, { x: 790, y: 1000, s: 1.0, f: { eyes: 'narrow', brows: 'neutral', mouth: 'smirk' } })}
+  <g transform="translate(540 1250)">${trail('hft', { rx: 470, ry: 120, tilt: 0, col: '#FFE08A' })}</g>`,
+(t, a) => { heroLive('t1', t, { look: 0.5 }); heroLive('s1', t, { look: -0.5, seed: 0.4 }); trailLive('hft', t, 0.7, 0, { rx: 470, ry: 120 }); },
+{ bg: dim(dressingRoom({ shirt: '#D81E2A' }), 0.2), via: [540, 900], cam: { from: [540, 900, 1.0], to: [540, 940, 1.08] } });
+
+// odds 7/1 with orbiting coins
+shot('h-odds', S(1), 'gold', 'through', `
+  <g transform="translate(540 900)">${trail('hot', { rx: 360, ry: 360, tilt: 0, col: '#FFE08A', len: 0.25 })}${ring('hor', '#FFE08A', 220)}</g>
+  ${coin('hoc1', 80)}${coin('hoc2', 80)}${coin('hoc3', 80)}
+  ${P('ho', 540, 900, bigNum('7/1', 260, GOLD))}`,
+(t, a) => { const ids = ['hoc1', 'hoc2', 'hoc3']; orbit(ids, t, { cx: 540, cy: 900, rx: 360, ry: 360, speed: 0.45 }); ids.forEach((o, i) => orbLive(o, t, i)); trailLive('hot', t, 0.45, 0, { rx: 360, ry: 360 });
+  slam('ho', t, W(1, 'seven') - 0.05); ringLive('hor', t, W(1, 'seven')); sfx('cash', W(1, 'seven') + 0.1); },
+{ bg: dim(office(), 0.55), cam: { from: [540, 900, 1.2], to: [540, 900, 1.0], rot: -5 } });
+
+shot('h-score', W(1, 'two-nil') - 0.15, 'night', 'whipR', `
+  ${P('hs', 540, 860, SB('hsb'), 1.0)}<g transform="translate(540 860)">${ring('hsr', '#FFFFFF', 300)}</g>`,
+(t, a) => { pop('hs', t, a, 0.25); setScore('hsb', 2, 0, 'FT'); ringLive('hsr', t, a + 0.1); },
+{ bg: OT(), cam: { from: [540, 860, 1.2], to: [540, 880, 1.0] } });
+
+// the club that paid the price: Chelsea's crest, then a question mark
+shot('h-che', S(2), 'blue', 'pull', `
+  ${P('hc', 540, 860, C('chelsea', 5.2))}${P('hcq', 860, 470, qmark(240, '#FFFFFF'))}${sparkles('hcs', 12, 4)}`,
+(t, a) => { pop('hc', t, a, 0.3); pop('hcq', t, W(2, 'playing') - 0.1, 0.25, `rotate(${(Math.sin(t * 4) * 8).toFixed(1)}deg)`); sfx('pop', W(2, 'playing') - 0.1); sparklesLive('hcs', 12, t, 4); },
+{ bg: dim(stands({ seat: '#1E3FA8', alt: '#F4F4F4' }), 0.35), via: [540, 860], cam: { from: [540, 860, 1.0], to: [540, 880, 1.1] } });
+
+// ================= SETUP =================
+// league table: United near the bottom (red arrow), Liverpool safe mid-table (rack focus between them)
+const TOPROWS = [['', '#E8E2D2', 10], ['', '#E8E2D2', 11], ['', '#E8E2D2', 12], ['liverpool', '#BFE6C6', 13], ['', '#E8E2D2', 14], ['', '#E8E2D2', 15], ['', '#E8E2D2', 16], ['', '#E8E2D2', 17], ['manutd', '#FFC2C2', 18]];
+shot('s-table', S(3), 'night', 'through', `
+  ${P('st', 540, 340, table('stt', TOPROWS))}${P('st-a', 880, 1440, arrow())}${P('st-ok', 880, 470 + 3 * ROWH, checkBadge(60))}`,
+(t, a) => { pop('st', t, a, 0.3); const rel = W(3, 'relegation') - 0.1, lv = W(3, 'liverpool') - 0.1;
+  pop('st-a', t, rel, 0.25, `translateY(${(Math.abs(Math.sin(t * 5)) * 18).toFixed(1)}px)`); sfx('pop', rel); pop('st-ok', t, lv, 0.25); sfx('pop', lv);
+  rack('stt-r3', 'stt-r8', t, lv - 0.1, 0.35, 0); for (let i = 0; i < 9; i++) if (i !== 3 && i !== 8) focus(`stt-r${i}`, 3); },
+{ bg: dim(pressRoom(), 0.5), cam: { from: [540, 1380, 1.35], to: [540, 760, 1.0] } });
+
+// the ringleader: Jackie Sheldon (Liverpool), then he used to be United
+shot('s-shel', S(4), 'red', 'pull', `
+  ${HERO('s2', SHELDON, { y: 1000, s: 1.45, f: { eyes: 'narrow', brows: 'angry', mouth: 'smirk' } })}
+  ${nameChip('s2-chip', 'RINGLEADER', 'JACKIE SHELDON', { col: '#FF6B6B' })}`,
+(t, a) => { heroLive('s2', t, { look: 0 }); pop('s2-chip', t, W(4, 'jackie') - 0.1, 0.3); },
+{ bg: dim(dressingRoom({ shirt: '#A3111D' }), 0.15), via: [540, 1000], cam: { from: [540, 1000, 1.0], to: [540, 940, 1.12] }, exit: [540, 1620] });
+
+shot('s-exmu', W(4, 'used') - 0.15, 'red', 'through', `
+  ${HERO('s3', SHELDON_MU, { y: 1000, s: 1.45, f: { eyes: 'normal', brows: 'neutral', mouth: 'smile' } })}
+  ${nameChip('s3-chip', 'FORMERLY', 'MAN UNITED', { col: '#FFC726' })}<g transform="translate(540 1620)">${ring('s3r', '#FFE08A', 160)}</g>`,
+(t, a) => { heroLive('s3', t, { look: 0 }); pop('s3-chip', t, a + 0.1, 0.3); ringLive('s3r', t, a + 0.05); },
+{ bg: dim(RED_STANDS(), 0.25), cam: { from: [540, 1300, 1.5], to: [540, 940, 1.0] } });
+
+// ================= THE MATCH =================
+shot('m-ot', S(5), 'night', 'bloom', `
+  ${P('ms', 540, 760, SB('msb'), 1.0)}<g transform="translate(540 760)">${burst('mb', '#FFFFFF', 12)}</g>${P('mball', 540, 1380, bigBall(150))}`,
+(t, a) => { pop('ms', t, a + 0.05, 0.3); const g1 = W(5, 'scored') + 0.1, g2 = W(5, 'again');
+  setScore('msb', t > g2 ? 2 : t > g1 ? 1 : 0, 0, t > W(5, 'half-time') ? 'HT' : t > g1 ? "10'" : "0'");
+  slam('msb-hg', t, g1); if (t > g2) slam('msb-hg', t, g2); burstLive('mb', t, g2); sfx('goal', g1); sfx('goal', g2);
+  pop('mball', t, a + 0.1, 0.25, `rotate(${(t * 140).toFixed(0)}deg)`); },
+{ bg: OT(), cam: { from: [540, 700, 1.25], to: [540, 880, 1.0] } });
+
+// after that, nothing: bored, eyes closing
+shot('m-dull', S(6), 'blue', 'dissolve', `
+  ${HERO('m0', MU3, { y: 1000, s: 1.45, f: { eyes: 'closed', brows: 'neutral', mouth: 'flat' } })}
+  ${[0, 1, 2].map((i) => P('mz' + i, 820 + i * 60, 560 - i * 110, `<text text-anchor="middle" style="font:900 ${90 + i * 30}px Inter,sans-serif;paint-order:stroke;stroke:${HINK};stroke-width:10px" fill="#FFFFFF">Z</text>`)).join('')}`,
+(t, a) => { heroLive('m0', t, { look: 0, bob: 0.4 }); [0, 1, 2].forEach((i) => pop('mz' + i, t, a + 0.2 + i * 0.25, 0.3, `translateY(${(-((t - a) * 30) % 40).toFixed(1)}px)`)); },
+{ bg: dim(OT(), 0.35), cam: { from: [540, 940, 1.0], to: [540, 960, 1.1] } });
+
+// Pagnam hits the bar
+shot('m-pag', S(7), 'red', 'through', `
+  ${HERO('p0', PAGNAM, { y: 1000, s: 1.45, f: { eyes: 'wide', brows: 'neutral', mouth: 'open' } })}
+  ${nameChip('p0-chip', 'LIVERPOOL', 'FRED PAGNAM', { col: '#FF6B6B' })}`,
+(t, a) => { heroLive('p0', t, { look: 0 }); pop('p0-chip', t, W(7, 'fred') - 0.1, 0.3); },
+{ bg: dim(OT(), 0.2), cam: { from: [540, 760, 1.4], to: [540, 940, 1.0] } });
+
+shot('m-bar', W(7, 'hit') - 0.12, 'night', 'whipR', `
+  ${P('mg', 540, 820, goalFrame('mgf'))}<g transform="translate(700 800)">${ring('mbr', '#FFFFFF', 140)}${burst('mbb', '#FFFFFF', 10)}</g>
+  ${P('mbl', 0, 0, `<g id="mbl-in">${bigBall(80)}</g>`)}`,
+(t, a) => { const hit = W(7, 'crossbar') + 0.05, k = clamp((t - a) / (hit - a));
+  const x = t < hit ? lerp(420, 700, k) : 700 + (t - hit) * 300, y = t < hit ? lerp(1700, 800, k) : 800 + (t - hit) * 900 - 0; 
+  set($('mbl'), { transform: `translate(${x.toFixed(1)}px, ${(t < hit ? y : 800 - (t - hit) * 700 + (t - hit) ** 2 * 1800).toFixed(1)}px) scale(${t < hit ? lerp(1.6, 1, k).toFixed(2) : 1})` });
+  set($('mbl-in'), { transform: `rotate(${(t * 500).toFixed(0)}deg)` });
+  ringLive('mbr', t, hit); burstLive('mbb', t, hit); if (t > hit && t < hit + 0.25) kick(hit + 0.1); sfx('clank', hit); },
+{ bg: OT(), cam: { from: [540, 1000, 1.0], to: [620, 860, 1.15] } });
+
+// his own teammates told him off (rack from Pagnam to the angry pair behind)
+shot('m-off', W(7, 'teammates') - 0.15, 'red', 'pull', `
+  ${L('mo-back', `${HERO('l1', LFC2, { x: 290, y: 760, s: 0.95, f: { eyes: 'narrow', brows: 'angry', mouth: 'shout' } })}${HERO('l2', LFC3, { x: 790, y: 760, s: 0.95, f: { eyes: 'narrow', brows: 'angry', mouth: 'grit' } })}`)}
+  ${L('mo-front', `${HERO('p1', PAGNAM, { x: 540, y: 1280, s: 1.15, f: { eyes: 'wide', brows: 'up', mouth: 'frown' } })}`)}`,
+(t, a) => { heroLive('l1', t, { look: 0.5 }); heroLive('l2', t, { look: -0.5, seed: 0.5 }); heroLive('p1', t, { look: 0, bob: 0.4 }); rack('mo-front', 'mo-back', t, a + 0.25); },
+{ bg: dim(OT(), 0.25), via: [540, 1280], cam: { from: [540, 1150, 1.0], to: [540, 950, 1.0] } });
+
+// ================= EXPOSED =================
+shot('e-cash', S(8), 'gold', 'through', `
+  ${RAIN('er')}${P('ec', 540, 1150, cashStack(10), 1.3)}${P('es', 540, 620, betSlip('ess', ['MAN UTD 2-0', '', '']), 0.9)}`,
+(t, a) => { rain('er', t, a); pop('ec', t, a, 0.3); pop('es', t, W(8, 'two-nil') - 0.1, 0.25, `rotate(${(4 + Math.sin(t * 2) * 2).toFixed(1)}deg)`); sfx('cash', a + 0.2); },
+{ bg: dim(office(), 0.4), cam: { from: [540, 900, 1.2], to: [540, 900, 1.0], rot: 4 } });
+
+shot('e-bookie', W(8, 'bookmakers') - 0.12, 'night', 'whipL', `
+  ${HERO('bk', BOOKIE, { y: 1000, s: 1.45, f: { eyes: 'narrow', brows: 'angry', mouth: 'flat' } })}
+  ${P('bkm', 870, 520, magnifier(110))}${nameChip('bk-chip', 'THE', 'BOOKMAKERS', { col: '#FFC726' })}`,
+(t, a) => { heroLive('bk', t, { look: 0.3 }); pop('bk-chip', t, a + 0.1, 0.3); pop('bkm', t, a + 0.2, 0.3, `translate(${(Math.sin(t * 2) * 30).toFixed(1)}px, ${(Math.cos(t * 2.4) * 20).toFixed(1)}px)`); },
+{ bg: dim(office(), 0.2), cam: { from: [540, 940, 1.1], to: [540, 960, 1.0] } });
+
+shot('e-refuse', S(9), 'red', 'through', `
+  ${P('erc', 540, 1000, cashStack(8), 1.3)}${P('erx', 540, 820, crossBadge(190))}`,
+(t, a) => { pop('erc', t, a, 0.3); slam('erx', t, W(9, 'refused') - 0.05); },
+{ bg: dim(office(), 0.5), cam: { from: [540, 900, 1.2], to: [540, 920, 1.0] } });
+
+shot('e-reward', W(9, 'offered') - 0.12, 'gold', 'whipR', `
+  <g transform="translate(540 900)">${burst('ewb', '#FFE7A0', 12)}</g>${P('ew', 540, 900, poster('ewp'), 1.15)}${sparkles('ews', 14, 2)}`,
+(t, a) => { burstLive('ewb', t, a); pop('ew', t, a + 0.05, 0.3, `rotate(${(-3 + Math.sin(t * 2) * 1.5).toFixed(1)}deg)`); sfx('paper', a + 0.05); sparklesLive('ews', 14, t, 2); },
+{ bg: dim(londonNight(), 0.15), cam: { from: [540, 900, 1.25], to: [540, 900, 1.0] } });
+
+// seven banned: 3 United (top) + 4 Liverpool (bottom), then the ban sign
+const SEVEN = [[TURNBULL, 250, 820], [MU2, 540, 820], [MU3, 830, 820], [SHELDON, 140, 1270], [LFC2, 400, 1270], [LFC3, 680, 1270], [PAGNAM, 940, 1270]];
+shot('e-ban', S(10), 'night', 'bloom', `
+  ${L('eb-all', SEVEN.map(([c, x, y], i) => `<g id="eb${i}w">${HERO('eb' + i, i === 6 ? { ...LFC2, hair: 'crop', hairColor: '#8A5A2A', beard: undefined } : c, { x, y, s: 0.52, f: { eyes: 'normal', brows: 'up', mouth: 'frown' } })}</g>`).join(''))}
+  ${P('ebs', 360, 380, banSign(190))}${P('eb7', 740, 400, bigNum('7', 260, '#FFFFFF'))}`,
+(t, a) => { SEVEN.forEach((_, i) => { heroLive('eb' + i, t, { look: 0, seed: i * 0.13 }); pop(`eb${i}w`, t, a + 0.05 + i * 0.07, 0.25); });
+  const b = W(10, 'banned') - 0.05; slam('ebs', t, b); slam('eb7', t, W(10, 'seven') - 0.05); if (t > b) $('eb-all').style.filter = `grayscale(${clamp((t - b) / 0.4).toFixed(2)})`; },
+{ bg: dim(pressRoom({ mark: `<text y="20" text-anchor="middle" style="font:900 60px Georgia,serif" fill="#FFF">FA</text>` }), 0.45), cam: { from: [540, 900, 1.15], to: [540, 920, 1.0] } });
+
+// ================= THE TWIST: Chelsea =================
+const BOTROWS = [['', '#E8E2D2', 17], ['manutd', '#FFE6A0', 18], ['chelsea', '#E8E2D2', 19], ['', '#E8E2D2', 20]];
+shot('w-table', S(11), 'blue', 'through', `
+  ${P('wt', 540, 560, table('wtt', BOTROWS))}
+  <g id="wt-line"><path d="M80,${560 + 2 * ROWH - 12} L1000,${560 + 2 * ROWH - 12}" stroke="#E8293B" stroke-width="12" stroke-dasharray="30 18"/></g>
+  ${P('wt-1', 900, 560 + ROWH * 1.45, `<g><circle r="62" fill="${GOLD}" stroke="${HINK}" stroke-width="6"/><text y="24" text-anchor="middle" style="font:900 66px Inter,sans-serif" fill="${HINK}">+1</text></g>`)}
+  ${P('wt-a', 940, 560 + ROWH * 2.5, arrow())}`,
+(t, a) => { pop('wt', t, a, 0.3); pop('wt-1', t, W(11, 'one') - 0.1, 0.25); sfx('pop', W(11, 'one') - 0.1);
+  const ch = W(11, 'chelsea') - 0.1; pop('wt-a', t, ch, 0.25, `translateY(${(Math.abs(Math.sin(t * 5)) * 18).toFixed(1)}px)`);
+  set($('wtt-r2-in'), { opacity: t > ch ? 0.55 + 0.45 * Math.abs(Math.cos((t - ch) * 6)) : 1 }); sfx('buzzer', ch); },
+{ bg: dim(stands({ seat: '#1E3FA8', alt: '#F4F4F4' }), 0.5), cam: { from: [540, 900, 1.2], to: [540, 860, 1.0] } });
+
+// the league got bigger: two more places, the line drops below Chelsea
+shot('w-grow', S(12), 'blue', 'cut', `
+  ${P('wg', 540, 460, table('wgt', [...BOTROWS.slice(0, 3), ['', '#E8E2D2', 20], ['', '#DDE8FF', 21], ['', '#DDE8FF', 22]]))}
+  <g id="wg-line"><path d="M80,0 L1000,0" stroke="#E8293B" stroke-width="12" stroke-dasharray="30 18"/></g>
+  ${P('wg-ok', 940, 460 + ROWH * 2.45, checkBadge(70))}`,
+(t, a) => { const g = W(12, 'bigger') - 0.1, p = ease.out(clamp((t - g) / 0.5));
+  [4, 5].forEach((i) => set($(`wgt-r${i}`), { opacity: p, transform: `translate(0px, ${(i * ROWH - 80 * (1 - p)).toFixed(1)}px)` }));
+  set($('wg'), { transform: `translateY(${(-ROWH * p).toFixed(1)}px)` });
+  const ly = 460 + 2 * ROWH - 12 + p * 2 * ROWH - ROWH * p; set($('wg-line'), { transform: `translateY(${ly.toFixed(1)}px)` });
+  pop('wg-ok', t, g + 0.4, 0.25, `translateY(${(-ROWH * p).toFixed(1)}px)`); sfx('pop', g + 0.4); },
+{ bg: dim(stands({ seat: '#1E3FA8', alt: '#F4F4F4' }), 0.5), cam: { from: [540, 900, 1.0], to: [540, 880, 1.06] } });
+
+// ================= THE END =================
+shot('x-war', S(13), 'night', 'through', `
+  ${HERO('sd', SOLDIER, { y: 1000, s: 1.45, f: { eyes: 'normal', brows: 'up', mouth: 'flat' } })}${P('sdok', 860, 560, checkBadge(110))}`,
+(t, a) => { heroLive('sd', t, { look: 0, bob: 0.5 }); pop('sdok', t, W(13, 'forgiven') - 0.05, 0.3); sfx('pop', W(13, 'forgiven') - 0.05); },
+{ bg: trench(), cam: { from: [540, 760, 1.35], to: [540, 940, 1.0] } });
+
+shot('x-turn', S(14), 'night', 'bloom', `
+  ${L('xt-p', HERO('t2', TURNBULL, { y: 1000, s: 1.45, f: { eyes: 'normal', brows: 'up', mouth: 'flat' } }))}
+  ${nameChip('t2-chip', 'MAN UNITED', 'SANDY TURNBULL', { col: '#FF6B6B' })}${P('xtp', 830, 640, poppy(95))}${P('xt17', 260, 640, bigNum('1917', 150, '#FFFFFF'))}`,
+(t, a) => { heroLive('t2', t, { look: 0, bob: 0.4 }); pop('t2-chip', t, a + 0.1, 0.3); const k = W(14, 'killed') - 0.05;
+  $('xt-p').style.filter = `grayscale(${clamp((t - k) / 0.6).toFixed(2)})`; pop('xtp', t, k, 0.4); slam('xt17', t, W(14, 'nineteen') - 0.05); },
+{ bg: dim(trench(), 0.35), cam: { from: [540, 940, 1.05], to: [540, 960, 1.15] } });
+
+shot('x-west', S(15), 'night', 'pull', `
+  ${HERO('w0', WEST_OLD, { y: 1000, s: 1.45, f: { eyes: 'normal', brows: 'up', mouth: 'frown' } })}
+  ${nameChip('w0-chip', 'MAN UNITED', 'ENOCH WEST', { col: '#FF6B6B' })}
+  ${P('w59', 820, 640, `<text id="w59t" y="50" text-anchor="middle" style="font:900 170px Inter,sans-serif;paint-order:stroke;stroke:${HINK};stroke-width:14px;stroke-linejoin:round" fill="${GOLD}">0</text>`)}`,
+(t, a) => { heroLive('w0', t, { look: 0 }); pop('w0-chip', t, a + 0.1, 0.3); const f = W(15, 'fifty-nine') - 0.3;
+  $('w59t').textContent = String(Math.round(59 * ease.out(clamp((t - f) / 0.5)))); slam('w59', t, f); },
+{ bg: dim(office(), 0.3), via: [540, 940], cam: { from: [540, 940, 1.0], to: [540, 920, 1.1] } });
+
+// ================= CTA =================
+shot('c-ask', S(16), 'gold', 'through', `
+  ${HERO('t3', TURNBULL, { x: 300, y: 1050, s: 1.0, f: { eyes: 'normal', brows: 'up', mouth: 'flat' } })}${HERO('s4', SHELDON, { x: 790, y: 1050, s: 1.0, f: { eyes: 'normal', brows: 'up', mouth: 'flat' } })}
+  ${P('cb', 540, 560, banSign(170))}${P('c-n', 200, 560, crossBadge(100))}${P('c-y', 880, 560, checkBadge(100))}`,
+(t, a) => { heroLive('t3', t, { look: 0 }); heroLive('s4', t, { look: 0, seed: 0.4 }); pop('cb', t, a + 0.05, 0.3); const b = W(16, 'banned') - 0.05; pop('c-y', t, b, 0.25); pop('c-n', t, b + 0.15, 0.25); },
+{ bg: dim(RED_STANDS(), 0.25), cam: { from: [540, 1050, 1.3], to: [540, 960, 1.0] } });
+
+shot('c-drop', W(16, 'tell') - 0.1, 'purple', 'whipD', `
+  ${P('dp', 540, 700, phone([{ id: 'dc0', text: 'Ban them all', col: '#6FD3FF' }, { id: 'dc1', text: 'It was war', col: '#FFC726' }, { id: 'dc2', text: 'Too harsh', col: '#FF6B7A' }]), 0.95)}
+  ${P('dp-a', 540, 1250, `<path d="M-60,-80 L60,-80 L60,0 L110,0 L0,110 L-110,0 L-60,0 Z" fill="#FFC726" stroke="${HINK}" stroke-width="7" stroke-linejoin="round"/>`)}`,
+(t, a) => { pop('dp', t, a, 0.3); [0, 1, 2].forEach((i) => { pop(`dc${i}-in`, t, a + 0.1 + i * 0.12, 0.25); sfx('pop', a + 0.1 + i * 0.12); });
+  pop('dp-a', t, a + 0.2, 0.3, `translateY(${(Math.abs(Math.sin(t * 6)) * 30).toFixed(1)}px)`); },
+{ bg: dim(RED_STANDS(), 0.5) });
+
+// ---------- mount ----------
+SH.sort((x, y) => x.at - y.at);
+const SCORE = [['intro', 0], ['build', S(4)], ['drop', S(5)], ['tension', S(8)], ['stop', S(11)], ['drop', S(11) + 0.5], ['tension', S(13)], ['outro', S(16)], ['end', TL.duration]];
+F = flow($('svg'), SH, { overlays: fxDefs() });
+const KC = { y: '#FFD84A', n: '#5FD8FF', r: '#FF5468', g: '#FFB52E' };
+const caption = makeCaptions2($('captions'), TL, { colors: {
+  manchester: KC.y, united: KC.y, liverpool: KC.y, "liverpool's": KC.y, chelsea: KC.y, jackie: KC.y, sheldon: KC.y, fred: KC.y, pagnam: KC.y, sandy: KC.y, turnbull: KC.y, enoch: KC.y, west: KC.y, old: KC.y, trafford: KC.y, fa: KC.y,
+  nineteen: KC.n, fifteen: KC.n, seventeen: KC.n, 'two-nil': KC.n, 'fifty-nine': KC.n, december: KC.n, 'half-time': KC.n, one: KC.n,
+  bet: KC.g, money: KC.g, odds: KC.g, seven: KC.g, fifty: KC.g, pound: KC.g, reward: KC.g, bookmakers: KC.g,
+  fixed: KC.r, relegation: KC.r, plot: KC.r, banned: KC.r, life: KC.r, refused: KC.r, killed: KC.r, down: KC.r, crossbar: KC.r, rat: KC.r,
+} });
+
+window.renderFrame = (t) => {
+  F.frame(t);
+  SCORE.forEach(([part, at]) => sfx('section', at, { part }));
+  caption(t);
+};
+window.collectCues = () => collectCues(window.renderFrame, TL.duration, 30);
+window.SHOTS = SH.map((s) => [s.id, +s.at.toFixed(2)]);
+window.READY = document.fonts.ready.then(() => window.renderFrame(0));
+</script>
+</body>
+</html>

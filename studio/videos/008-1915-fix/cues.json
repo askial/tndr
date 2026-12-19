@@ -1,0 +1,246 @@
+[
+ {
+  "type": "section",
+  "at": 0,
+  "part": "intro"
+ },
+ {
+  "type": "cut",
+  "at": 2.467
+ },
+ {
+  "type": "whoosh",
+  "at": 3.445
+ },
+ {
+  "type": "cash",
+  "at": 3.782
+ },
+ {
+  "type": "whoosh",
+  "at": 5.51
+ },
+ {
+  "type": "whoosh",
+  "at": 6.11
+ },
+ {
+  "type": "slam",
+  "at": 6.58
+ },
+ {
+  "type": "cash",
+  "at": 6.73
+ },
+ {
+  "type": "cut",
+  "at": 8.3
+ },
+ {
+  "type": "whoosh",
+  "at": 9.6
+ },
+ {
+  "type": "pop",
+  "at": 11.3
+ },
+ {
+  "type": "whoosh",
+  "at": 12.117
+ },
+ {
+  "type": "pop",
+  "at": 13.212
+ },
+ {
+  "type": "pop",
+  "at": 14.237
+ },
+ {
+  "type": "section",
+  "at": 16.373,
+  "part": "build"
+ },
+ {
+  "type": "whoosh",
+  "at": 16.373
+ },
+ {
+  "type": "whoosh",
+  "at": 19.703
+ },
+ {
+  "type": "section",
+  "at": 21.373,
+  "part": "drop"
+ },
+ {
+  "type": "whoosh",
+  "at": 21.373
+ },
+ {
+  "type": "slam",
+  "at": 22.785
+ },
+ {
+  "type": "goal",
+  "at": 22.785
+ },
+ {
+  "type": "goal",
+  "at": 23.67
+ },
+ {
+  "type": "slam",
+  "at": 23.67
+ },
+ {
+  "type": "cut",
+  "at": 25.082
+ },
+ {
+  "type": "whoosh",
+  "at": 26.883
+ },
+ {
+  "type": "cut",
+  "at": 28.183
+ },
+ {
+  "type": "clank",
+  "at": 28.713
+ },
+ {
+  "type": "whoosh",
+  "at": 29.653
+ },
+ {
+  "type": "section",
+  "at": 31.305,
+  "part": "tension"
+ },
+ {
+  "type": "whoosh",
+  "at": 31.305
+ },
+ {
+  "type": "cash",
+  "at": 31.505
+ },
+ {
+  "type": "cut",
+  "at": 33.577
+ },
+ {
+  "type": "whoosh",
+  "at": 35.121
+ },
+ {
+  "type": "slam",
+  "at": 35.151
+ },
+ {
+  "type": "cut",
+  "at": 36.401
+ },
+ {
+  "type": "paper",
+  "at": 36.451
+ },
+ {
+  "type": "whoosh",
+  "at": 39.338
+ },
+ {
+  "type": "slam",
+  "at": 40.088
+ },
+ {
+  "type": "slam",
+  "at": 40.508
+ },
+ {
+  "type": "section",
+  "at": 42.153,
+  "part": "stop"
+ },
+ {
+  "type": "whoosh",
+  "at": 42.153
+ },
+ {
+  "type": "section",
+  "at": 42.653,
+  "part": "drop"
+ },
+ {
+  "type": "pop",
+  "at": 43.593
+ },
+ {
+  "type": "buzzer",
+  "at": 44.613
+ },
+ {
+  "type": "cut",
+  "at": 46.215
+ },
+ {
+  "type": "pop",
+  "at": 48.715
+ },
+ {
+  "type": "section",
+  "at": 49.814,
+  "part": "tension"
+ },
+ {
+  "type": "whoosh",
+  "at": 49.814
+ },
+ {
+  "type": "pop",
+  "at": 51.044
+ },
+ {
+  "type": "whoosh",
+  "at": 52.92
+ },
+ {
+  "type": "slam",
+  "at": 56.087
+ },
+ {
+  "type": "whoosh",
+  "at": 57.275
+ },
+ {
+  "type": "slam",
+  "at": 58.775
+ },
+ {
+  "type": "section",
+  "at": 59.942,
+  "part": "outro"
+ },
+ {
+  "type": "whoosh",
+  "at": 59.942
+ },
+ {
+  "type": "cut",
+  "at": 61.262
+ },
+ {
+  "type": "pop",
+  "at": 61.362
+ },
+ {
+  "type": "pop",
+  "at": 61.482
+ },
+ {
+  "type": "pop",
+  "at": 61.602
+ }
+]

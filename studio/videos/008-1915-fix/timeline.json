@@ -1,0 +1,1083 @@
+{
+ "duration": 62.89,
+ "voice": "kokoro:am_fenrir@1.1",
+ "sentences": [
+  {
+   "text": "In nineteen fifteen, Manchester United and Liverpool players bet money on a match they had already fixed.",
+   "start": 0.25,
+   "end": 6.01
+  },
+  {
+   "text": "The odds were seven to one, and the score was two-nil to United.",
+   "start": 6.11,
+   "end": 9.5
+  },
+  {
+   "text": "And the club that paid the price wasn't even playing.",
+   "start": 9.6,
+   "end": 12.017
+  },
+  {
+   "text": "United were fighting relegation, while Liverpool were safe in mid-table.",
+   "start": 12.117,
+   "end": 16.273
+  },
+  {
+   "text": "The plot was led by Jackie Sheldon, a Liverpool player who used to play for United.",
+   "start": 16.373,
+   "end": 21.273
+  },
+  {
+   "text": "At Old Trafford, United scored early, and again before half-time.",
+   "start": 21.373,
+   "end": 24.982
+  },
+  {
+   "text": "After that, almost nothing happened.",
+   "start": 25.082,
+   "end": 26.783
+  },
+  {
+   "text": "When Liverpool's Fred Pagnam hit the crossbar, his own teammates told him off.",
+   "start": 26.883,
+   "end": 31.205
+  },
+  {
+   "text": "So much money had been bet on two-nil that the bookmakers smelled a rat.",
+   "start": 31.305,
+   "end": 35.021
+  },
+  {
+   "text": "They refused to pay out, and offered a fifty pound reward for information.",
+   "start": 35.121,
+   "end": 39.238
+  },
+  {
+   "text": "In December, the FA banned seven players for life.",
+   "start": 39.338,
+   "end": 42.053
+  },
+  {
+   "text": "That win kept United up by one point, and sent Chelsea down instead.",
+   "start": 42.153,
+   "end": 46.115
+  },
+  {
+   "text": "Chelsea only survived because the league got bigger after the war.",
+   "start": 46.215,
+   "end": 49.714
+  },
+  {
+   "text": "Most of the banned players were forgiven for serving in the war.",
+   "start": 49.814,
+   "end": 52.82
+  },
+  {
+   "text": "Sandy Turnbull never knew, because he was killed in battle in nineteen seventeen.",
+   "start": 52.92,
+   "end": 57.175
+  },
+  {
+   "text": "Enoch West was not cleared until he was fifty-nine.",
+   "start": 57.275,
+   "end": 59.842
+  },
+  {
+   "text": "Should they have been banned for life? Tell me below.",
+   "start": 59.942,
+   "end": 62.194
+  }
+ ],
+ "words": [
+  {
+   "word": "In",
+   "start": 0.25,
+   "end": 0.413
+  },
+  {
+   "word": "nineteen",
+   "start": 0.413,
+   "end": 0.902
+  },
+  {
+   "word": "fifteen,",
+   "start": 0.902,
+   "end": 1.391
+  },
+  {
+   "word": "Manchester",
+   "start": 1.391,
+   "end": 1.989
+  },
+  {
+   "word": "United",
+   "start": 1.989,
+   "end": 2.369
+  },
+  {
+   "word": "and",
+   "start": 2.369,
+   "end": 2.587
+  },
+  {
+   "word": "Liverpool",
+   "start": 2.587,
+   "end": 3.13
+  },
+  {
+   "word": "players",
+   "start": 3.13,
+   "end": 3.565
+  },
+  {
+   "word": "bet",
+   "start": 3.565,
+   "end": 3.782
+  },
+  {
+   "word": "money",
+   "start": 3.782,
+   "end": 4.108
+  },
+  {
+   "word": "on",
+   "start": 4.108,
+   "end": 4.271
+  },
+  {
+   "word": "a",
+   "start": 4.271,
+   "end": 4.38
+  },
+  {
+   "word": "match",
+   "start": 4.38,
+   "end": 4.706
+  },
+  {
+   "word": "they",
+   "start": 4.706,
+   "end": 4.978
+  },
+  {
+   "word": "had",
+   "start": 4.978,
+   "end": 5.195
+  },
+  {
+   "word": "already",
+   "start": 5.195,
+   "end": 5.63
+  },
+  {
+   "word": "fixed.",
+   "start": 5.63,
+   "end": 6.01
+  },
+  {
+   "word": "The",
+   "start": 6.11,
+   "end": 6.19
+  },
+  {
+   "word": "odds",
+   "start": 6.19,
+   "end": 6.39
+  },
+  {
+   "word": "were",
+   "start": 6.39,
+   "end": 6.63
+  },
+  {
+   "word": "seven",
+   "start": 6.63,
+   "end": 6.91
+  },
+  {
+   "word": "to",
+   "start": 6.91,
+   "end": 7.27
+  },
+  {
+   "word": "one,",
+   "start": 7.27,
+   "end": 7.59
+  },
+  {
+   "word": "and",
+   "start": 7.59,
+   "end": 7.67
+  },
+  {
+   "word": "the",
+   "start": 7.67,
+   "end": 7.93
+  },
+  {
+   "word": "score",
+   "start": 7.93,
+   "end": 8.21
+  },
+  {
+   "word": "was",
+   "start": 8.21,
+   "end": 8.45
+  },
+  {
+   "word": "two-nil",
+   "start": 8.45,
+   "end": 8.67
+  },
+  {
+   "word": "to",
+   "start": 8.67,
+   "end": 8.87
+  },
+  {
+   "word": "United.",
+   "start": 8.87,
+   "end": 9.09
+  },
+  {
+   "word": "And",
+   "start": 9.6,
+   "end": 9.66
+  },
+  {
+   "word": "the",
+   "start": 9.66,
+   "end": 9.74
+  },
+  {
+   "word": "club",
+   "start": 9.74,
+   "end": 9.92
+  },
+  {
+   "word": "that",
+   "start": 9.92,
+   "end": 10.1
+  },
+  {
+   "word": "paid",
+   "start": 10.1,
+   "end": 10.28
+  },
+  {
+   "word": "the",
+   "start": 10.28,
+   "end": 10.48
+  },
+  {
+   "word": "price",
+   "start": 10.48,
+   "end": 10.72
+  },
+  {
+   "word": "wasn't",
+   "start": 10.72,
+   "end": 11.26
+  },
+  {
+   "word": "even",
+   "start": 11.26,
+   "end": 11.4
+  },
+  {
+   "word": "playing.",
+   "start": 11.4,
+   "end": 11.72
+  },
+  {
+   "word": "United",
+   "start": 12.117,
+   "end": 12.515
+  },
+  {
+   "word": "were",
+   "start": 12.515,
+   "end": 12.8
+  },
+  {
+   "word": "fighting",
+   "start": 12.8,
+   "end": 13.312
+  },
+  {
+   "word": "relegation,",
+   "start": 13.312,
+   "end": 13.995
+  },
+  {
+   "word": "while",
+   "start": 13.995,
+   "end": 14.337
+  },
+  {
+   "word": "Liverpool",
+   "start": 14.337,
+   "end": 14.906
+  },
+  {
+   "word": "were",
+   "start": 14.906,
+   "end": 15.191
+  },
+  {
+   "word": "safe",
+   "start": 15.191,
+   "end": 15.476
+  },
+  {
+   "word": "in",
+   "start": 15.476,
+   "end": 15.646
+  },
+  {
+   "word": "mid-table.",
+   "start": 15.646,
+   "end": 16.273
+  },
+  {
+   "word": "The",
+   "start": 16.373,
+   "end": 16.453
+  },
+  {
+   "word": "plot",
+   "start": 16.453,
+   "end": 16.653
+  },
+  {
+   "word": "was",
+   "start": 16.653,
+   "end": 16.913
+  },
+  {
+   "word": "led",
+   "start": 16.913,
+   "end": 17.173
+  },
+  {
+   "word": "by",
+   "start": 17.173,
+   "end": 17.393
+  },
+  {
+   "word": "Jackie",
+   "start": 17.393,
+   "end": 17.673
+  },
+  {
+   "word": "Sheldon,",
+   "start": 17.673,
+   "end": 18.153
+  },
+  {
+   "word": "a",
+   "start": 18.633,
+   "end": 18.693
+  },
+  {
+   "word": "Liverpool",
+   "start": 18.693,
+   "end": 18.973
+  },
+  {
+   "word": "player",
+   "start": 18.973,
+   "end": 19.593
+  },
+  {
+   "word": "who",
+   "start": 19.593,
+   "end": 19.853
+  },
+  {
+   "word": "used",
+   "start": 19.853,
+   "end": 20.013
+  },
+  {
+   "word": "to",
+   "start": 20.013,
+   "end": 20.193
+  },
+  {
+   "word": "play",
+   "start": 20.193,
+   "end": 20.373
+  },
+  {
+   "word": "for",
+   "start": 20.373,
+   "end": 20.573
+  },
+  {
+   "word": "United.",
+   "start": 20.573,
+   "end": 20.873
+  },
+  {
+   "word": "At",
+   "start": 21.373,
+   "end": 21.537
+  },
+  {
+   "word": "Old",
+   "start": 21.537,
+   "end": 21.756
+  },
+  {
+   "word": "Trafford,",
+   "start": 21.756,
+   "end": 22.303
+  },
+  {
+   "word": "United",
+   "start": 22.303,
+   "end": 22.685
+  },
+  {
+   "word": "scored",
+   "start": 22.685,
+   "end": 23.068
+  },
+  {
+   "word": "early,",
+   "start": 23.068,
+   "end": 23.451
+  },
+  {
+   "word": "and",
+   "start": 23.451,
+   "end": 23.67
+  },
+  {
+   "word": "again",
+   "start": 23.67,
+   "end": 23.998
+  },
+  {
+   "word": "before",
+   "start": 23.998,
+   "end": 24.38
+  },
+  {
+   "word": "half-time.",
+   "start": 24.38,
+   "end": 24.982
+  },
+  {
+   "word": "After",
+   "start": 25.082,
+   "end": 25.262
+  },
+  {
+   "word": "that,",
+   "start": 25.262,
+   "end": 25.482
+  },
+  {
+   "word": "almost",
+   "start": 25.682,
+   "end": 25.802
+  },
+  {
+   "word": "nothing",
+   "start": 25.802,
+   "end": 26.162
+  },
+  {
+   "word": "happened.",
+   "start": 26.162,
+   "end": 26.502
+  },
+  {
+   "word": "When",
+   "start": 26.883,
+   "end": 26.983
+  },
+  {
+   "word": "Liverpool's",
+   "start": 26.983,
+   "end": 27.583
+  },
+  {
+   "word": "Fred",
+   "start": 27.583,
+   "end": 27.723
+  },
+  {
+   "word": "Pagnam",
+   "start": 27.723,
+   "end": 28.303
+  },
+  {
+   "word": "hit",
+   "start": 28.303,
+   "end": 28.523
+  },
+  {
+   "word": "the",
+   "start": 28.523,
+   "end": 28.663
+  },
+  {
+   "word": "crossbar,",
+   "start": 28.663,
+   "end": 29.163
+  },
+  {
+   "word": "his",
+   "start": 29.503,
+   "end": 29.583
+  },
+  {
+   "word": "own",
+   "start": 29.583,
+   "end": 29.803
+  },
+  {
+   "word": "teammates",
+   "start": 29.803,
+   "end": 30.063
+  },
+  {
+   "word": "told",
+   "start": 30.063,
+   "end": 30.563
+  },
+  {
+   "word": "him",
+   "start": 30.563,
+   "end": 30.743
+  },
+  {
+   "word": "off.",
+   "start": 30.743,
+   "end": 30.983
+  },
+  {
+   "word": "So",
+   "start": 31.305,
+   "end": 31.457
+  },
+  {
+   "word": "much",
+   "start": 31.457,
+   "end": 31.712
+  },
+  {
+   "word": "money",
+   "start": 31.712,
+   "end": 32.017
+  },
+  {
+   "word": "had",
+   "start": 32.017,
+   "end": 32.221
+  },
+  {
+   "word": "been",
+   "start": 32.221,
+   "end": 32.475
+  },
+  {
+   "word": "bet",
+   "start": 32.475,
+   "end": 32.679
+  },
+  {
+   "word": "on",
+   "start": 32.679,
+   "end": 32.832
+  },
+  {
+   "word": "two-nil",
+   "start": 32.832,
+   "end": 33.239
+  },
+  {
+   "word": "that",
+   "start": 33.239,
+   "end": 33.493
+  },
+  {
+   "word": "the",
+   "start": 33.493,
+   "end": 33.697
+  },
+  {
+   "word": "bookmakers",
+   "start": 33.697,
+   "end": 34.257
+  },
+  {
+   "word": "smelled",
+   "start": 34.257,
+   "end": 34.664
+  },
+  {
+   "word": "a",
+   "start": 34.664,
+   "end": 34.766
+  },
+  {
+   "word": "rat.",
+   "start": 34.766,
+   "end": 35.021
+  },
+  {
+   "word": "They",
+   "start": 35.121,
+   "end": 35.201
+  },
+  {
+   "word": "refused",
+   "start": 35.201,
+   "end": 35.481
+  },
+  {
+   "word": "to",
+   "start": 35.481,
+   "end": 35.781
+  },
+  {
+   "word": "pay",
+   "start": 35.781,
+   "end": 35.921
+  },
+  {
+   "word": "out,",
+   "start": 35.921,
+   "end": 36.221
+  },
+  {
+   "word": "and",
+   "start": 36.221,
+   "end": 36.521
+  },
+  {
+   "word": "offered",
+   "start": 36.521,
+   "end": 36.781
+  },
+  {
+   "word": "a",
+   "start": 36.781,
+   "end": 36.921
+  },
+  {
+   "word": "fifty",
+   "start": 36.921,
+   "end": 37.201
+  },
+  {
+   "word": "pound",
+   "start": 37.201,
+   "end": 37.721
+  },
+  {
+   "word": "reward",
+   "start": 37.721,
+   "end": 38.081
+  },
+  {
+   "word": "for",
+   "start": 38.081,
+   "end": 38.401
+  },
+  {
+   "word": "information.",
+   "start": 38.401,
+   "end": 38.761
+  },
+  {
+   "word": "In",
+   "start": 39.338,
+   "end": 39.418
+  },
+  {
+   "word": "December,",
+   "start": 39.418,
+   "end": 39.638
+  },
+  {
+   "word": "the",
+   "start": 39.918,
+   "end": 39.998
+  },
+  {
+   "word": "FA",
+   "start": 39.998,
+   "end": 40.138
+  },
+  {
+   "word": "banned",
+   "start": 40.138,
+   "end": 40.558
+  },
+  {
+   "word": "seven",
+   "start": 40.558,
+   "end": 40.898
+  },
+  {
+   "word": "players",
+   "start": 40.898,
+   "end": 41.238
+  },
+  {
+   "word": "for",
+   "start": 41.238,
+   "end": 41.518
+  },
+  {
+   "word": "life.",
+   "start": 41.518,
+   "end": 41.778
+  },
+  {
+   "word": "That",
+   "start": 42.153,
+   "end": 42.253
+  },
+  {
+   "word": "win",
+   "start": 42.253,
+   "end": 42.433
+  },
+  {
+   "word": "kept",
+   "start": 42.433,
+   "end": 42.753
+  },
+  {
+   "word": "United",
+   "start": 42.753,
+   "end": 43.133
+  },
+  {
+   "word": "up",
+   "start": 43.133,
+   "end": 43.473
+  },
+  {
+   "word": "by",
+   "start": 43.473,
+   "end": 43.693
+  },
+  {
+   "word": "one",
+   "start": 43.693,
+   "end": 43.893
+  },
+  {
+   "word": "point,",
+   "start": 43.893,
+   "end": 44.213
+  },
+  {
+   "word": "and",
+   "start": 44.213,
+   "end": 44.494
+  },
+  {
+   "word": "sent",
+   "start": 44.494,
+   "end": 44.713
+  },
+  {
+   "word": "Chelsea",
+   "start": 44.713,
+   "end": 44.994
+  },
+  {
+   "word": "down",
+   "start": 44.994,
+   "end": 45.413
+  },
+  {
+   "word": "instead.",
+   "start": 45.413,
+   "end": 45.793
+  },
+  {
+   "word": "Chelsea",
+   "start": 46.215,
+   "end": 46.395
+  },
+  {
+   "word": "only",
+   "start": 46.395,
+   "end": 46.795
+  },
+  {
+   "word": "survived",
+   "start": 46.795,
+   "end": 47.255
+  },
+  {
+   "word": "because",
+   "start": 47.255,
+   "end": 47.815
+  },
+  {
+   "word": "the",
+   "start": 47.815,
+   "end": 47.995
+  },
+  {
+   "word": "league",
+   "start": 47.995,
+   "end": 48.155
+  },
+  {
+   "word": "got",
+   "start": 48.155,
+   "end": 48.415
+  },
+  {
+   "word": "bigger",
+   "start": 48.415,
+   "end": 48.655
+  },
+  {
+   "word": "after",
+   "start": 48.655,
+   "end": 49.075
+  },
+  {
+   "word": "the",
+   "start": 49.075,
+   "end": 49.235
+  },
+  {
+   "word": "war.",
+   "start": 49.235,
+   "end": 49.475
+  },
+  {
+   "word": "Most",
+   "start": 49.814,
+   "end": 50.034
+  },
+  {
+   "word": "of",
+   "start": 50.034,
+   "end": 50.134
+  },
+  {
+   "word": "the",
+   "start": 50.134,
+   "end": 50.214
+  },
+  {
+   "word": "banned",
+   "start": 50.214,
+   "end": 50.394
+  },
+  {
+   "word": "players",
+   "start": 50.394,
+   "end": 50.794
+  },
+  {
+   "word": "were",
+   "start": 50.794,
+   "end": 51.094
+  },
+  {
+   "word": "forgiven",
+   "start": 51.094,
+   "end": 51.394
+  },
+  {
+   "word": "for",
+   "start": 51.394,
+   "end": 51.714
+  },
+  {
+   "word": "serving",
+   "start": 51.714,
+   "end": 51.974
+  },
+  {
+   "word": "in",
+   "start": 51.974,
+   "end": 52.214
+  },
+  {
+   "word": "the",
+   "start": 52.214,
+   "end": 52.314
+  },
+  {
+   "word": "war.",
+   "start": 52.314,
+   "end": 52.534
+  },
+  {
+   "word": "Sandy",
+   "start": 52.92,
+   "end": 53.231
+  },
+  {
+   "word": "Turnbull",
+   "start": 53.231,
+   "end": 53.698
+  },
+  {
+   "word": "never",
+   "start": 53.698,
+   "end": 54.009
+  },
+  {
+   "word": "knew,",
+   "start": 54.009,
+   "end": 54.321
+  },
+  {
+   "word": "because",
+   "start": 54.321,
+   "end": 54.736
+  },
+  {
+   "word": "he",
+   "start": 54.736,
+   "end": 54.891
+  },
+  {
+   "word": "was",
+   "start": 54.891,
+   "end": 55.099
+  },
+  {
+   "word": "killed",
+   "start": 55.099,
+   "end": 55.462
+  },
+  {
+   "word": "in",
+   "start": 55.462,
+   "end": 55.618
+  },
+  {
+   "word": "battle",
+   "start": 55.618,
+   "end": 55.981
+  },
+  {
+   "word": "in",
+   "start": 55.981,
+   "end": 56.137
+  },
+  {
+   "word": "nineteen",
+   "start": 56.137,
+   "end": 56.604
+  },
+  {
+   "word": "seventeen.",
+   "start": 56.604,
+   "end": 57.175
+  },
+  {
+   "word": "Enoch",
+   "start": 57.275,
+   "end": 57.495
+  },
+  {
+   "word": "West",
+   "start": 57.495,
+   "end": 57.735
+  },
+  {
+   "word": "was",
+   "start": 57.735,
+   "end": 57.975
+  },
+  {
+   "word": "not",
+   "start": 57.975,
+   "end": 58.175
+  },
+  {
+   "word": "cleared",
+   "start": 58.175,
+   "end": 58.475
+  },
+  {
+   "word": "until",
+   "start": 58.475,
+   "end": 58.835
+  },
+  {
+   "word": "he",
+   "start": 58.835,
+   "end": 58.955
+  },
+  {
+   "word": "was",
+   "start": 58.955,
+   "end": 59.075
+  },
+  {
+   "word": "fifty-nine.",
+   "start": 59.075,
+   "end": 59.475
+  },
+  {
+   "word": "Should",
+   "start": 59.942,
+   "end": 60.062
+  },
+  {
+   "word": "they",
+   "start": 60.062,
+   "end": 60.182
+  },
+  {
+   "word": "have",
+   "start": 60.182,
+   "end": 60.282
+  },
+  {
+   "word": "been",
+   "start": 60.282,
+   "end": 60.422
+  },
+  {
+   "word": "banned",
+   "start": 60.422,
+   "end": 60.602
+  },
+  {
+   "word": "for",
+   "start": 60.602,
+   "end": 60.862
+  },
+  {
+   "word": "life?",
+   "start": 60.862,
+   "end": 61.102
+  },
+  {
+   "word": "Tell",
+   "start": 61.362,
+   "end": 61.502
+  },
+  {
+   "word": "me",
+   "start": 61.502,
+   "end": 61.622
+  },
+  {
+   "word": "below.",
+   "start": 61.622,
+   "end": 61.902
+  }
+ ]
+}

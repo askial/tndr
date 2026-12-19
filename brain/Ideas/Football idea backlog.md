@@ -53,7 +53,7 @@ User: "I want our storylines to be more exciting. Things that people watch are u
 | M5 | A German referee fixed matches for a gambling gang (Hoyzer, 2005) | The ref is the villain, a World Cup at home months away | ✅ made: [[005 The referee who sold matches]] |
 | M6 | The man who fixed football friendlies around the world (Perumal) | Fake friendlies, bought referees, an international manhunt | 🔎 |
 | M7 | Leeds United "lived the dream", leasing goldfish for the office, then crashed (2000s) | Big money to ruin, funny details | 🔎 |
-| M8 | 1915: Man United and Liverpool players fixed a match and bet on 2–0 | 110 years old, two giant clubs | 🔎 |
+| M8 | 1915: Man United and Liverpool players fixed a match and bet on 2–0 | 110 years old, two giant clubs | ✅ made: [[008 They fixed the score then bet on it]] |
 | M10 | Chelsea paid Winston Bogarde a reported £40k a week to sit on the bench (2000–04) | Wages for nothing, he refused to leave, quotable | ✅ made: [[006 Paid millions to sit on the bench]] |
 | M11 | 1962: Sheffield Wednesday players bet £50 on their own team to lose, one was man of the match (Tony Kay) | Player-side fixing, tapes, prison | ✅ made: [[007 He bet against his own team]] |
 | M9 | Carlos Kaiser: a pro career without ever really playing | Con man, comedy | 🔎 |
