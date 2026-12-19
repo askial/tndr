@@ -216,3 +216,30 @@ export function courtroom({ id = 'ct' } = {}) {
 }
 export const dockFront = (y = 1380) => `<rect x="-20" y="${y}" width="1120" height="${1940 - y}" fill="#5E3A1E" ${ol(8)}/><rect x="-20" y="${y - 20}" width="1120" height="40" rx="10" fill="#8E6238" ${ol(7)}/>
   ${Array.from({ length: 10 }, (_, i) => `<rect x="${30 + i * 110}" y="${y + 50}" width="50" height="${1900 - y - 80}" rx="20" fill="#4A2C16" ${ol(5)}/>`).join('')}`;
+
+// ---------- prison cell (1960s): painted brick, high barred window with a light shaft, bunk + bucket ----------
+// Pair with prisonBars(id) from props2d.js drawn AFTER the bust, in full-frame coords (no extra translate),
+// so the bars run floor to ceiling across the whole frame and the character is clearly inside the cell.
+export function prisonCell({ id = 'pc', wall = '#7E8794', floor = '#4A505C' } = {}) {
+  const R = rng(7);
+  let bricks = '';
+  for (let r = 0; r < 26; r++) {
+    const y = 40 + r * 52, off = (r % 2) * 70;
+    for (let c = -1; c < 9; c++) {
+      const x = off + c * 140;
+      bricks += `<rect x="${x + 4}" y="${y + 4}" width="132" height="44" rx="5" fill="rgba(0,0,0,${(0.04 + R() * 0.08).toFixed(3)})"/>`;
+    }
+  }
+  return `<defs>${vg(id + '-v')}
+      <linearGradient id="${id}-l" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#EAF4FF" stop-opacity="0.6"/><stop offset="1" stop-color="#EAF4FF" stop-opacity="0"/></linearGradient></defs>
+    <rect width="1080" height="1920" fill="${wall}"/>${bricks}
+    <rect x="650" y="170" width="260" height="200" rx="8" fill="#BFD8EE" ${ol(8)}/>
+    ${[0, 1, 2, 3].map((i) => `<rect x="${672 + i * 62}" y="170" width="18" height="200" fill="#3A3F4A" ${ol(4)}/>`).join('')}
+    <rect x="650" y="262" width="260" height="16" fill="#3A3F4A" ${ol(4)}/>
+    <path d="M650,370 L910,370 L620,1500 L180,1500 Z" fill="url(#${id}-l)" opacity="0.5"/>
+    <rect x="-20" y="1280" width="520" height="70" rx="10" fill="#5A606E" ${ol(7)}/><rect x="-20" y="1230" width="500" height="56" rx="24" fill="#C9CED8" ${ol(6)}/>
+    <rect x="40" y="1350" width="26" height="170" fill="#3A3F4A" ${ol(5)}/><rect x="430" y="1350" width="26" height="170" fill="#3A3F4A" ${ol(5)}/>
+    <path d="M810,1420 L930,1420 L915,1540 L825,1540 Z" fill="#8A909E" ${ol(6)}/>
+    <rect y="1500" width="1080" height="420" fill="${floor}"/><path d="M0,1500 L1080,1500" stroke="${HINK}" stroke-width="8"/>
+    ${shade(id + '-v')}`;
+}

@@ -13,7 +13,7 @@ folder: studio/videos/007-tony-kay
 **Re-hook:** "The man who set up the bet was the man who exposed it" (~66%).
 **Ending:** "He risked everything for fifty pounds. Would you have taken that bet? Tell me below."
 
-## Script (v1, 2026-12-18): am_fenrir **1.375**, 62.3 s, 277 words (4.5 w/s)
+## Script (v1, 2026-12-18): am_fenrir **1.375**, 62.3 s, 277 words (4.5 w/s). v2 (2026-12-19): speed 1.1, 216 words, 65.3 s; see `studio/videos/007-tony-kay/script.md`
 See `studio/videos/007-tony-kay/script.md`. Whisper: correct except it spells Gauld "Gall" and Layne "Lane" (right sounds).
 
 ## Fact check (2026-12-18, subagent)
@@ -44,4 +44,6 @@ See `studio/videos/007-tony-kay/script.md`. Whisper: correct except it spells Ga
 - Per-shot stills + contact sheet. Fixed: a "£5" note under the "£50" label, the red cross and the MOTM star clipping the frame edge, £150 off the right edge, the coupon half off-screen.
 
 ## Feedback
-- v1 delivered 2026-12-18 (62.3 s, 2160×3840, −16.0 LUFS, 82 MB). Waiting for the user.
+- v1 delivered 2026-12-18 (62.3 s, 2160×3840, −16.0 LUFS, 82 MB).
+- 2026-12-19, user on v1: "Go back to just 1x speed, also check some of the visuals as the behind bars is not correct."
+- **v2** (2026-12-19): voice back to `--speed 1.1`; script trimmed 277 → 216 words (65.3 s) by cutting Swan's England caps, "his tapes ended up in court", "Swan and Layne came back" and "He risked everything for fifty pounds" (shots `w-eng` and `f-back` removed). Jail fixed: bars were offset by half a frame (`P(…, 540, 960, prisonBars)` → `(0, 0)`), the jail shot moved from the courtroom to the new `prisonCell()` set with Kay in a plain prison shirt, and in the hook he switches from a smile to a frown as the bars drop on "freedom". Whisper check: word-perfect.

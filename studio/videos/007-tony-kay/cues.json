@@ -6,284 +6,276 @@
  },
  {
   "type": "whoosh",
-  "at": 1.826
+  "at": 2.487
  },
  {
   "type": "slam",
-  "at": 1.976
+  "at": 2.637
  },
  {
   "type": "cut",
-  "at": 3.285
+  "at": 4.516
  },
  {
   "type": "slam",
-  "at": 3.365
+  "at": 4.596
  },
  {
   "type": "whoosh",
-  "at": 3.742
+  "at": 5.065
  },
  {
   "type": "slam",
-  "at": 4.472
+  "at": 6.135
  },
  {
   "type": "whoosh",
-  "at": 6.304
+  "at": 8.179
  },
  {
   "type": "clank",
-  "at": 7.304
+  "at": 9.669
  },
  {
   "type": "whoosh",
-  "at": 7.867
+  "at": 10.149
  },
  {
   "type": "whoosh",
-  "at": 8.411
+  "at": 11.003
  },
  {
   "type": "pop",
-  "at": 8.661
+  "at": 11.413
  },
  {
   "type": "whoosh",
-  "at": 10.231
+  "at": 13.163
  },
  {
   "type": "whoosh",
-  "at": 10.984
- },
- {
-  "type": "cut",
-  "at": 14.684
+  "at": 14.175
  },
  {
   "type": "section",
-  "at": 15.334,
+  "at": 17.911,
   "part": "build"
  },
  {
   "type": "whoosh",
-  "at": 15.334
+  "at": 17.911
  },
  {
   "type": "pop",
-  "at": 16.184
+  "at": 19.145
  },
  {
   "type": "shimmer",
-  "at": 17.074
+  "at": 20.429
  },
  {
   "type": "whoosh",
-  "at": 17.738
+  "at": 20.925
  },
  {
   "type": "cut",
-  "at": 19.798
+  "at": 22.865
  },
  {
   "type": "whoosh",
-  "at": 20.504
+  "at": 24.645
  },
  {
   "type": "slam",
-  "at": 21.014
+  "at": 24.715
  },
  {
   "type": "cash",
-  "at": 21.164
+  "at": 24.865
  },
  {
   "type": "section",
-  "at": 21.99,
+  "at": 25.868,
   "part": "drop"
  },
  {
   "type": "whoosh",
-  "at": 21.99
+  "at": 25.868
  },
  {
   "type": "whoosh",
-  "at": 23.568
+  "at": 27.021
  },
  {
   "type": "slam",
-  "at": 23.969
+  "at": 27.522
  },
  {
   "type": "goal",
-  "at": 23.969
+  "at": 27.522
  },
  {
   "type": "goal",
-  "at": 24.169
+  "at": 27.772
  },
  {
   "type": "slam",
-  "at": 24.169
+  "at": 27.772
  },
  {
   "type": "whoosh",
-  "at": 24.607
+  "at": 28.324
  },
  {
   "type": "slam",
-  "at": 24.845
+  "at": 28.454
  },
  {
   "type": "cash",
-  "at": 25.024
+  "at": 28.694
  },
  {
   "type": "whoosh",
-  "at": 25.241
+  "at": 29.144
  },
  {
   "type": "slam",
-  "at": 26.855
+  "at": 29.874
  },
  {
   "type": "whoosh",
-  "at": 27.651
+  "at": 31.112
  },
  {
   "type": "whoosh",
-  "at": 29.399
+  "at": 33.696
  },
  {
   "type": "slam",
-  "at": 29.399
+  "at": 33.696
  },
  {
   "type": "whoosh",
-  "at": 31.005
+  "at": 35.676
  },
  {
   "type": "shimmer",
-  "at": 31.105
+  "at": 35.776
  },
  {
   "type": "cut",
-  "at": 32.145
+  "at": 36.296
  },
  {
   "type": "goal",
-  "at": 32.295
+  "at": 36.446
  },
  {
   "type": "section",
-  "at": 33.678,
+  "at": 38.277,
   "part": "tension"
  },
  {
   "type": "whoosh",
-  "at": 33.678
+  "at": 38.277
  },
  {
   "type": "whoosh",
-  "at": 36.444
+  "at": 40.617
  },
  {
   "type": "paper",
-  "at": 36.444
+  "at": 40.617
  },
  {
   "type": "slam",
-  "at": 39.828
+  "at": 44.427
  },
  {
   "type": "cash",
-  "at": 40.028
+  "at": 44.627
  },
  {
   "type": "whoosh",
-  "at": 40.896
- },
- {
-  "type": "whoosh",
-  "at": 43.857
+  "at": 45.901
  },
  {
   "type": "section",
-  "at": 44.321,
+  "at": 48.613,
   "part": "stop"
  },
  {
-  "type": "slam",
-  "at": 45.749
+  "type": "whoosh",
+  "at": 48.613
  },
  {
   "type": "slam",
-  "at": 46.08
+  "at": 50.578
+ },
+ {
+  "type": "slam",
+  "at": 51.076
  },
  {
   "type": "whoosh",
-  "at": 46.828
+  "at": 52.143
  },
  {
   "type": "section",
-  "at": 47.952,
+  "at": 53.62,
   "part": "drop"
  },
  {
   "type": "whoosh",
-  "at": 47.952
+  "at": 53.62
  },
  {
   "type": "clank",
-  "at": 48.252
+  "at": 53.92
  },
  {
   "type": "slam",
-  "at": 48.882
+  "at": 54.63
  },
  {
   "type": "cut",
-  "at": 49.772
+  "at": 55.76
  },
  {
   "type": "slam",
-  "at": 49.872
+  "at": 55.86
  },
  {
   "type": "whoosh",
-  "at": 51.471
- },
- {
-  "type": "whoosh",
-  "at": 54.438
+  "at": 57.325
  },
  {
   "type": "slam",
-  "at": 55.565
+  "at": 59.025
  },
  {
   "type": "section",
-  "at": 58.475,
+  "at": 62.566,
   "part": "outro"
  },
  {
   "type": "whoosh",
-  "at": 58.475
+  "at": 62.566
  },
  {
   "type": "cut",
-  "at": 60.926
+  "at": 63.746
  },
  {
   "type": "pop",
-  "at": 61.026
+  "at": 63.846
  },
  {
   "type": "pop",
-  "at": 61.146
+  "at": 63.966
  },
  {
   "type": "pop",
-  "at": 61.266
+  "at": 64.086
  }
 ]

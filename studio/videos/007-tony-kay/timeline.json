@@ -1,1543 +1,1193 @@
 {
- "duration": 62.27,
- "voice": "kokoro:am_fenrir@1.375",
+ "duration": 65.34,
+ "voice": "kokoro:am_fenrir@1.1",
  "sentences": [
   {
    "text": "In nineteen sixty-two, this footballer bet fifty pounds that his own team would lose.",
    "start": 0.25,
-   "end": 3.642
+   "end": 4.965
   },
   {
    "text": "That same day, he was named man of the match.",
-   "start": 3.742,
-   "end": 5.278
+   "start": 5.065,
+   "end": 7.219
   },
   {
-   "text": "And that one bet cost him a record transfer, his freedom, and his whole career.",
-   "start": 5.378,
-   "end": 8.311
+   "text": "And that bet cost him a record transfer, his freedom, and his career.",
+   "start": 7.319,
+   "end": 10.903
   },
   {
-   "text": "His name was Tony Kay, and he was Sheffield Wednesday's star player.",
-   "start": 8.411,
-   "end": 10.884
+   "text": "His name was Tony Kay, Sheffield Wednesday's star player.",
+   "start": 11.003,
+   "end": 14.075
   },
   {
-   "text": "His teammates Peter Swan and David Layne were rising stars too, and Swan already played for England.",
-   "start": 10.984,
-   "end": 15.234
+   "text": "His teammates Peter Swan and David Layne were rising stars too.",
+   "start": 14.175,
+   "end": 17.811
   },
   {
-   "text": "Soon, a former player called Jimmy Gauld came to them with a plan.",
-   "start": 15.334,
-   "end": 17.638
+   "text": "Soon, an ex-player called Jimmy Gauld brought them a plan.",
+   "start": 17.911,
+   "end": 20.825
   },
   {
-   "text": "He talked them into betting on Sheffield Wednesday to lose away at Ipswich.",
-   "start": 17.738,
-   "end": 20.404
+   "text": "They bet on their own team to lose away at Ipswich, and all three put in fifty pounds.",
+   "start": 20.925,
+   "end": 25.768
   },
   {
-   "text": "All three of them put fifty pounds on it.",
-   "start": 20.504,
-   "end": 21.89
+   "text": "On the first of December, Ipswich won two-nil.",
+   "start": 25.868,
+   "end": 28.224
   },
   {
-   "text": "On the first of December, nineteen sixty-two, Ipswich won two-nil.",
-   "start": 21.99,
-   "end": 24.507
+   "text": "The bet came in, and Kay was named man of the match.",
+   "start": 28.324,
+   "end": 31.012
   },
   {
-   "text": "The bet came in, and Kay, who had played brilliantly, was named man of the match.",
-   "start": 24.607,
-   "end": 27.551
+   "text": "Weeks later, Everton paid a record fee of around sixty thousand pounds for him.",
+   "start": 31.112,
+   "end": 35.576
   },
   {
-   "text": "Weeks later, Everton paid a record fee of around sixty thousand pounds to sign him.",
-   "start": 27.651,
-   "end": 30.905
+   "text": "He won the league, and scored on his England debut.",
+   "start": 35.676,
+   "end": 38.177
   },
   {
-   "text": "He won the league that season, and he even scored on his England debut.",
-   "start": 31.005,
-   "end": 33.578
+   "text": "But Gauld had been secretly taping the players.",
+   "start": 38.277,
+   "end": 40.517
   },
   {
-   "text": "But Jimmy Gauld had been secretly taping his conversations with players.",
-   "start": 33.678,
-   "end": 36.344
+   "text": "In nineteen sixty-four, he sold the story to a newspaper for about seven thousand pounds.",
+   "start": 40.617,
+   "end": 45.801
   },
   {
-   "text": "In April nineteen sixty-four, he sold the whole story to a Sunday newspaper for about seven thousand pounds.",
-   "start": 36.444,
-   "end": 40.796
-  },
-  {
-   "text": "The man who set up the bet was the man who exposed it, and his tapes ended up in court.",
-   "start": 40.896,
-   "end": 44.221
+   "text": "The man who set up the bet was the man who exposed it.",
+   "start": 45.901,
+   "end": 48.513
   },
   {
    "text": "In nineteen sixty-five, a court convicted ten men, including Kay, Swan and Layne.",
-   "start": 44.321,
-   "end": 47.852
+   "start": 48.613,
+   "end": 53.52
   },
   {
-   "text": "The three of them were jailed for four months, and the FA banned them from football for life.",
-   "start": 47.952,
-   "end": 51.371
+   "text": "All three were jailed for four months, and the FA banned them for life.",
+   "start": 53.62,
+   "end": 57.225
   },
   {
-   "text": "Swan and Layne came back years later, but Kay's top-flight career was over.",
-   "start": 51.471,
-   "end": 54.338
+   "text": "In his own words, he won only a hundred and fifty pounds, but his whole career was destroyed.",
+   "start": 57.325,
+   "end": 62.466
   },
   {
-   "text": "In his own words, he won only a hundred and fifty pounds from the bet, but his whole career was destroyed.",
-   "start": 54.438,
-   "end": 58.375
-  },
-  {
-   "text": "He risked everything for fifty pounds. Would you have taken that bet? Tell me below.",
-   "start": 58.475,
-   "end": 61.573
+   "text": "Would you have taken that bet? Tell me below.",
+   "start": 62.566,
+   "end": 64.641
   }
  ],
  "words": [
   {
    "word": "In",
    "start": 0.25,
-   "end": 0.368
+   "end": 0.414
   },
   {
    "word": "nineteen",
-   "start": 0.368,
-   "end": 0.723
+   "start": 0.414,
+   "end": 0.908
   },
   {
    "word": "sixty-two,",
-   "start": 0.723,
-   "end": 1.157
+   "start": 0.908,
+   "end": 1.511
   },
   {
    "word": "this",
-   "start": 1.157,
-   "end": 1.354
+   "start": 1.511,
+   "end": 1.785
   },
   {
    "word": "footballer",
-   "start": 1.354,
-   "end": 1.788
+   "start": 1.785,
+   "end": 2.388
   },
   {
    "word": "bet",
-   "start": 1.788,
-   "end": 1.946
+   "start": 2.388,
+   "end": 2.607
   },
   {
    "word": "fifty",
-   "start": 1.946,
-   "end": 2.183
+   "start": 2.607,
+   "end": 2.936
   },
   {
    "word": "pounds",
-   "start": 2.183,
-   "end": 2.459
+   "start": 2.936,
+   "end": 3.32
   },
   {
    "word": "that",
-   "start": 2.459,
-   "end": 2.656
+   "start": 3.32,
+   "end": 3.594
   },
   {
    "word": "his",
-   "start": 2.656,
-   "end": 2.814
+   "start": 3.594,
+   "end": 3.813
   },
   {
    "word": "own",
-   "start": 2.814,
-   "end": 2.971
+   "start": 3.813,
+   "end": 4.033
   },
   {
    "word": "team",
-   "start": 2.971,
-   "end": 3.169
+   "start": 4.033,
+   "end": 4.307
   },
   {
    "word": "would",
-   "start": 3.169,
-   "end": 3.405
+   "start": 4.307,
+   "end": 4.636
   },
   {
    "word": "lose.",
-   "start": 3.405,
-   "end": 3.642
+   "start": 4.636,
+   "end": 4.965
   },
   {
    "word": "That",
-   "start": 3.742,
-   "end": 3.822
+   "start": 5.065,
+   "end": 5.185
   },
   {
    "word": "same",
-   "start": 3.822,
-   "end": 3.962
+   "start": 5.185,
+   "end": 5.405
   },
   {
    "word": "day,",
-   "start": 3.962,
-   "end": 4.102
+   "start": 5.405,
+   "end": 5.645
   },
   {
    "word": "he",
-   "start": 4.102,
-   "end": 4.302
+   "start": 5.645,
+   "end": 5.885
   },
   {
    "word": "was",
-   "start": 4.302,
-   "end": 4.382
+   "start": 5.885,
+   "end": 5.985
   },
   {
    "word": "named",
-   "start": 4.382,
-   "end": 4.522
+   "start": 5.985,
+   "end": 6.185
   },
   {
    "word": "man",
-   "start": 4.522,
-   "end": 4.702
+   "start": 6.185,
+   "end": 6.485
   },
   {
    "word": "of",
-   "start": 4.702,
-   "end": 4.822
+   "start": 6.485,
+   "end": 6.645
   },
   {
    "word": "the",
-   "start": 4.822,
-   "end": 4.882
+   "start": 6.645,
+   "end": 6.725
   },
   {
    "word": "match.",
-   "start": 4.882,
-   "end": 5.022
+   "start": 6.725,
+   "end": 6.905
   },
   {
    "word": "And",
-   "start": 5.378,
-   "end": 5.525
+   "start": 7.319,
+   "end": 7.399
   },
   {
    "word": "that",
-   "start": 5.525,
-   "end": 5.708
-  },
-  {
-   "word": "one",
-   "start": 5.708,
-   "end": 5.855
+   "start": 7.399,
+   "end": 7.519
   },
   {
    "word": "bet",
-   "start": 5.855,
-   "end": 6.001
+   "start": 7.519,
+   "end": 7.699
   },
   {
    "word": "cost",
-   "start": 6.001,
-   "end": 6.184
+   "start": 7.699,
+   "end": 7.979
   },
   {
    "word": "him",
-   "start": 6.184,
-   "end": 6.331
+   "start": 7.979,
+   "end": 8.199
   },
   {
    "word": "a",
-   "start": 6.331,
-   "end": 6.404
+   "start": 8.199,
+   "end": 8.279
   },
   {
    "word": "record",
-   "start": 6.404,
-   "end": 6.661
+   "start": 8.279,
+   "end": 8.519
   },
   {
    "word": "transfer,",
-   "start": 6.661,
-   "end": 7.028
+   "start": 8.519,
+   "end": 9.079
   },
   {
    "word": "his",
-   "start": 7.028,
-   "end": 7.174
+   "start": 9.459,
+   "end": 9.539
   },
   {
    "word": "freedom,",
-   "start": 7.174,
-   "end": 7.504
+   "start": 9.539,
+   "end": 9.879
   },
   {
    "word": "and",
-   "start": 7.504,
-   "end": 7.651
+   "start": 9.879,
+   "end": 10.159
   },
   {
    "word": "his",
-   "start": 7.651,
-   "end": 7.797
-  },
-  {
-   "word": "whole",
-   "start": 7.797,
-   "end": 8.017
+   "start": 10.159,
+   "end": 10.299
   },
   {
    "word": "career.",
-   "start": 8.017,
-   "end": 8.311
+   "start": 10.299,
+   "end": 10.559
   },
   {
    "word": "His",
-   "start": 8.411,
-   "end": 8.491
+   "start": 11.003,
+   "end": 11.103
   },
   {
    "word": "name",
-   "start": 8.491,
-   "end": 8.591
+   "start": 11.103,
+   "end": 11.283
   },
   {
    "word": "was",
-   "start": 8.591,
-   "end": 8.711
+   "start": 11.283,
+   "end": 11.463
   },
   {
    "word": "Tony",
-   "start": 8.711,
-   "end": 8.871
+   "start": 11.463,
+   "end": 11.723
   },
   {
    "word": "Kay,",
-   "start": 8.871,
-   "end": 9.131
-  },
-  {
-   "word": "and",
-   "start": 9.131,
-   "end": 9.451
-  },
-  {
-   "word": "he",
-   "start": 9.451,
-   "end": 9.571
-  },
-  {
-   "word": "was",
-   "start": 9.571,
-   "end": 9.651
+   "start": 11.723,
+   "end": 12.043
   },
   {
    "word": "Sheffield",
-   "start": 9.651,
-   "end": 9.831
+   "start": 12.343,
+   "end": 12.563
   },
   {
    "word": "Wednesday's",
-   "start": 9.831,
-   "end": 10.351
+   "start": 12.563,
+   "end": 13.283
   },
   {
    "word": "star",
-   "start": 10.351,
-   "end": 10.471
+   "start": 13.283,
+   "end": 13.483
   },
   {
    "word": "player.",
-   "start": 10.471,
-   "end": 10.631
+   "start": 13.483,
+   "end": 13.763
   },
   {
    "word": "His",
-   "start": 10.984,
-   "end": 11.064
+   "start": 14.175,
+   "end": 14.275
   },
   {
    "word": "teammates",
-   "start": 11.064,
-   "end": 11.264
+   "start": 14.275,
+   "end": 14.535
   },
   {
    "word": "Peter",
-   "start": 11.264,
-   "end": 11.544
+   "start": 14.535,
+   "end": 14.935
   },
   {
    "word": "Swan",
-   "start": 11.544,
-   "end": 11.924
+   "start": 14.935,
+   "end": 15.315
   },
   {
    "word": "and",
-   "start": 11.924,
-   "end": 12.104
+   "start": 15.315,
+   "end": 15.635
   },
   {
    "word": "David",
-   "start": 12.104,
-   "end": 12.244
+   "start": 15.635,
+   "end": 15.855
   },
   {
    "word": "Layne",
-   "start": 12.244,
-   "end": 12.484
+   "start": 15.855,
+   "end": 16.235
   },
   {
    "word": "were",
-   "start": 12.484,
-   "end": 12.704
+   "start": 16.235,
+   "end": 16.515
   },
   {
    "word": "rising",
-   "start": 12.704,
-   "end": 12.884
+   "start": 16.515,
+   "end": 16.795
   },
   {
    "word": "stars",
-   "start": 12.884,
-   "end": 13.204
+   "start": 16.795,
+   "end": 17.155
   },
   {
-   "word": "too,",
-   "start": 13.204,
-   "end": 13.524
-  },
-  {
-   "word": "and",
-   "start": 13.864,
-   "end": 13.924
-  },
-  {
-   "word": "Swan",
-   "start": 13.924,
-   "end": 14.204
-  },
-  {
-   "word": "already",
-   "start": 14.204,
-   "end": 14.384
-  },
-  {
-   "word": "played",
-   "start": 14.384,
-   "end": 14.644
-  },
-  {
-   "word": "for",
-   "start": 14.644,
-   "end": 14.804
-  },
-  {
-   "word": "England.",
-   "start": 14.804,
-   "end": 14.924
+   "word": "too.",
+   "start": 17.475,
+   "end": 17.595
   },
   {
    "word": "Soon,",
-   "start": 15.334,
-   "end": 15.514
+   "start": 17.911,
+   "end": 18.207
   },
   {
-   "word": "a",
-   "start": 15.654,
-   "end": 15.694
+   "word": "an",
+   "start": 18.207,
+   "end": 18.355
   },
   {
-   "word": "former",
-   "start": 15.694,
-   "end": 15.834
-  },
-  {
-   "word": "player",
-   "start": 15.834,
-   "end": 16.034
+   "word": "ex-player",
+   "start": 18.355,
+   "end": 18.849
   },
   {
    "word": "called",
-   "start": 16.034,
-   "end": 16.234
+   "start": 18.849,
+   "end": 19.195
   },
   {
    "word": "Jimmy",
-   "start": 16.234,
-   "end": 16.434
+   "start": 19.195,
+   "end": 19.491
   },
   {
    "word": "Gauld",
-   "start": 16.434,
-   "end": 16.634
+   "start": 19.491,
+   "end": 19.788
   },
   {
-   "word": "came",
-   "start": 16.634,
-   "end": 16.814
-  },
-  {
-   "word": "to",
-   "start": 16.814,
-   "end": 16.934
+   "word": "brought",
+   "start": 19.788,
+   "end": 20.183
   },
   {
    "word": "them",
-   "start": 16.934,
-   "end": 17.014
-  },
-  {
-   "word": "with",
-   "start": 17.014,
-   "end": 17.134
+   "start": 20.183,
+   "end": 20.43
   },
   {
    "word": "a",
-   "start": 17.134,
-   "end": 17.174
+   "start": 20.43,
+   "end": 20.529
   },
   {
    "word": "plan.",
-   "start": 17.174,
-   "end": 17.374
+   "start": 20.529,
+   "end": 20.825
   },
   {
-   "word": "He",
-   "start": 17.738,
-   "end": 17.798
-  },
-  {
-   "word": "talked",
-   "start": 17.798,
-   "end": 17.938
-  },
-  {
-   "word": "them",
-   "start": 17.938,
-   "end": 18.118
-  },
-  {
-   "word": "into",
-   "start": 18.118,
-   "end": 18.258
-  },
-  {
-   "word": "betting",
-   "start": 18.258,
-   "end": 18.438
-  },
-  {
-   "word": "on",
-   "start": 18.438,
-   "end": 18.598
-  },
-  {
-   "word": "Sheffield",
-   "start": 18.598,
-   "end": 18.778
-  },
-  {
-   "word": "Wednesday",
-   "start": 18.778,
-   "end": 19.078
-  },
-  {
-   "word": "to",
-   "start": 19.078,
-   "end": 19.418
-  },
-  {
-   "word": "lose",
-   "start": 19.418,
-   "end": 19.558
-  },
-  {
-   "word": "away",
-   "start": 19.558,
-   "end": 19.758
-  },
-  {
-   "word": "at",
-   "start": 19.758,
-   "end": 19.918
-  },
-  {
-   "word": "Ipswich.",
-   "start": 19.918,
-   "end": 20.178
-  },
-  {
-   "word": "All",
-   "start": 20.504,
-   "end": 20.584
-  },
-  {
-   "word": "three",
-   "start": 20.584,
-   "end": 20.724
-  },
-  {
-   "word": "of",
-   "start": 20.724,
-   "end": 20.824
-  },
-  {
-   "word": "them",
-   "start": 20.824,
-   "end": 20.924
-  },
-  {
-   "word": "put",
-   "start": 20.924,
-   "end": 21.064
-  },
-  {
-   "word": "fifty",
-   "start": 21.064,
-   "end": 21.264
-  },
-  {
-   "word": "pounds",
-   "start": 21.264,
-   "end": 21.464
-  },
-  {
-   "word": "on",
-   "start": 21.464,
-   "end": 21.664
-  },
-  {
-   "word": "it.",
-   "start": 21.664,
-   "end": 21.804
-  },
-  {
-   "word": "On",
-   "start": 21.99,
-   "end": 22.103
-  },
-  {
-   "word": "the",
-   "start": 22.103,
-   "end": 22.253
-  },
-  {
-   "word": "first",
-   "start": 22.253,
-   "end": 22.478
-  },
-  {
-   "word": "of",
-   "start": 22.478,
-   "end": 22.591
-  },
-  {
-   "word": "December,",
-   "start": 22.591,
-   "end": 22.967
-  },
-  {
-   "word": "nineteen",
-   "start": 22.967,
-   "end": 23.305
-  },
-  {
-   "word": "sixty-two,",
-   "start": 23.305,
-   "end": 23.718
-  },
-  {
-   "word": "Ipswich",
-   "start": 23.718,
-   "end": 24.019
-  },
-  {
-   "word": "won",
-   "start": 24.019,
-   "end": 24.169
-  },
-  {
-   "word": "two-nil.",
-   "start": 24.169,
-   "end": 24.507
-  },
-  {
-   "word": "The",
-   "start": 24.607,
-   "end": 24.751
+   "word": "They",
+   "start": 20.925,
+   "end": 21.025
   },
   {
    "word": "bet",
-   "start": 24.751,
-   "end": 24.895
-  },
-  {
-   "word": "came",
-   "start": 24.895,
-   "end": 25.074
-  },
-  {
-   "word": "in,",
-   "start": 25.074,
-   "end": 25.218
-  },
-  {
-   "word": "and",
-   "start": 25.218,
-   "end": 25.361
-  },
-  {
-   "word": "Kay,",
-   "start": 25.361,
-   "end": 25.541
-  },
-  {
-   "word": "who",
-   "start": 25.541,
-   "end": 25.684
-  },
-  {
-   "word": "had",
-   "start": 25.684,
-   "end": 25.828
-  },
-  {
-   "word": "played",
-   "start": 25.828,
-   "end": 26.079
-  },
-  {
-   "word": "brilliantly,",
-   "start": 26.079,
-   "end": 26.546
-  },
-  {
-   "word": "was",
-   "start": 26.546,
-   "end": 26.69
-  },
-  {
-   "word": "named",
-   "start": 26.69,
-   "end": 26.905
-  },
-  {
-   "word": "man",
-   "start": 26.905,
-   "end": 27.049
-  },
-  {
-   "word": "of",
-   "start": 27.049,
-   "end": 27.156
-  },
-  {
-   "word": "the",
-   "start": 27.156,
-   "end": 27.3
-  },
-  {
-   "word": "match.",
-   "start": 27.3,
-   "end": 27.551
-  },
-  {
-   "word": "Weeks",
-   "start": 27.651,
-   "end": 27.884
-  },
-  {
-   "word": "later,",
-   "start": 27.884,
-   "end": 28.155
-  },
-  {
-   "word": "Everton",
-   "start": 28.155,
-   "end": 28.465
-  },
-  {
-   "word": "paid",
-   "start": 28.465,
-   "end": 28.658
-  },
-  {
-   "word": "a",
-   "start": 28.658,
-   "end": 28.736
-  },
-  {
-   "word": "record",
-   "start": 28.736,
-   "end": 29.007
-  },
-  {
-   "word": "fee",
-   "start": 29.007,
-   "end": 29.162
-  },
-  {
-   "word": "of",
-   "start": 29.162,
-   "end": 29.278
-  },
-  {
-   "word": "around",
-   "start": 29.278,
-   "end": 29.549
-  },
-  {
-   "word": "sixty",
-   "start": 29.549,
-   "end": 29.781
-  },
-  {
-   "word": "thousand",
-   "start": 29.781,
-   "end": 30.13
-  },
-  {
-   "word": "pounds",
-   "start": 30.13,
-   "end": 30.401
-  },
-  {
-   "word": "to",
-   "start": 30.401,
-   "end": 30.517
-  },
-  {
-   "word": "sign",
-   "start": 30.517,
-   "end": 30.711
-  },
-  {
-   "word": "him.",
-   "start": 30.711,
-   "end": 30.905
-  },
-  {
-   "word": "He",
-   "start": 31.005,
-   "end": 31.065
-  },
-  {
-   "word": "won",
-   "start": 31.065,
-   "end": 31.145
-  },
-  {
-   "word": "the",
-   "start": 31.145,
-   "end": 31.245
-  },
-  {
-   "word": "league",
-   "start": 31.245,
-   "end": 31.365
-  },
-  {
-   "word": "that",
-   "start": 31.365,
-   "end": 31.505
-  },
-  {
-   "word": "season,",
-   "start": 31.505,
-   "end": 31.725
-  },
-  {
-   "word": "and",
-   "start": 31.725,
-   "end": 31.985
-  },
-  {
-   "word": "he",
-   "start": 31.985,
-   "end": 32.085
-  },
-  {
-   "word": "even",
-   "start": 32.085,
-   "end": 32.265
-  },
-  {
-   "word": "scored",
-   "start": 32.265,
-   "end": 32.505
+   "start": 21.025,
+   "end": 21.225
   },
   {
    "word": "on",
-   "start": 32.505,
-   "end": 32.725
+   "start": 21.225,
+   "end": 21.385
   },
   {
-   "word": "his",
-   "start": 32.725,
-   "end": 32.845
-  },
-  {
-   "word": "England",
-   "start": 32.845,
-   "end": 33.005
-  },
-  {
-   "word": "debut.",
-   "start": 33.005,
-   "end": 33.305
-  },
-  {
-   "word": "But",
-   "start": 33.678,
-   "end": 33.758
-  },
-  {
-   "word": "Jimmy",
-   "start": 33.758,
-   "end": 33.898
-  },
-  {
-   "word": "Gauld",
-   "start": 33.898,
-   "end": 34.258
-  },
-  {
-   "word": "had",
-   "start": 34.258,
-   "end": 34.318
-  },
-  {
-   "word": "been",
-   "start": 34.318,
-   "end": 34.438
-  },
-  {
-   "word": "secretly",
-   "start": 34.438,
-   "end": 34.638
-  },
-  {
-   "word": "taping",
-   "start": 34.638,
-   "end": 35.058
-  },
-  {
-   "word": "his",
-   "start": 35.058,
-   "end": 35.178
-  },
-  {
-   "word": "conversations",
-   "start": 35.178,
-   "end": 35.458
-  },
-  {
-   "word": "with",
-   "start": 35.458,
-   "end": 35.838
-  },
-  {
-   "word": "players.",
-   "start": 35.838,
-   "end": 36.038
-  },
-  {
-   "word": "In",
-   "start": 36.444,
-   "end": 36.564
-  },
-  {
-   "word": "April",
-   "start": 36.564,
-   "end": 36.804
-  },
-  {
-   "word": "nineteen",
-   "start": 36.804,
-   "end": 37.163
-  },
-  {
-   "word": "sixty-four,",
-   "start": 37.163,
-   "end": 37.642
-  },
-  {
-   "word": "he",
-   "start": 37.642,
-   "end": 37.762
-  },
-  {
-   "word": "sold",
-   "start": 37.762,
-   "end": 37.961
-  },
-  {
-   "word": "the",
-   "start": 37.961,
-   "end": 38.121
-  },
-  {
-   "word": "whole",
-   "start": 38.121,
-   "end": 38.361
-  },
-  {
-   "word": "story",
-   "start": 38.361,
-   "end": 38.6
-  },
-  {
-   "word": "to",
-   "start": 38.6,
-   "end": 38.72
-  },
-  {
-   "word": "a",
-   "start": 38.72,
-   "end": 38.8
-  },
-  {
-   "word": "Sunday",
-   "start": 38.8,
-   "end": 39.079
-  },
-  {
-   "word": "newspaper",
-   "start": 39.079,
-   "end": 39.479
-  },
-  {
-   "word": "for",
-   "start": 39.479,
-   "end": 39.638
-  },
-  {
-   "word": "about",
-   "start": 39.638,
-   "end": 39.878
-  },
-  {
-   "word": "seven",
-   "start": 39.878,
-   "end": 40.117
-  },
-  {
-   "word": "thousand",
-   "start": 40.117,
-   "end": 40.477
-  },
-  {
-   "word": "pounds.",
-   "start": 40.477,
-   "end": 40.796
-  },
-  {
-   "word": "The",
-   "start": 40.896,
-   "end": 41.047
-  },
-  {
-   "word": "man",
-   "start": 41.047,
-   "end": 41.199
-  },
-  {
-   "word": "who",
-   "start": 41.199,
-   "end": 41.35
-  },
-  {
-   "word": "set",
-   "start": 41.35,
-   "end": 41.501
-  },
-  {
-   "word": "up",
-   "start": 41.501,
-   "end": 41.614
-  },
-  {
-   "word": "the",
-   "start": 41.614,
-   "end": 41.765
-  },
-  {
-   "word": "bet",
-   "start": 41.765,
-   "end": 41.916
-  },
-  {
-   "word": "was",
-   "start": 41.916,
-   "end": 42.068
-  },
-  {
-   "word": "the",
-   "start": 42.068,
-   "end": 42.219
-  },
-  {
-   "word": "man",
-   "start": 42.219,
-   "end": 42.37
-  },
-  {
-   "word": "who",
-   "start": 42.37,
-   "end": 42.521
-  },
-  {
-   "word": "exposed",
-   "start": 42.521,
-   "end": 42.823
-  },
-  {
-   "word": "it,",
-   "start": 42.823,
-   "end": 42.974
-  },
-  {
-   "word": "and",
-   "start": 42.974,
-   "end": 43.126
-  },
-  {
-   "word": "his",
-   "start": 43.126,
-   "end": 43.277
-  },
-  {
-   "word": "tapes",
-   "start": 43.277,
-   "end": 43.503
-  },
-  {
-   "word": "ended",
-   "start": 43.503,
-   "end": 43.73
-  },
-  {
-   "word": "up",
-   "start": 43.73,
-   "end": 43.844
-  },
-  {
-   "word": "in",
-   "start": 43.844,
-   "end": 43.957
-  },
-  {
-   "word": "court.",
-   "start": 43.957,
-   "end": 44.221
-  },
-  {
-   "word": "In",
-   "start": 44.321,
-   "end": 44.451
-  },
-  {
-   "word": "nineteen",
-   "start": 44.451,
-   "end": 44.838
-  },
-  {
-   "word": "sixty-five,",
-   "start": 44.838,
-   "end": 45.355
-  },
-  {
-   "word": "a",
-   "start": 45.355,
-   "end": 45.441
-  },
-  {
-   "word": "court",
-   "start": 45.441,
-   "end": 45.699
-  },
-  {
-   "word": "convicted",
-   "start": 45.699,
-   "end": 46.13
-  },
-  {
-   "word": "ten",
-   "start": 46.13,
-   "end": 46.302
-  },
-  {
-   "word": "men,",
-   "start": 46.302,
-   "end": 46.517
-  },
-  {
-   "word": "including",
-   "start": 46.517,
-   "end": 46.948
-  },
-  {
-   "word": "Kay,",
-   "start": 46.948,
-   "end": 47.163
-  },
-  {
-   "word": "Swan",
-   "start": 47.163,
-   "end": 47.378
-  },
-  {
-   "word": "and",
-   "start": 47.378,
-   "end": 47.55
-  },
-  {
-   "word": "Layne.",
-   "start": 47.55,
-   "end": 47.852
-  },
-  {
-   "word": "The",
-   "start": 47.952,
-   "end": 48.012
-  },
-  {
-   "word": "three",
-   "start": 48.012,
-   "end": 48.172
-  },
-  {
-   "word": "of",
-   "start": 48.172,
-   "end": 48.272
-  },
-  {
-   "word": "them",
-   "start": 48.272,
-   "end": 48.392
-  },
-  {
-   "word": "were",
-   "start": 48.392,
-   "end": 48.492
-  },
-  {
-   "word": "jailed",
-   "start": 48.492,
-   "end": 48.672
-  },
-  {
-   "word": "for",
-   "start": 48.672,
-   "end": 48.932
-  },
-  {
-   "word": "four",
-   "start": 48.932,
-   "end": 49.112
-  },
-  {
-   "word": "months,",
-   "start": 49.112,
-   "end": 49.312
-  },
-  {
-   "word": "and",
-   "start": 49.612,
-   "end": 49.672
-  },
-  {
-   "word": "the",
-   "start": 49.672,
-   "end": 49.752
-  },
-  {
-   "word": "FA",
-   "start": 49.752,
-   "end": 49.892
-  },
-  {
-   "word": "banned",
-   "start": 49.892,
-   "end": 50.232
-  },
-  {
-   "word": "them",
-   "start": 50.232,
-   "end": 50.392
-  },
-  {
-   "word": "from",
-   "start": 50.392,
-   "end": 50.512
-  },
-  {
-   "word": "football",
-   "start": 50.512,
-   "end": 50.712
-  },
-  {
-   "word": "for",
-   "start": 50.712,
-   "end": 50.952
-  },
-  {
-   "word": "life.",
-   "start": 50.952,
-   "end": 51.132
-  },
-  {
-   "word": "Swan",
-   "start": 51.471,
-   "end": 51.659
-  },
-  {
-   "word": "and",
-   "start": 51.659,
-   "end": 51.81
-  },
-  {
-   "word": "Layne",
-   "start": 51.81,
-   "end": 52.037
-  },
-  {
-   "word": "came",
-   "start": 52.037,
-   "end": 52.225
-  },
-  {
-   "word": "back",
-   "start": 52.225,
-   "end": 52.414
-  },
-  {
-   "word": "years",
-   "start": 52.414,
-   "end": 52.64
-  },
-  {
-   "word": "later,",
-   "start": 52.64,
-   "end": 52.904
-  },
-  {
-   "word": "but",
-   "start": 52.904,
-   "end": 53.055
-  },
-  {
-   "word": "Kay's",
-   "start": 53.055,
-   "end": 53.282
-  },
-  {
-   "word": "top-flight",
-   "start": 53.282,
-   "end": 53.696
-  },
-  {
-   "word": "career",
-   "start": 53.696,
-   "end": 53.961
-  },
-  {
-   "word": "was",
-   "start": 53.961,
-   "end": 54.111
-  },
-  {
-   "word": "over.",
-   "start": 54.111,
-   "end": 54.338
-  },
-  {
-   "word": "In",
-   "start": 54.438,
-   "end": 54.548
-  },
-  {
-   "word": "his",
-   "start": 54.548,
-   "end": 54.695
+   "word": "their",
+   "start": 21.385,
+   "end": 21.505
   },
   {
    "word": "own",
-   "start": 54.695,
-   "end": 54.843
+   "start": 21.505,
+   "end": 21.705
   },
   {
-   "word": "words,",
-   "start": 54.843,
-   "end": 55.1
+   "word": "team",
+   "start": 21.705,
+   "end": 21.985
   },
   {
-   "word": "he",
-   "start": 55.1,
-   "end": 55.211
+   "word": "to",
+   "start": 21.985,
+   "end": 22.265
   },
   {
-   "word": "won",
-   "start": 55.211,
-   "end": 55.358
+   "word": "lose",
+   "start": 22.265,
+   "end": 22.425
   },
   {
-   "word": "only",
-   "start": 55.358,
-   "end": 55.542
+   "word": "away",
+   "start": 22.425,
+   "end": 22.765
   },
   {
-   "word": "a",
-   "start": 55.542,
-   "end": 55.615
+   "word": "at",
+   "start": 22.765,
+   "end": 22.985
   },
   {
-   "word": "hundred",
-   "start": 55.615,
-   "end": 55.91
+   "word": "Ipswich,",
+   "start": 22.985,
+   "end": 23.425
   },
   {
    "word": "and",
-   "start": 55.91,
-   "end": 56.057
+   "start": 23.725,
+   "end": 23.805
+  },
+  {
+   "word": "all",
+   "start": 23.805,
+   "end": 24.005
+  },
+  {
+   "word": "three",
+   "start": 24.005,
+   "end": 24.325
+  },
+  {
+   "word": "put",
+   "start": 24.325,
+   "end": 24.605
+  },
+  {
+   "word": "in",
+   "start": 24.605,
+   "end": 24.765
   },
   {
    "word": "fifty",
-   "start": 56.057,
-   "end": 56.278
-  },
-  {
-   "word": "pounds",
-   "start": 56.278,
-   "end": 56.535
-  },
-  {
-   "word": "from",
-   "start": 56.535,
-   "end": 56.719
-  },
-  {
-   "word": "the",
-   "start": 56.719,
-   "end": 56.866
-  },
-  {
-   "word": "bet,",
-   "start": 56.866,
-   "end": 57.05
-  },
-  {
-   "word": "but",
-   "start": 57.05,
-   "end": 57.197
-  },
-  {
-   "word": "his",
-   "start": 57.197,
-   "end": 57.345
-  },
-  {
-   "word": "whole",
-   "start": 57.345,
-   "end": 57.565
-  },
-  {
-   "word": "career",
-   "start": 57.565,
-   "end": 57.823
-  },
-  {
-   "word": "was",
-   "start": 57.823,
-   "end": 57.97
-  },
-  {
-   "word": "destroyed.",
-   "start": 57.97,
-   "end": 58.375
-  },
-  {
-   "word": "He",
-   "start": 58.475,
-   "end": 58.584
-  },
-  {
-   "word": "risked",
-   "start": 58.584,
-   "end": 58.839
-  },
-  {
-   "word": "everything",
-   "start": 58.839,
-   "end": 59.24
-  },
-  {
-   "word": "for",
-   "start": 59.24,
-   "end": 59.386
-  },
-  {
-   "word": "fifty",
-   "start": 59.386,
-   "end": 59.605
+   "start": 24.765,
+   "end": 25.005
   },
   {
    "word": "pounds.",
-   "start": 59.605,
-   "end": 59.896
+   "start": 25.005,
+   "end": 25.385
+  },
+  {
+   "word": "On",
+   "start": 25.868,
+   "end": 26.018
+  },
+  {
+   "word": "the",
+   "start": 26.018,
+   "end": 26.218
+  },
+  {
+   "word": "first",
+   "start": 26.218,
+   "end": 26.519
+  },
+  {
+   "word": "of",
+   "start": 26.519,
+   "end": 26.67
+  },
+  {
+   "word": "December,",
+   "start": 26.67,
+   "end": 27.171
+  },
+  {
+   "word": "Ipswich",
+   "start": 27.171,
+   "end": 27.572
+  },
+  {
+   "word": "won",
+   "start": 27.572,
+   "end": 27.772
+  },
+  {
+   "word": "two-nil.",
+   "start": 27.772,
+   "end": 28.224
+  },
+  {
+   "word": "The",
+   "start": 28.324,
+   "end": 28.384
+  },
+  {
+   "word": "bet",
+   "start": 28.384,
+   "end": 28.504
+  },
+  {
+   "word": "came",
+   "start": 28.504,
+   "end": 28.744
+  },
+  {
+   "word": "in,",
+   "start": 28.744,
+   "end": 29.004
+  },
+  {
+   "word": "and",
+   "start": 29.004,
+   "end": 29.264
+  },
+  {
+   "word": "Kay",
+   "start": 29.264,
+   "end": 29.484
+  },
+  {
+   "word": "was",
+   "start": 29.484,
+   "end": 29.684
+  },
+  {
+   "word": "named",
+   "start": 29.684,
+   "end": 29.924
+  },
+  {
+   "word": "man",
+   "start": 29.924,
+   "end": 30.244
+  },
+  {
+   "word": "of",
+   "start": 30.244,
+   "end": 30.404
+  },
+  {
+   "word": "the",
+   "start": 30.404,
+   "end": 30.484
+  },
+  {
+   "word": "match.",
+   "start": 30.484,
+   "end": 30.664
+  },
+  {
+   "word": "Weeks",
+   "start": 31.112,
+   "end": 31.446
+  },
+  {
+   "word": "later,",
+   "start": 31.446,
+   "end": 31.837
+  },
+  {
+   "word": "Everton",
+   "start": 31.837,
+   "end": 32.283
+  },
+  {
+   "word": "paid",
+   "start": 32.283,
+   "end": 32.562
+  },
+  {
+   "word": "a",
+   "start": 32.562,
+   "end": 32.674
+  },
+  {
+   "word": "record",
+   "start": 32.674,
+   "end": 33.065
+  },
+  {
+   "word": "fee",
+   "start": 33.065,
+   "end": 33.288
+  },
+  {
+   "word": "of",
+   "start": 33.288,
+   "end": 33.455
+  },
+  {
+   "word": "around",
+   "start": 33.455,
+   "end": 33.846
+  },
+  {
+   "word": "sixty",
+   "start": 33.846,
+   "end": 34.181
+  },
+  {
+   "word": "thousand",
+   "start": 34.181,
+   "end": 34.683
+  },
+  {
+   "word": "pounds",
+   "start": 34.683,
+   "end": 35.074
+  },
+  {
+   "word": "for",
+   "start": 35.074,
+   "end": 35.297
+  },
+  {
+   "word": "him.",
+   "start": 35.297,
+   "end": 35.576
+  },
+  {
+   "word": "He",
+   "start": 35.676,
+   "end": 35.736
+  },
+  {
+   "word": "won",
+   "start": 35.736,
+   "end": 35.856
+  },
+  {
+   "word": "the",
+   "start": 35.856,
+   "end": 35.976
+  },
+  {
+   "word": "league,",
+   "start": 35.976,
+   "end": 36.156
+  },
+  {
+   "word": "and",
+   "start": 36.156,
+   "end": 36.416
+  },
+  {
+   "word": "scored",
+   "start": 36.416,
+   "end": 36.716
+  },
+  {
+   "word": "on",
+   "start": 36.716,
+   "end": 36.976
+  },
+  {
+   "word": "his",
+   "start": 36.976,
+   "end": 37.096
+  },
+  {
+   "word": "England",
+   "start": 37.096,
+   "end": 37.356
+  },
+  {
+   "word": "debut.",
+   "start": 37.356,
+   "end": 37.816
+  },
+  {
+   "word": "But",
+   "start": 38.277,
+   "end": 38.357
+  },
+  {
+   "word": "Gauld",
+   "start": 38.357,
+   "end": 38.497
+  },
+  {
+   "word": "had",
+   "start": 38.497,
+   "end": 38.757
+  },
+  {
+   "word": "been",
+   "start": 38.757,
+   "end": 38.897
+  },
+  {
+   "word": "secretly",
+   "start": 38.897,
+   "end": 39.237
+  },
+  {
+   "word": "taping",
+   "start": 39.237,
+   "end": 39.777
+  },
+  {
+   "word": "the",
+   "start": 39.777,
+   "end": 39.937
+  },
+  {
+   "word": "players.",
+   "start": 39.937,
+   "end": 40.117
+  },
+  {
+   "word": "In",
+   "start": 40.617,
+   "end": 40.79
+  },
+  {
+   "word": "nineteen",
+   "start": 40.79,
+   "end": 41.309
+  },
+  {
+   "word": "sixty-four,",
+   "start": 41.309,
+   "end": 42.0
+  },
+  {
+   "word": "he",
+   "start": 42.0,
+   "end": 42.173
+  },
+  {
+   "word": "sold",
+   "start": 42.173,
+   "end": 42.461
+  },
+  {
+   "word": "the",
+   "start": 42.461,
+   "end": 42.691
+  },
+  {
+   "word": "story",
+   "start": 42.691,
+   "end": 43.037
+  },
+  {
+   "word": "to",
+   "start": 43.037,
+   "end": 43.209
+  },
+  {
+   "word": "a",
+   "start": 43.209,
+   "end": 43.325
+  },
+  {
+   "word": "newspaper",
+   "start": 43.325,
+   "end": 43.901
+  },
+  {
+   "word": "for",
+   "start": 43.901,
+   "end": 44.131
+  },
+  {
+   "word": "about",
+   "start": 44.131,
+   "end": 44.477
+  },
+  {
+   "word": "seven",
+   "start": 44.477,
+   "end": 44.822
+  },
+  {
+   "word": "thousand",
+   "start": 44.822,
+   "end": 45.341
+  },
+  {
+   "word": "pounds.",
+   "start": 45.341,
+   "end": 45.801
+  },
+  {
+   "word": "The",
+   "start": 45.901,
+   "end": 45.961
+  },
+  {
+   "word": "man",
+   "start": 45.961,
+   "end": 46.141
+  },
+  {
+   "word": "who",
+   "start": 46.141,
+   "end": 46.301
+  },
+  {
+   "word": "set",
+   "start": 46.301,
+   "end": 46.501
+  },
+  {
+   "word": "up",
+   "start": 46.501,
+   "end": 46.641
+  },
+  {
+   "word": "the",
+   "start": 46.641,
+   "end": 46.761
+  },
+  {
+   "word": "bet",
+   "start": 46.761,
+   "end": 46.961
+  },
+  {
+   "word": "was",
+   "start": 46.961,
+   "end": 47.181
+  },
+  {
+   "word": "the",
+   "start": 47.181,
+   "end": 47.321
+  },
+  {
+   "word": "man",
+   "start": 47.321,
+   "end": 47.501
+  },
+  {
+   "word": "who",
+   "start": 47.501,
+   "end": 47.681
+  },
+  {
+   "word": "exposed",
+   "start": 47.681,
+   "end": 48.021
+  },
+  {
+   "word": "it.",
+   "start": 48.021,
+   "end": 48.401
+  },
+  {
+   "word": "In",
+   "start": 48.613,
+   "end": 48.793
+  },
+  {
+   "word": "nineteen",
+   "start": 48.793,
+   "end": 49.331
+  },
+  {
+   "word": "sixty-five,",
+   "start": 49.331,
+   "end": 50.049
+  },
+  {
+   "word": "a",
+   "start": 50.049,
+   "end": 50.169
+  },
+  {
+   "word": "court",
+   "start": 50.169,
+   "end": 50.528
+  },
+  {
+   "word": "convicted",
+   "start": 50.528,
+   "end": 51.126
+  },
+  {
+   "word": "ten",
+   "start": 51.126,
+   "end": 51.366
+  },
+  {
+   "word": "men,",
+   "start": 51.366,
+   "end": 51.665
+  },
+  {
+   "word": "including",
+   "start": 51.665,
+   "end": 52.263
+  },
+  {
+   "word": "Kay,",
+   "start": 52.263,
+   "end": 52.562
+  },
+  {
+   "word": "Swan",
+   "start": 52.562,
+   "end": 52.861
+  },
+  {
+   "word": "and",
+   "start": 52.861,
+   "end": 53.101
+  },
+  {
+   "word": "Layne.",
+   "start": 53.101,
+   "end": 53.52
+  },
+  {
+   "word": "All",
+   "start": 53.62,
+   "end": 53.76
+  },
+  {
+   "word": "three",
+   "start": 53.76,
+   "end": 53.98
+  },
+  {
+   "word": "were",
+   "start": 53.98,
+   "end": 54.16
+  },
+  {
+   "word": "jailed",
+   "start": 54.16,
+   "end": 54.4
+  },
+  {
+   "word": "for",
+   "start": 54.4,
+   "end": 54.68
+  },
+  {
+   "word": "four",
+   "start": 54.68,
+   "end": 54.92
+  },
+  {
+   "word": "months,",
+   "start": 54.92,
+   "end": 55.18
+  },
+  {
+   "word": "and",
+   "start": 55.52,
+   "end": 55.58
+  },
+  {
+   "word": "the",
+   "start": 55.58,
+   "end": 55.68
+  },
+  {
+   "word": "FA",
+   "start": 55.68,
+   "end": 55.88
+  },
+  {
+   "word": "banned",
+   "start": 55.88,
+   "end": 56.36
+  },
+  {
+   "word": "them",
+   "start": 56.36,
+   "end": 56.54
+  },
+  {
+   "word": "for",
+   "start": 56.54,
+   "end": 56.7
+  },
+  {
+   "word": "life.",
+   "start": 56.7,
+   "end": 56.94
+  },
+  {
+   "word": "In",
+   "start": 57.325,
+   "end": 57.489
+  },
+  {
+   "word": "his",
+   "start": 57.489,
+   "end": 57.708
+  },
+  {
+   "word": "own",
+   "start": 57.708,
+   "end": 57.927
+  },
+  {
+   "word": "words,",
+   "start": 57.927,
+   "end": 58.309
+  },
+  {
+   "word": "he",
+   "start": 58.309,
+   "end": 58.473
+  },
+  {
+   "word": "won",
+   "start": 58.473,
+   "end": 58.692
+  },
+  {
+   "word": "only",
+   "start": 58.692,
+   "end": 58.966
+  },
+  {
+   "word": "a",
+   "start": 58.966,
+   "end": 59.075
+  },
+  {
+   "word": "hundred",
+   "start": 59.075,
+   "end": 59.513
+  },
+  {
+   "word": "and",
+   "start": 59.513,
+   "end": 59.731
+  },
+  {
+   "word": "fifty",
+   "start": 59.731,
+   "end": 60.059
+  },
+  {
+   "word": "pounds,",
+   "start": 60.059,
+   "end": 60.497
+  },
+  {
+   "word": "but",
+   "start": 60.497,
+   "end": 60.716
+  },
+  {
+   "word": "his",
+   "start": 60.716,
+   "end": 60.934
+  },
+  {
+   "word": "whole",
+   "start": 60.934,
+   "end": 61.263
+  },
+  {
+   "word": "career",
+   "start": 61.263,
+   "end": 61.645
+  },
+  {
+   "word": "was",
+   "start": 61.645,
+   "end": 61.864
+  },
+  {
+   "word": "destroyed.",
+   "start": 61.864,
+   "end": 62.466
   },
   {
    "word": "Would",
-   "start": 59.896,
-   "end": 60.115
+   "start": 62.566,
+   "end": 62.666
   },
   {
    "word": "you",
-   "start": 60.115,
-   "end": 60.261
+   "start": 62.666,
+   "end": 62.746
   },
   {
    "word": "have",
-   "start": 60.261,
-   "end": 60.443
+   "start": 62.746,
+   "end": 62.826
   },
   {
    "word": "taken",
-   "start": 60.443,
-   "end": 60.662
+   "start": 62.826,
+   "end": 63.106
   },
   {
    "word": "that",
-   "start": 60.662,
-   "end": 60.844
+   "start": 63.106,
+   "end": 63.366
   },
   {
    "word": "bet?",
-   "start": 60.844,
-   "end": 61.026
+   "start": 63.366,
+   "end": 63.566
   },
   {
    "word": "Tell",
-   "start": 61.026,
-   "end": 61.208
+   "start": 63.846,
+   "end": 63.966
   },
   {
    "word": "me",
-   "start": 61.208,
-   "end": 61.318
+   "start": 63.966,
+   "end": 64.066
   },
   {
    "word": "below.",
-   "start": 61.318,
-   "end": 61.573
+   "start": 64.066,
+   "end": 64.346
   }
  ]
 }

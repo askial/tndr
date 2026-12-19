@@ -31,7 +31,7 @@ The anime-lore explainers in the [[_Video Bank]] ("How X actually works", "What 
 # General explainer formula (earlier)
 
 
-**Budget:** ~2.7 spoken words/sec, so 30 s ≈ 80 words, 45 s ≈ 120 words. 6 to 10 sentences. Each sentence = one shot.
+**Budget:** ~2.7 spoken words/sec, so 30 s ≈ 80 words, 45 s ≈ 120 words. **For the 61–65 s football format at the channel voice speed (Kokoro 1.1, user 2026-12-19): ~205–215 words, about 18 sentences.** Write to that budget up front rather than trimming later. 6 to 10 sentences. Each sentence = one shot.
 
 ## Structure
 1. **Hook (0 to 3 s):** a question the viewer *thinks* they know the answer to, or a contradiction. *"Why is the sky blue, when sunlight is white?"*

@@ -34,7 +34,7 @@ The memory of our explainer-video studio. Claude reads this at the start of ever
 | 004 | The own goal that won (Barbados 4–2 Grenada, hidden football) | **v1**: first FLOW-style video (whips, match cuts, name chips, keyword captions, steel pan), 43 shots, 4K: `showcase/004-barbados-grenada-4k.mp4` | [[004 The own goal that won]] |
 | 005 | The referee who sold matches (Hoyzer, money scandal) | **v2** (money-first hook): FLOW style, 46 shots, money loop diagram, heist score, 4K: `showcase/005-hoyzer-4k.mp4` | [[005 The referee who sold matches]] |
 | 006 | Paid millions to sit on the bench (Bogarde, money) | **v2** (bench + crest hook, full sentences): first video on realistic sets (`sets2d.js`), ~40 shots, heist score, 4K: `showcase/006-bogarde-4k.mp4` | [[006 Paid millions to sit on the bench]] |
-| 007 | He bet against his own team (Tony Kay, player match-fixing) | **v1**: first ORBIT-style video (continuous camera, zoom-through blooms, rack focus, orbiting £ coins), voice 1.25×, 4K: `showcase/007-tony-kay-4k.mp4` | [[007 He bet against his own team]] |
+| 007 | He bet against his own team (Tony Kay, player match-fixing) | **v2**: first ORBIT-style video (continuous camera, zoom-through blooms, rack focus, orbiting £ coins); v2 = voice back to 1× + real prison cell, 4K: `showcase/007-tony-kay-4k.mp4` | [[007 He bet against his own team]] |
 | 001 | Why is the sky blue? | Draft v1, flat 2D (no voice yet) | [[001 Why is the sky blue]] |
 
 ## How the loop works
